@@ -1,0 +1,21 @@
+/* 自定义：卡片半透明毛玻璃效果（首页文章卡片 + 文章正文卡片） */
+
+/* 首页文章卡片 */
+#recent-posts .recent-post-item {
+  background: rgba(255, 255, 255, 0.55) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* 文章正文卡片（layout 下第一个 div，即 #post） */
+.layout > div:first-child:not(.nc) {
+  background: rgba(255, 255, 255, 0.6) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* 深色模式下使用半透明深色，保持可读 */
+[data-theme='dark'] #recent-posts .recent-post-item,
+[data-theme='dark'] .layout > div:first-child:not(.nc) {
+  background: rgba(18, 18, 18, 0.66) !important;
+}
