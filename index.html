@@ -1,987 +1,257 @@
-
-  <!DOCTYPE html>
-  <html lang="en"  
-    
-      data-theme-mode="auto"
-    
-  >
-  <head>
-  
-  <meta charset="utf-8">
-  
-
-  
-
-  
-
-  <script>window.REIMU_CONFIG = {};window.REIMU_CONFIG.icon_font = '4552607_0khxww3tj3q9';window.REIMU_CONFIG.clipboard_tips = {"success":{"en":"Copy successfully (*^▽^*)","zh-CN":"复制成功 (*^▽^*)","zh-TW":"複製成功 (*^▽^*)","ja":"コピー成功 (*^▽^*)"},"fail":{"en":"Copy failed (ﾟ⊿ﾟ)ﾂ","zh-CN":"复制失败 (ﾟ⊿ﾟ)ﾂ","zh-TW":"複製失敗 (ﾟ⊿ﾟ)ﾂ","ja":"コピー失敗 (ﾟ⊿ﾟ)ﾂ"},"copyright":{"enable":false,"count":50,"license_type":"by-nc-sa"}};window.REIMU_CONFIG.clipboard_tips.copyright.content = 'All articles on this blog are licensed under the BY-NC-SA license agreement unless otherwise stated. Please indicate the source when reprinting!';window.REIMU_CONFIG.code_block = {"expand":true};window.REIMU_CONFIG.base = 'http://example.com';</script>
-  
-  <title>
-    
-    Blog|部分个人学习记录
-  </title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  
-  
-    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css?family=Mulish:400,400italic,700,700italic%7CNoto%20Serif%20SC:400,400italic,700,700italic&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Mulish:400,400italic,700,700italic%7CNoto%20Serif%20SC:400,400italic,700,700italic&display=swap" media="print" onload="this.media&#x3D;&#39;all&#39;">
-  
-  
-    <link rel="preload" href="//at.alicdn.com/t/c/font_4552607_0khxww3tj3q9.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-  
-  
-    
-<link rel="stylesheet" href="/css/loader.css">
-
-  
-  
-    <meta property="og:type" content="website">
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Blog|部分个人学习记录</title><meta name="author" content="hanggerui88"><meta name="copyright" content="hanggerui88"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta property="og:type" content="website">
 <meta property="og:title" content="Blog|部分个人学习记录">
 <meta property="og:url" content="http://example.com/index.html">
 <meta property="og:site_name" content="Blog|部分个人学习记录">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="http://example.com/images/banner.webp">
+<meta property="og:image" content="http://example.com/img/avatar.png">
 <meta property="article:author" content="hanggerui88">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="http://example.com/images/banner.webp">
-  
-  
-    <link rel="alternate" href="/atom.xml" title="Blog|部分个人学习记录" type="application/atom+xml">
-  
-  
-    <link rel="shortcut icon" href="/images/favicon.ico">
-  
-  
-<link rel="stylesheet" href="/css/style.css">
-
-  <link rel="preload" as="style" onload="this.onload&#x3D;null;this.rel&#x3D;&#39;stylesheet&#39;" href="https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL&#x2F;toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx&#x2F;1oA&#x2F;0l8ysE" crossorigin="anonymous">
-  
-  
-  
-  
-    
-<script src="https://npm.webcache.cn/pace-js@1.2.4/pace.min.js" integrity="sha384-k6YtvFUEIuEFBdrLKJ3YAUbBki333tj1CSUisai5Cswsg9wcLNaPzsTHDswp4Az8" crossorigin="anonymous"></script>
-
-  
-  
-    
-<link rel="stylesheet" href="https://npm.webcache.cn/@reimujs/aos@0.1.2/dist/aos.css" integrity="sha384-GMRP93c6Hkz9JVKGAuRR3nTS7M07RwPgTFenXiosjq2VbVgvdDNcz1g6Mkj8AONa" crossorigin="anonymous">
-
-  
-  
-  
-<meta name="generator" content="Hexo 7.3.0"></head>
-
-  <body>
-    
-    
-  <div id='loader'>
-    <div class="loading-left-bg loading-bg"></div>
-    <div class="loading-right-bg loading-bg"></div>
-    <div class="spinner-box">
-      <div class="loading-taichi rotate">
-        
-          <svg width="150" height="150" viewBox="0 0 1024 1024" class="icon" version="1.1" xmlns="https://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
-            <path d="M303.5 432A80 80 0 0 1 291.5 592A80 80 0 0 1 303.5 432z" fill="var(--red-1, #ff5252)" />
-            <path d="M512 65A447 447 0 0 1 512 959L512 929A417 417 0 0 0 512 95A417 417 0 0 0 512 929L512 959A447 447 0 0 1 512 65z 
-           M512 95A417 417 0 0 1 929 512A208.5 208.5 0 0 1 720.5 720.5L720.5 592A80 80 0 0 0 720.5 432A80 80 0 0 0 720.5 592L720.5 720.5A208.5 208.5 0 0 1 512 512A208.5 208.5 0 0 0 303.5 303.5A208.5 208.5 0 0 0 95 512A417 417 0 0 1 512 95z" fill="var(--red-1, #ff5252)" />
-          </svg>
-        
-      </div>
+<meta name="twitter:image" content="http://example.com/img/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Blog|部分个人学习记录",
+  "alternateName": [
+    "example.com"
+  ],
+  "url": "http://example.com/"
+}</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="http://example.com/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
       
-      
-        
-      
-      <div class="loading-word">Loading...</div>
-    </div>
-  </div>
-  </div>
-  <script>
-    var time = null;
-    var startLoading = () => {
-      time = Date.now();
-      document.getElementById('loader').classList.remove("loading");
-    }
-    var endLoading = () => {
-      if (!time) {
-        document.body.style.overflow = 'auto';
-        document.getElementById('loader').classList.add("loading");
-      } else {
-        if (Date.now() - time > 500) {
-          time = null;
-          document.body.style.overflow = 'auto';
-          document.getElementById('loader').classList.add("loading");
-        } else {
-          setTimeout(endLoading, 500 - (Date.now() - time));
-          time = null;
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
         }
       }
     }
-    window.addEventListener('DOMContentLoaded', endLoading);
-    document.getElementById('loader').addEventListener('click', endLoading);
-  </script>
 
-<div id="copy-tooltip" style="pointer-events: none; opacity: 0; transition: all 0.2s ease; position: fixed;top: 50%;left: 50%;z-index: 999;transform: translate(-50%, -50%);color: white;background: rgba(0, 0, 0, 0.5);padding: 10px 15px;border-radius: 10px;">
-</div>
-<div id="heatmap-tooltip"></div>
-
-
-    <div id="container">
-      <div id="wrap">
-        <div id="header-nav">
-  <nav id="main-nav">
-    
-      
-        <span class="main-nav-link-wrap">
-          <div class="main-nav-icon icon rotate">
-             
-              &#xe62b;
-             
-          </div>
-          <a class="main-nav-link" href="/">Home</a>
-        </span>
-      
-        <span class="main-nav-link-wrap">
-          <div class="main-nav-icon icon rotate">
-             
-              &#xe62b;
-             
-          </div>
-          <a class="main-nav-link" href="/archives">Archives</a>
-        </span>
-      
-        <span class="main-nav-link-wrap">
-          <div class="main-nav-icon icon rotate">
-             
-              &#xe62b;
-             
-          </div>
-          <a class="main-nav-link" href="/about">About</a>
-        </span>
-      
-        <span class="main-nav-link-wrap">
-          <div class="main-nav-icon icon rotate">
-             
-              &#xe62b;
-             
-          </div>
-          <a class="main-nav-link" href="/friend">Friend</a>
-        </span>
-      
-    
-    <a id="main-nav-toggle" class="nav-icon"></a>
-  </nav>
-  <nav id="sub-nav">
-    
-      <a id="nav-rss-link" class="nav-icon" href="/atom.xml" title="RSS Feed" target="_blank"></a>
-    
-    
-    
-  </nav>
-  
-</div>
-<header id="header">
-  
-    
-      <picture>
-        
-      </picture>
-      
-        <img  fetchpriority="high" src="/images/banner.webp" alt="">
-      
-    
-  
-  <div id="header-outer">
-    <div id="header-title">
-      
-        
-        
-          <a href="/" id="logo">
-            <h1 data-aos="slide-up">Blog|部分个人学习记录</h1>
-          </a>
-        
-      
-      
-        
-        <h2 id="subtitle-wrap" data-aos="slide-down">
-          
-        </h2>
-      
-    </div>
-  </div>
-</header>
-
-        <div id="content"  class="sidebar-right" >
-          <aside id="sidebar">
-  
-  
-  
-  <div class="sidebar-wrapper ">
-    <div class="sidebar-wrap" data-aos="fade-up">
-      
-        <div class="sidebar-author">
-  <img data-src="/avatar/avatar.png" data-sizes="auto" alt="hanggerui88" class="lazyload">
-  <div class="sidebar-author-name">hanggerui88</div>
-  <div class="sidebar-description"></div>
-</div>
-<div class="sidebar-state">
-  <div class="sidebar-state-article">
-    <div>Post</div>
-    <div class="sidebar-state-number">27</div>
-  </div>
-  <div class="sidebar-state-category">
-    <div>Category</div>
-    <div class="sidebar-state-number">0</div>
-  </div>
-  <div class="sidebar-state-tag">
-    <div>Tag</div>
-    <div class="sidebar-state-number">26</div>
-  </div>
-</div>
-<div class="sidebar-social">
-  
-</div>
-<div class="sidebar-menu">
-  
-    
-      <div class="sidebar-menu-link-wrap">
-        <a class="sidebar-menu-link-dummy" href="/" aria-label="Home"></a>
-        <div class="sidebar-menu-icon icon rotate">
-          
-            &#xe62b;
-          
-        </div>
-        <div class="sidebar-menu-link">Home</div>
-      </div>
-    
-      <div class="sidebar-menu-link-wrap">
-        <a class="sidebar-menu-link-dummy" href="/archives" aria-label="Archives"></a>
-        <div class="sidebar-menu-icon icon rotate">
-          
-            &#xe62b;
-          
-        </div>
-        <div class="sidebar-menu-link">Archives</div>
-      </div>
-    
-      <div class="sidebar-menu-link-wrap">
-        <a class="sidebar-menu-link-dummy" href="/about" aria-label="About"></a>
-        <div class="sidebar-menu-icon icon rotate">
-          
-            &#xe62b;
-          
-        </div>
-        <div class="sidebar-menu-link">About</div>
-      </div>
-    
-      <div class="sidebar-menu-link-wrap">
-        <a class="sidebar-menu-link-dummy" href="/friend" aria-label="Friend"></a>
-        <div class="sidebar-menu-icon icon rotate">
-          
-            &#xe62b;
-          
-        </div>
-        <div class="sidebar-menu-link">Friend</div>
-      </div>
-    
-  
-</div>
-
-      
-      
-    </div>
-  </div>
-
-  <div class="sidebar-widget">
-  
-  </div>
-  
-</aside>
-
-          <section id="main">
-  
-  
-    
-    
-      <div class="post-wrapper">
-  <div class="post-wrap-left" data-aos="fade-up">
-    
-      <a class="post-link" href="/2026/12/10/%E4%BA%BA%E7%94%9F%E7%9B%AE%E6%A0%871.0/" aria-label="人生目标1.0"></a>
-    
-    
-    <div class="post-cover-left">
-      
-        
-        
-          <img data-src="/images/banner.webp" data-sizes="auto" alt="人生目标1.0" class="lazyload">
-        
-      
-    </div>
-    <div class="post-info">
-      <div class="post-meta">
-        <span><span class="icon-calendar"></span>2026-12-10</span>
-        <span><span class="icon-pencil"></span>0 words</span>
-        <span><span class="icon-clock"></span>1 min</span>
-      </div>
-      <h2 class="post-title">人生目标1.0</h2>
-      <article class="post-article">
-        
-          
-
-        
-      </article>
-    </div>
-  </div>
-</div>
-      
-    
-      <div class="post-wrapper">
-  <div class="post-wrap-right" data-aos="fade-up">
-    
-      <a class="post-link" href="/2025/10/15/%E7%AE%80%E5%8D%95%E9%80%BB%E8%BE%91%E5%AD%A6/" aria-label="简单逻辑学"></a>
-    
-    
-    <div class="post-cover-right">
-      
-        
-        
-          <img data-src="/images/banner.webp" data-sizes="auto" alt="简单逻辑学" class="lazyload">
-        
-      
-    </div>
-    <div class="post-info">
-      <div class="post-meta">
-        <span><span class="icon-calendar"></span>2025-10-15</span>
-        <span><span class="icon-pencil"></span>621 words</span>
-        <span><span class="icon-clock"></span>2 mins</span>
-      </div>
-      <h2 class="post-title">简单逻辑学</h2>
-      <article class="post-article">
-        
-          简单逻辑学
-前提了解
-
-没有相同的叶子，每个场景都有特殊性，要时常分析
-事物的存在都有根源
-事物都有对错，灰色地带只是真相不能被清晰确认
-逻辑生于常识，高于常识
-不要一直怀疑
-
-
-对逻辑整体理解
-
-逻辑是对思想的剖析
-逻辑是为了发现真相，在这之前要解放我们的思想，找寻真相的各种可能性
-推理为了证明事实
-
-
-
-演绎论证：a-&amp;gt;b b-&amp;gt;c
-归纳论证：eg:抽样做实验得出普遍性规律
-
-
-定义术语：将定义的术语放入一个相近的类别中，与其同类有什么不同特性
-
-论证妙招：真实的前提不一定有效，要找给与结论最大支持的
-
-推理的前提要真实，不然可能会有”结论为真的情况下，前提才为真“的情况
-
-稻
-        
-      </article>
-    </div>
-  </div>
-</div>
-      
-    
-      <div class="post-wrapper">
-  <div class="post-wrap-left" data-aos="fade-up">
-    
-      <a class="post-link" href="/2025/10/15/%E6%80%9D%E8%80%83%E5%BF%AB%E4%B8%8E%E6%85%A2/" aria-label="思考快与慢"></a>
-    
-    
-    <div class="post-cover-left">
-      
-        
-        
-          <img data-src="/images/banner.webp" data-sizes="auto" alt="思考快与慢" class="lazyload">
-        
-      
-    </div>
-    <div class="post-info">
-      <div class="post-meta">
-        <span><span class="icon-calendar"></span>2025-10-15</span>
-        <span><span class="icon-pencil"></span>549 words</span>
-        <span><span class="icon-clock"></span>1 min</span>
-      </div>
-      <h2 class="post-title">思考快与慢</h2>
-      <article class="post-article">
-        
-          思考快与慢
-两个概念：
-
-
-附条件肯定：“是，但是..”，用于挽救初步理论，但为其寻找边界
-附条件否定：”不是，但是…“，表示拒绝，但是某时这个理论合理
-
-
-人类直觉统计并不可靠，它属于附条件否定
-
-系统1：
-
-
-
-快思考，无意识，即时触发
-
-视觉错觉
-
-记忆错觉
-
-反复想某个事情，大脑以为真实发生过
-情绪强烈时候会窄化注意力，细节偏差
-被后续信息”改写“原始记忆
-
-
-锚点效应：人们对一个不确定的数据估计时会受之前接触的任意数字的影响
-
-曝光效应：熟悉了猫猫，就会喜欢猫
-
-启发法：
-
-
-
-代表性启发法
-根据事物与典型原型的相似度快速判断其归属
-忽视某类事件在总体中发生的客观频率
-认为“害羞、严
-        
-      </article>
-    </div>
-  </div>
-</div>
-      
-    
-      <div class="post-wrapper">
-  <div class="post-wrap-right" data-aos="fade-up">
-    
-      <a class="post-link" href="/2025/10/05/%E4%B9%A0%E6%80%9D%E6%83%B3/" aria-label="习思想"></a>
-    
-    
-    <div class="post-cover-right">
-      
-        
-        
-          <img data-src="/images/banner.webp" data-sizes="auto" alt="习思想" class="lazyload">
-        
-      
-    </div>
-    <div class="post-info">
-      <div class="post-meta">
-        <span><span class="icon-calendar"></span>2025-10-05</span>
-        <span><span class="icon-pencil"></span>32 words</span>
-        <span><span class="icon-clock"></span>1 min</span>
-      </div>
-      <h2 class="post-title">习思想</h2>
-      <article class="post-article">
-        
-          习思想
-
-差不多就做到这吧，还有二十大部分没有细看，还有一些细节没有补充🐫
-
-
-        
-      </article>
-    </div>
-  </div>
-</div>
-      
-    
-      <div class="post-wrapper">
-  <div class="post-wrap-left" data-aos="fade-up">
-    
-      <a class="post-link" href="/2025/10/04/%E5%85%9A%E5%8F%B2/" aria-label="党史"></a>
-    
-    
-    <div class="post-cover-left">
-      
-        
-        
-          <img data-src="/images/banner.webp" data-sizes="auto" alt="党史" class="lazyload">
-        
-      
-    </div>
-    <div class="post-info">
-      <div class="post-meta">
-        <span><span class="icon-calendar"></span>2025-10-04</span>
-        <span><span class="icon-pencil"></span>331 words</span>
-        <span><span class="icon-clock"></span>1 min</span>
-      </div>
-      <h2 class="post-title">党史</h2>
-      <article class="post-article">
-        
-          党史
-当你看到这个的时候你已经学了一年多的考公了，大概是2024.7开始学的，现在你的水平，嗯。。。
-首先你数学不好，其次你也是真不喜欢做题🤷‍♀️（真是没招了），但是你也学了一年多了，虽然说你这一年可能是别人的半年🤦‍♀️，你现在有了新的想法（👨‍✈️-&amp;gt;31），也算是根据实际情况降低要求了，那总得试试吧😅，反正现在你是打算考两年的。你还ai算了八字，第一年上岸概率8%，第二年10%，第三年87%😅。ai说你前两年不爱学，就现在来看，他说的蛮对的😕。
-你今天整理了电脑，看到之前学的渗透了，很怀念啊，点看笔记一看，哇，一点也不会了😅，没谁了。大脑总得与时俱进吧，他也觉得你之
-        
-      </article>
-    </div>
-  </div>
-</div>
-      
-    
-      <div class="post-wrapper">
-  <div class="post-wrap-right" data-aos="fade-up">
-    
-      <a class="post-link" href="/2025/07/11/%E4%BD%8F%E5%AE%BF%E7%99%BB%E8%AE%B0%E8%BE%85%E5%8A%A9%E7%B3%BB%E7%BB%9F/" aria-label="住宿登记辅助系统"></a>
-    
-    
-    <div class="post-cover-right">
-      
-        
-        
-          <img data-src="/images/banner.webp" data-sizes="auto" alt="住宿登记辅助系统" class="lazyload">
-        
-      
-    </div>
-    <div class="post-info">
-      <div class="post-meta">
-        <span><span class="icon-calendar"></span>2025-07-11</span>
-        <span><span class="icon-pencil"></span>69 words</span>
-        <span><span class="icon-clock"></span>1 min</span>
-      </div>
-      <h2 class="post-title">住宿登记辅助系统</h2>
-      <article class="post-article">
-        
-          住宿登记辅助系统 （附源码）设计了触发器，动态获得未来14天的房间状态以及房价，
-用的idea，java mvc框架详情看项目
-
-可以根据类型，标签，日期进行搜索
-
-
-项目地址：https://github.com/hanggerui88/hotel
-
-        
-      </article>
-    </div>
-  </div>
-</div>
-      
-    
-      <div class="post-wrapper">
-  <div class="post-wrap-left" data-aos="fade-up">
-    
-      <a class="post-link" href="/2025/07/11/hexo%E6%8A%A5%E9%94%99/" aria-label="hexo报错"></a>
-    
-    
-    <div class="post-cover-left">
-      
-        
-        
-          <img data-src="/images/banner.webp" data-sizes="auto" alt="hexo报错" class="lazyload">
-        
-      
-    </div>
-    <div class="post-info">
-      <div class="post-meta">
-        <span><span class="icon-calendar"></span>2025-07-11</span>
-        <span><span class="icon-pencil"></span>39 words</span>
-        <span><span class="icon-clock"></span>1 min</span>
-      </div>
-      <h2 class="post-title">hexo报错</h2>
-      <article class="post-article">
-        
-          hexo报错报错信息：
-
-提示是push有问题，找到git的目录，git bash here
-
-再pull,push就没问题了
-
-接下来就
-123hexo cleanhexo ghexo d
-
-
-        
-      </article>
-    </div>
-  </div>
-</div>
-      
-    
-      <div class="post-wrapper">
-  <div class="post-wrap-right" data-aos="fade-up">
-    
-      <a class="post-link" href="/2025/07/11/sinead%C2%B7django%C2%B7blog/" aria-label="django·blog"></a>
-    
-    
-    <div class="post-cover-right">
-      
-        
-        
-          <img data-src="/images/banner.webp" data-sizes="auto" alt="django·blog" class="lazyload">
-        
-      
-    </div>
-    <div class="post-info">
-      <div class="post-meta">
-        <span><span class="icon-calendar"></span>2025-07-11</span>
-        <span><span class="icon-pencil"></span>65 words</span>
-        <span><span class="icon-clock"></span>1 min</span>
-      </div>
-      <h2 class="post-title">django·blog</h2>
-      <article class="post-article">
-        
-          django·blog（附源码）登陆
-
-注册
-
-未登录时主页：
-
-登陆之后
-
-归档页面，可以根据标签筛选和排序
-
-详情页
-
-账号&amp;#x2F;密码：admin&amp;#x2F;Zxd040404
-在这里改数据库配置：
-
-项目地址：
-https://github.com/hanggerui88/myblog/tree/master
-
-        
-      </article>
-    </div>
-  </div>
-</div>
-      
-    
-      <div class="post-wrapper">
-  <div class="post-wrap-left" data-aos="fade-up">
-    
-      <a class="post-link" href="/2025/07/11/%E6%90%BA%E7%A8%8B%E9%85%92%E5%BA%97%E6%95%B0%E6%8D%AE%E7%88%AC%E8%99%AB/" aria-label="携程酒店数据爬虫笔记"></a>
-    
-    
-    <div class="post-cover-left">
-      
-        
-        
-          <img data-src="/images/banner.webp" data-sizes="auto" alt="携程酒店数据爬虫笔记" class="lazyload">
-        
-      
-    </div>
-    <div class="post-info">
-      <div class="post-meta">
-        <span><span class="icon-calendar"></span>2025-07-11</span>
-        <span><span class="icon-pencil"></span>847 words</span>
-        <span><span class="icon-clock"></span>4 mins</span>
-      </div>
-      <h2 class="post-title">携程酒店数据爬虫笔记</h2>
-      <article class="post-article">
-        
-          携程酒店数据爬虫笔记（附源码）项目概述123dp = ChromiumPage() # 启动无头浏览器dp.listen.start(&amp;#x27;json/fetchHotelList&amp;#x27;) # 监听指定API请求
-
-
-
-12345packet = dp.listen.wait() # 等待目标API响应json_data = packet.response.body # 获取原始JSONhotel_list_data = json_data[&amp;#x27;data&amp;#x27;][&amp;#x27;hotelList&amp;#x27;] # 提取酒店列表
-
-代码：
-12345678910111213
-        
-      </article>
-    </div>
-  </div>
-</div>
-      
-    
-      <div class="post-wrapper">
-  <div class="post-wrap-right" data-aos="fade-up">
-    
-      <a class="post-link" href="/2025/07/11/%E8%B1%86%E7%93%A3%E5%9B%BE%E4%B9%A6%E7%88%AC%E8%99%AB%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" aria-label="豆瓣图书爬虫学习笔记"></a>
-    
-    
-    <div class="post-cover-right">
-      
-        
-        
-          <img data-src="/images/banner.webp" data-sizes="auto" alt="豆瓣图书爬虫学习笔记" class="lazyload">
-        
-      
-    </div>
-    <div class="post-info">
-      <div class="post-meta">
-        <span><span class="icon-calendar"></span>2025-07-11</span>
-        <span><span class="icon-pencil"></span>1.8k words</span>
-        <span><span class="icon-clock"></span>9 mins</span>
-      </div>
-      <h2 class="post-title">豆瓣图书爬虫学习笔记</h2>
-      <article class="post-article">
-        
-          豆瓣图书爬虫学习笔记（附源码）从豆瓣图书按标签分类爬取图书信息，保存到CSV文件并存储到MySQL数据库。
-依赖123456789import csvimport jsonimport osimport timeimport pandas as pd  # 数据处理import pymysql       # MySQL操作import requests      # HTTP请求import re            # 正则表达式from lxml import etree  # XML/HTML解析
-
-Spider类1234567class spider(object):    def
-        
-      </article>
-    </div>
-  </div>
-</div>
-      
-    
-  
-
-
-  <nav id="page-nav" data-aos="fade-up">
-    
-    <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><a class="page-number" href="/page/3/">3</a><a class="extend next" rel="next" href="/page/2/">Next &raquo;</a>
-  </nav>
-
-
-</section>
-        </div>
-        <footer id="footer">
-  <div style="width: 100%; overflow: hidden">
-    <div class="footer-line"></div>
-  </div>
-  <div id="footer-info">
-    
-    <div>
-      <span class="icon-copyright"></span>
-      
-      
-      
-        2020-2026
-      
-      <span class="footer-info-sep rotate"></span>
-      hanggerui88
-    </div>
-    
-      <div>
-        Powered by&nbsp;<a href="https://hexo.io/" rel="noopener external nofollow noreferrer" target="_blank">Hexo</a>&nbsp;
-        Theme.<a href="https://github.com/D-Sketon/hexo-theme-reimu" rel="noopener external nofollow noreferrer" target="_blank">Reimu</a>
-      </div>
-    
-    
-      <div>
-        <span class="icon-brush"></span>
-        25.3k
-        &nbsp;|&nbsp;
-        <span class="icon-coffee"></span>
-        01:53
-      </div>
-    
-    
-    
-    
-      <div>
-        <span class="icon-eye"></span>
-        <span id="busuanzi_container_site_pv">Number of visits&nbsp;<span id="busuanzi_value_site_pv"></span></span>
-        &nbsp;|&nbsp;
-        <span class="icon-user"></span>
-        <span id="busuanzi_container_site_uv">Number of visitors&nbsp;<span id="busuanzi_value_site_uv"></span></span>
-      </div>
-    
-  </div>
-</footer>
-
-        
-          <div class="sidebar-top">
-            <div class="sidebar-top-taichi rotate"></div>
-            <div class="arrow-up"></div>
-          </div>
-        
-        <div id="mask" class="hide"></div>
-      </div>
-      <nav id="mobile-nav">
-  <div class="sidebar-wrap">
-    
-      <div class="sidebar-author">
-  <img data-src="/avatar/avatar.png" data-sizes="auto" alt="hanggerui88" class="lazyload">
-  <div class="sidebar-author-name">hanggerui88</div>
-  <div class="sidebar-description"></div>
-</div>
-<div class="sidebar-state">
-  <div class="sidebar-state-article">
-    <div>Post</div>
-    <div class="sidebar-state-number">27</div>
-  </div>
-  <div class="sidebar-state-category">
-    <div>Category</div>
-    <div class="sidebar-state-number">0</div>
-  </div>
-  <div class="sidebar-state-tag">
-    <div>Tag</div>
-    <div class="sidebar-state-number">26</div>
-  </div>
-</div>
-<div class="sidebar-social">
-  
-</div>
-<div class="sidebar-menu">
-  
-    
-      <div class="sidebar-menu-link-wrap">
-        <a class="sidebar-menu-link-dummy" href="/" aria-label="Home"></a>
-        <div class="sidebar-menu-icon icon rotate">
-          
-            &#xe62b;
-          
-        </div>
-        <div class="sidebar-menu-link">Home</div>
-      </div>
-    
-      <div class="sidebar-menu-link-wrap">
-        <a class="sidebar-menu-link-dummy" href="/archives" aria-label="Archives"></a>
-        <div class="sidebar-menu-icon icon rotate">
-          
-            &#xe62b;
-          
-        </div>
-        <div class="sidebar-menu-link">Archives</div>
-      </div>
-    
-      <div class="sidebar-menu-link-wrap">
-        <a class="sidebar-menu-link-dummy" href="/about" aria-label="About"></a>
-        <div class="sidebar-menu-icon icon rotate">
-          
-            &#xe62b;
-          
-        </div>
-        <div class="sidebar-menu-link">About</div>
-      </div>
-    
-      <div class="sidebar-menu-link-wrap">
-        <a class="sidebar-menu-link-dummy" href="/friend" aria-label="Friend"></a>
-        <div class="sidebar-menu-icon icon rotate">
-          
-            &#xe62b;
-          
-        </div>
-        <div class="sidebar-menu-link">Friend</div>
-      </div>
-    
-  
-</div>
-
-    
-  </div>
-  
-</nav>
-
-    </div>
-    
-    
-    
-    
-<script src="https://npm.webcache.cn/lazysizes@5.3.2/lazysizes.min.js" integrity="sha384-3gT&#x2F;vsepWkfz&#x2F;ff7PpWNUeMzeWoH3cDhm&#x2F;A8jM7ouoAK0&#x2F;fP&#x2F;9bcHHR5kHq2nf+e" crossorigin="anonymous"></script>
-
-
-<script src="https://npm.webcache.cn/clipboard@2.0.11/dist/clipboard.min.js" integrity="sha384-J08i8An&#x2F;QeARD9ExYpvphB8BsyOj3Gh2TSh1aLINKO3L0cMSH2dN3E22zFoXEi0Q" crossorigin="anonymous"></script>
-
-
-
-
-
-<script src="/js/script.js"></script>
-
-
-
-  
-<script src="/js/aos.js"></script>
-
-  <script>
-    var aosInit = () => {
-      AOS.init({
-        duration: 1000,
-        easing: "ease",
-        once: true,
-        offset: 50,
-      });
-    };
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', aosInit);
-    } else {
-      aosInit();
-    }
-  </script>
-
-
-
-<script src="/js/pjax_script.js" data-pjax></script>
-
-
-
-
-
-
-
-  
-<script src="https://npm.webcache.cn/mouse-firework@0.1.1/dist/index.umd.js" integrity="sha384-8LyaidD9GPxQQgLJO&#x2F;WRw&#x2F;O2h3BoNq&#x2F;ApI&#x2F;ecpvM6RsrCz2qP2ppBXUKihP4V&#x2F;2d" crossorigin="anonymous"></script>
-
-  <script>
-    window.firework && window.firework(JSON.parse('{"excludeElements":["a","button"],"particles":[{"shape":"circle","move":["emit"],"easing":"easeOutExpo","colors":["var(--red-1)","var(--red-2)","var(--red-3)","var(--red-4)"],"number":20,"duration":[1200,1800],"shapeOptions":{"radius":[16,32],"alpha":[0.3,0.5]}},{"shape":"circle","move":["diffuse"],"easing":"easeOutExpo","colors":["var(--red-0)"],"number":1,"duration":[1200,1800],"shapeOptions":{"radius":20,"alpha":[0.2,0.5],"lineWidth":6}}]}'))
-  </script>
-
-
-
-
-
-
-
-
-
-
-<div id="lazy-script">
-  <div>
-       
-    
-    
-      
-    
-    
-  </div>
-</div>
-
-
-  <script>
-    console.log(String.raw`%c 
- ______     ______     __     __    __     __  __    
-/\  == \   /\  ___\   /\ \   /\ "-./  \   /\ \/\ \   
-\ \  __<   \ \  __\   \ \ \  \ \ \-./\ \  \ \ \_\ \  
- \ \_\ \_\  \ \_____\  \ \_\  \ \_\ \ \_\  \ \_____\ 
-  \/_/ /_/   \/_____/   \/_/   \/_/  \/_/   \/_____/ 
-                                                  
-`,'color: #ff5252;')
-    console.log('%c Theme.Reimu v' + '1.9.0' + ' %c https://github.com/D-Sketon/hexo-theme-reimu ', 'color: white; background: #ff5252; padding:5px 0;', 'padding:4px;border:1px solid #ff5252;')
-  </script>
-  
-
-
-
-  
-<script src="https://npm.webcache.cn/busuanzi@2.3.0/bsz.pure.mini.js" integrity="sha384-0M75wtSkhjIInv4coYlaJU83+OypaRCIq2SukQVQX04eGTCBXJDuWAbJet56id+S" crossorigin="anonymous" async></script>
-
-
-
-
-<script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then((registrations) => {
-      for (let registration of registrations) {
-        registration.unregister();
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
       }
-    });
-  }
-</script>
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
 
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
 
-
-
-
-
-
-
-
+      const theme = saveToLocal.get('theme')
     
-  </body>
-  </html>
-
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: 'Load More',
+    errorText: 'Failed to load gallery'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Blog|部分个人学习记录',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'home'
+}</script><meta name="generator" content="Hexo 7.3.0"></head><body><div class="page" id="body-wrap"><header class="full_page" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Blog|部分个人学习记录</span></a></span><div id="menus"></div></nav><div id="site-info"><h1 id="site-title">Blog|部分个人学习记录</h1></div><div id="scroll-down"><i class="fas fa-angle-down scroll-down-effects"></i></div></header><main class="layout" id="content-inner"><div class="recent-posts nc" id="recent-posts"><div class="recent-post-items"><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/12/10/%E4%BA%BA%E7%94%9F%E7%9B%AE%E6%A0%871.0/" title="人生目标1.0">人生目标1.0</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">Created</span><time datetime="2026-12-10T04:40:00.000Z" title="Created 2026-12-10 12:40:00">2026-12-10</time></span></div><div class="content"> </div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/10/15/%E7%AE%80%E5%8D%95%E9%80%BB%E8%BE%91%E5%AD%A6/" title="简单逻辑学">简单逻辑学</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">Created</span><time datetime="2025-10-15T12:19:08.000Z" title="Created 2025-10-15 20:19:08">2025-10-15</time></span></div><div class="content">简单逻辑学 前提了解  没有相同的叶子，每个场景都有特殊性，要时常分析 事物的存在都有根源 事物都有对错，灰色地带只是真相不能被清晰确认 逻辑生于常识，高于常识 不要一直怀疑   对逻辑整体理解  逻辑是对思想的剖析 逻辑是为了发现真相，在这之前要解放我们的思想，找寻真相的各种可能性 推理为了证明事实    演绎论证：a-&gt;b b-&gt;c 归纳论证：eg:抽样做实验得出普遍性规律   定义术语：将定义的术语放入一个相近的类别中，与其同类有什么不同特性  论证妙招：真实的前提不一定有效，要找给与结论最大支持的  推理的前提要真实，不然可能会有”结论为真的情况下，前提才为真“的情况  稻草人谬误  原论点：“我们应该增加对公立教育的投资。” 稻草人谬误式的曲解：“对方认为只要无休止地砸钱就能解决所有教育问题，这完全是不切实际的天真想法！” 分析：曲解者将“增加投资”这一具体建议，歪曲为“无休止地砸钱就能解决所有问题”这种极端且愚蠢的观点，然后加以攻击。他击倒的是自己树立的“稻草人”，而非“增加投资”这个真实论点。   先例不能指导或者决定未来行为，已完成的行为只有历史意义 ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/10/15/%E6%80%9D%E8%80%83%E5%BF%AB%E4%B8%8E%E6%85%A2/" title="思考快与慢">思考快与慢</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">Created</span><time datetime="2025-10-15T04:18:08.000Z" title="Created 2025-10-15 12:18:08">2025-10-15</time></span></div><div class="content">思考快与慢 两个概念：   附条件肯定：“是，但是..”，用于挽救初步理论，但为其寻找边界 附条件否定：”不是，但是…“，表示拒绝，但是某时这个理论合理   人类直觉统计并不可靠，它属于附条件否定  系统1：    快思考，无意识，即时触发  视觉错觉  记忆错觉  反复想某个事情，大脑以为真实发生过 情绪强烈时候会窄化注意力，细节偏差 被后续信息”改写“原始记忆   锚点效应：人们对一个不确定的数据估计时会受之前接触的任意数字的影响  曝光效应：熟悉了猫猫，就会喜欢猫  启发法：    代表性启发法 根据事物与典型原型的相似度快速判断其归属 忽视某类事件在总体中发生的客观频率 认为“害羞、严谨”的史蒂夫更像是图书管理员而非农民，但因为农民的总数远多于图书管理员，所以史蒂夫是农民    可得性启发法 根据信息在脑海中浮现的容易程度来估计事件发生的可能性 高估生动、戏剧性事件的发生概率，低估普通事件 因媒体大量报道空难，而高估飞机旅行的危险性，但其实数据表明它比汽车安全得多。    因果性直觉：大脑自动把片段连成故事  注意：使用高质量的纸，鲜亮的颜色，说话用简单的词汇，押韵-》会...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/10/05/%E4%B9%A0%E6%80%9D%E6%83%B3/" title="习思想">习思想</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">Created</span><time datetime="2025-10-05T13:18:08.000Z" title="Created 2025-10-05 21:18:08">2025-10-05</time></span></div><div class="content">习思想  差不多就做到这吧，还有二十大部分没有细看，还有一些细节没有补充🐫  </div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/10/04/%E5%85%9A%E5%8F%B2/" title="党史">党史</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">Created</span><time datetime="2025-10-04T09:10:08.000Z" title="Created 2025-10-04 17:10:08">2025-10-04</time></span></div><div class="content">党史 当你看到这个的时候你已经学了一年多的考公了，大概是2024.7开始学的，现在你的水平，嗯。。。 首先你数学不好，其次你也是真不喜欢做题🤷‍♀️（真是没招了），但是你也学了一年多了，虽然说你这一年可能是别人的半年🤦‍♀️，你现在有了新的想法（👨‍✈️-&gt;31），也算是根据实际情况降低要求了，那总得试试吧😅，反正现在你是打算考两年的。你还ai算了八字，第一年上岸概率8%，第二年10%，第三年87%😅。ai说你前两年不爱学，就现在来看，他说的蛮对的😕。 你今天整理了电脑，看到之前学的渗透了，很怀念啊，点看笔记一看，哇，一点也不会了😅，没谁了。大脑总得与时俱进吧，他也觉得你之前学的对于现在的你来说已经没用了😁。 你要坚持跑步，然后就是快点看完习思想吧，还有五百多道题等着你😇   这是我自己看两三个视频整理的比较全面的党史过程，自己捋一遍时间线之后感觉学的更清晰了，以后也可以这么学习，先捋清时间大框，在填入细节！！！ </div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/07/11/%E4%BD%8F%E5%AE%BF%E7%99%BB%E8%AE%B0%E8%BE%85%E5%8A%A9%E7%B3%BB%E7%BB%9F/" title="住宿登记辅助系统">住宿登记辅助系统</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">Created</span><time datetime="2025-07-11T11:43:53.000Z" title="Created 2025-07-11 19:43:53">2025-07-11</time></span></div><div class="content">住宿登记辅助系统 （附源码）设计了触发器，动态获得未来14天的房间状态以及房价， 用的idea，java mvc框架详情看项目  可以根据类型，标签，日期进行搜索   项目地址：https://github.com/hanggerui88/hotel </div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/07/11/hexo%E6%8A%A5%E9%94%99/" title="hexo报错">hexo报错</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">Created</span><time datetime="2025-07-11T10:53:54.000Z" title="Created 2025-07-11 18:53:54">2025-07-11</time></span></div><div class="content">hexo报错报错信息：  提示是push有问题，找到git的目录，git bash here  再pull,push就没问题了  接下来就 123hexo cleanhexo ghexo d  </div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/07/11/sinead%C2%B7django%C2%B7blog/" title="django·blog">django·blog</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">Created</span><time datetime="2025-07-11T10:53:54.000Z" title="Created 2025-07-11 18:53:54">2025-07-11</time></span></div><div class="content">django·blog（附源码）登陆  注册  未登录时主页：  登陆之后  归档页面，可以根据标签筛选和排序  详情页  账号&#x2F;密码：admin&#x2F;Zxd040404 在这里改数据库配置：  项目地址： https://github.com/hanggerui88/myblog/tree/master </div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/07/11/%E6%90%BA%E7%A8%8B%E9%85%92%E5%BA%97%E6%95%B0%E6%8D%AE%E7%88%AC%E8%99%AB/" title="携程酒店数据爬虫笔记">携程酒店数据爬虫笔记</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">Created</span><time datetime="2025-07-11T10:53:54.000Z" title="Created 2025-07-11 18:53:54">2025-07-11</time></span></div><div class="content">携程酒店数据爬虫笔记（附源码）项目概述123dp = ChromiumPage() # 启动无头浏览器dp.listen.start(&#x27;json/fetchHotelList&#x27;) # 监听指定API请求    12345packet = dp.listen.wait() # 等待目标API响应json_data = packet.response.body # 获取原始JSONhotel_list_data = json_data[&#x27;data&#x27;][&#x27;hotelList&#x27;] # 提取酒店列表  代码： 1234567891011121314151617181920212223242526272829303132333435363738394041424344454647484950515253545556575859606162636465666768697071727374757677787980818283848586878889909192939495969798991001011021031041051061071...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/07/11/%E8%B1%86%E7%93%A3%E5%9B%BE%E4%B9%A6%E7%88%AC%E8%99%AB%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="豆瓣图书爬虫学习笔记">豆瓣图书爬虫学习笔记</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">Created</span><time datetime="2025-07-11T10:53:54.000Z" title="Created 2025-07-11 18:53:54">2025-07-11</time></span></div><div class="content">豆瓣图书爬虫学习笔记（附源码）从豆瓣图书按标签分类爬取图书信息，保存到CSV文件并存储到MySQL数据库。 依赖123456789import csvimport jsonimport osimport timeimport pandas as pd  # 数据处理import pymysql       # MySQL操作import requests      # HTTP请求import re            # 正则表达式from lxml import etree  # XML/HTML解析  Spider类1234567class spider(object):    def __init__(self, page, tag):        # 构造目标URL: https://book.douban.com/tag/&#123;tag&#125;?start=&#123;page&#125;&amp;type=T        self.page = page * 20        self.tag = tag        self.url = f&qu...</div></div></div></div><nav id="pagination"><div class="pagination"><span class="page-number current">1</span><a class="page-number" href="/page/2/#content-inner">2</a><a class="page-number" href="/page/3/#content-inner">3</a><a class="extend next" rel="next" href="/page/2/#content-inner"><i class="fas fa-chevron-right fa-fw"></i></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">hanggerui88</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">27</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">26</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">0</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/10/%E4%BA%BA%E7%94%9F%E7%9B%AE%E6%A0%871.0/" title="人生目标1.0">人生目标1.0</a><time datetime="2026-12-10T04:40:00.000Z" title="Created 2026-12-10 12:40:00">2026-12-10</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/10/15/%E7%AE%80%E5%8D%95%E9%80%BB%E8%BE%91%E5%AD%A6/" title="简单逻辑学">简单逻辑学</a><time datetime="2025-10-15T12:19:08.000Z" title="Created 2025-10-15 20:19:08">2025-10-15</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/10/15/%E6%80%9D%E8%80%83%E5%BF%AB%E4%B8%8E%E6%85%A2/" title="思考快与慢">思考快与慢</a><time datetime="2025-10-15T04:18:08.000Z" title="Created 2025-10-15 12:18:08">2025-10-15</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/10/05/%E4%B9%A0%E6%80%9D%E6%83%B3/" title="习思想">习思想</a><time datetime="2025-10-05T13:18:08.000Z" title="Created 2025-10-05 21:18:08">2025-10-05</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/10/04/%E5%85%9A%E5%8F%B2/" title="党史">党史</a><time datetime="2025-10-04T09:10:08.000Z" title="Created 2025-10-04 17:10:08">2025-10-04</time></div></div></div></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>Tags</span></div><div class="card-tag-cloud"><a href="/tags/django%C2%B7blog/" style="font-size: 1.1em; color: #999">django·blog</a> <a href="/tags/Redis%E6%BC%8F%E6%B4%9E%E5%88%A9%E7%94%A8/" style="font-size: 1.1em; color: #999">Redis漏洞利用</a> <a href="/tags/jdbc%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/" style="font-size: 1.1em; color: #999">jdbc反序列化</a> <a href="/tags/severlet%E5%86%85%E5%AD%98%E9%A9%AC/" style="font-size: 1.1em; color: #999">severlet内存马</a> <a href="/tags/LD-LIBRARY%E5%8A%AB%E6%8C%81/" style="font-size: 1.1em; color: #999">LD_LIBRARY劫持</a> <a href="/tags/Unsafe/" style="font-size: 1.1em; color: #999">Unsafe</a> <a href="/tags/filter%E5%AD%97%E8%8A%82%E7%A0%81/" style="font-size: 1.1em; color: #999">filter字节码</a> <a href="/tags/%E7%88%AC%E8%99%AB/" style="font-size: 1.5em; color: #99a9bf">爬虫</a> <a href="/tags/RMI/" style="font-size: 1.1em; color: #999">RMI</a> <a href="/tags/POJONode-toString/" style="font-size: 1.1em; color: #999">POJONode#toString</a> <a href="/tags/java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E5%AE%9E%E9%A2%98%E7%9B%AE/" style="font-size: 1.1em; color: #999">java反序列化实题目</a> <a href="/tags/stm32-88%E7%82%B9%E9%98%B5%E5%BC%8F-%E4%BF%84%E7%BD%97%E6%96%AF%E6%96%B9%E5%9D%97/" style="font-size: 1.1em; color: #999">stm32_88点阵式_俄罗斯方块</a> <a href="/tags/%E4%B9%A0%E6%80%9D%E6%83%B3/" style="font-size: 1.1em; color: #999">习思想</a> <a href="/tags/%E4%BA%BA%E7%94%9F%E7%9B%AE%E6%A0%87/" style="font-size: 1.1em; color: #999">人生目标</a> <a href="/tags/%E7%AE%80%E5%8D%95%E9%80%BB%E8%BE%91%E5%AD%A6/" style="font-size: 1.1em; color: #999">简单逻辑学</a> <a href="/tags/ssrf-ctfhub/" style="font-size: 1.1em; color: #999">ssrf-ctfhub</a> <a href="/tags/TemplatesImpl-%E9%93%BE%E5%AD%90/" style="font-size: 1.1em; color: #999">TemplatesImpl 链子</a> <a href="/tags/oracle/" style="font-size: 1.1em; color: #999">oracle</a> <a href="/tags/fastjson%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/" style="font-size: 1.1em; color: #999">fastjson反序列化</a> <a href="/tags/%E5%85%9A%E5%8F%B2/" style="font-size: 1.1em; color: #999">党史</a> <a href="/tags/classAnnotations/" style="font-size: 1.1em; color: #999">classAnnotations</a> <a href="/tags/ClassLoader%E7%B1%BB%E5%8A%A0%E8%BD%BD%E6%9C%BA%E5%88%B6/" style="font-size: 1.1em; color: #999">ClassLoader类加载机制</a> <a href="/tags/java/" style="font-size: 1.1em; color: #999">java</a> <a href="/tags/JAVA%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F/" style="font-size: 1.1em; color: #999">JAVA文件系统</a> <a href="/tags/hexo%E6%8A%A5%E9%94%99/" style="font-size: 1.1em; color: #999">hexo报错</a> <a href="/tags/%E6%80%9D%E8%80%83%E5%BF%AB%E4%B8%8E%E6%85%A2/" style="font-size: 1.1em; color: #999">思考快与慢</a></div></div><div class="card-widget card-archives">
+    <div class="item-headline"><i class="fas fa-archive"></i><span>Archives</span></div>
+  
+    <ul class="card-archive-list">
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/12/">
+            <span class="card-archive-list-date">
+              December 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2025/10/">
+            <span class="card-archive-list-date">
+              October 2025
+            </span>
+            <span class="card-archive-list-count">4</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2025/07/">
+            <span class="card-archive-list-date">
+              July 2025
+            </span>
+            <span class="card-archive-list-count">6</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2024/07/">
+            <span class="card-archive-list-date">
+              July 2024
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2024/04/">
+            <span class="card-archive-list-date">
+              April 2024
+            </span>
+            <span class="card-archive-list-count">10</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2024/03/">
+            <span class="card-archive-list-date">
+              March 2024
+            </span>
+            <span class="card-archive-list-count">5</span>
+          </a>
+        </li>
+      
+    </ul>
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>Website Info</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">Article Count :</div><div class="item-count">27</div></div><div class="webinfo-item"><div class="item-name">Unique Visitors :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Page Views :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Last Update :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-10T05:14:22.404Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By hanggerui88</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
