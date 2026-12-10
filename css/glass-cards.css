@@ -19,3 +19,19 @@
 [data-theme='dark'] .layout > div:first-child:not(.nc) {
   background: rgba(18, 18, 18, 0.66) !important;
 }
+
+/* 自定义：强制按钮主题色为棕色（覆盖浏览器缓存的旧蓝图色） */
+:root {
+  --btn-bg: #9c6949 !important;
+  --btn-hover-color: #9c6949 !important;
+}
+#card-info-btn,
+#rightside > div > button,
+#rightside > div > a {
+  background-color: #9c6949 !important;
+}
+#card-info-btn:hover,
+#rightside > div > button:hover,
+#rightside > div > a:hover {
+  background-color: #7d543a !important;
+}
