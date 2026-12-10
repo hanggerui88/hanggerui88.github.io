@@ -10,7 +10,25 @@
   <rights>All rights reserved 2026, hanggerui88</rights>
   <subtitle>记录学习，沉淀思考</subtitle>
   <title>Blog | 部分个人学习记录</title>
-  <updated>2026-12-10T06:40:13.404Z</updated>
+  <updated>2026-12-10T08:58:38.822Z</updated>
+  <entry>
+    <author>
+      <name>hanggerui88</name>
+    </author>
+    <category term="学习" scheme="https://hanggerui88.github.io/categories/%E5%AD%A6%E4%B9%A0/"/>
+    <category term="认知训练" scheme="https://hanggerui88.github.io/tags/%E8%AE%A4%E7%9F%A5%E8%AE%AD%E7%BB%83/"/>
+    <content>
+      <![CDATA[<h1 id="强化大脑"><a href="#强化大脑" class="headerlink" title="强化大脑"></a>强化大脑</h1><h2 id="一、认知训练（输入端）"><a href="#一、认知训练（输入端）" class="headerlink" title="一、认知训练（输入端）"></a>一、认知训练（输入端）</h2><ul><li>核心链路：<strong>接触新刺激 → 深度思考 → 复盘输出</strong>（考研学习）</li></ul><h2 id="二、身体基础"><a href="#二、身体基础" class="headerlink" title="二、身体基础"></a>二、身体基础</h2><h2 id="三、思维习惯（处理端）"><a href="#三、思维习惯（处理端）" class="headerlink" title="三、思维习惯（处理端）"></a>三、思维习惯（处理端）</h2><ul><li><strong>沟通框架</strong>：了解对方情况 → 明确自己的目标 → 引导对方表达，采用「先 yes 后 but」的沟通策略</li><li><strong>复杂问题处理</strong>：依托可复用的思维框架，而非临时应对</li></ul><h2 id="四、核心原则（理念层）"><a href="#四、核心原则（理念层）" class="headerlink" title="四、核心原则（理念层）"></a>四、核心原则（理念层）</h2><ol><li><strong>直觉的养成条件</strong>：只有经过充分学习 + 反复练习，才能让「系统 1」（直觉思维）可靠地发挥作用</li><li><strong>动态平衡观</strong>：事物之间不存在孤立关系，需动态处理以达成平衡结果</li><li><strong>决策</strong>：长远的目光</li></ol><h2 id="五、复盘，辅助"><a href="#五、复盘，辅助" class="headerlink" title="五、复盘，辅助"></a>五、复盘，辅助</h2><ul><li>每日复盘—— 书面笔记</li><li>每日数字记录 —— 书面笔记</li><li>书面思考 —— 「内存配合读写磁盘」</li><li>定期总结归纳 —— 电子笔记</li></ul>]]>
+    </content>
+    <id>https://hanggerui88.github.io/2026/12/10/%E5%BC%BA%E5%8C%96%E5%A4%A7%E8%84%91/</id>
+    <link href="https://hanggerui88.github.io/2026/12/10/%E5%BC%BA%E5%8C%96%E5%A4%A7%E8%84%91/"/>
+    <published>2026-12-10T08:58:35.000Z</published>
+    <summary>
+      <![CDATA[<h1 id="强化大脑"><a href="#强化大脑" class="headerlink" title="强化大脑"></a>强化大脑</h1><h2 id="一、认知训练（输入端）"><a href="#一、认知训练（输入端）" class="headerlink" ti]]>
+    </summary>
+    <title>强化大脑</title>
+    <updated>2026-12-10T08:58:38.822Z</updated>
+  </entry>
   <entry>
     <author>
       <name>hanggerui88</name>
@@ -153,25 +171,6 @@
     <author>
       <name>hanggerui88</name>
     </author>
-    <category term="课设" scheme="https://hanggerui88.github.io/categories/%E8%AF%BE%E8%AE%BE/"/>
-    <category term="django·blog" scheme="https://hanggerui88.github.io/tags/django%C2%B7blog/"/>
-    <content>
-      <![CDATA[<h1 id="django·blog（附源码）"><a href="#django·blog（附源码）" class="headerlink" title="django·blog（附源码）"></a>django·blog（附源码）</h1><p>登陆</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111857894.png"></p><p>注册</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111857016.png"></p><p>未登录时主页：</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111857626.png"></p><p>登陆之后</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111857713.png"></p><p>归档页面，可以根据标签筛选和排序</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111858608.png"></p><p>详情页</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111858348.png"></p><p>账号&#x2F;密码：admin&#x2F;Zxd040404</p><p>在这里改数据库配置：</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111902242.png"></p><p>项目地址：</p><p><a href="https://github.com/hanggerui88/myblog/tree/master">https://github.com/hanggerui88/myblog/tree/master</a></p>]]>
-    </content>
-    <id>https://hanggerui88.github.io/2025/07/11/sinead%C2%B7django%C2%B7blog/</id>
-    <link href="https://hanggerui88.github.io/2025/07/11/sinead%C2%B7django%C2%B7blog/"/>
-    <published>2025-07-11T10:53:54.000Z</published>
-    <summary>
-      <![CDATA[<h1 id="django·blog（附源码）"><a href="#django·blog（附源码）" class="headerlink" title="django·blog（附源码）"></a>django·blog（附源码）</h1><p>登陆</p>
-<p><img]]>
-    </summary>
-    <title>django·blog</title>
-    <updated>2026-12-10T06:39:53.531Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>hanggerui88</name>
-    </author>
     <category term="其他" scheme="https://hanggerui88.github.io/categories/%E5%85%B6%E4%BB%96/"/>
     <category term="hexo报错" scheme="https://hanggerui88.github.io/tags/hexo%E6%8A%A5%E9%94%99/"/>
     <content>
@@ -186,6 +185,25 @@
     </summary>
     <title>hexo报错</title>
     <updated>2026-12-10T06:45:22.204Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>hanggerui88</name>
+    </author>
+    <category term="课设" scheme="https://hanggerui88.github.io/categories/%E8%AF%BE%E8%AE%BE/"/>
+    <category term="django·blog" scheme="https://hanggerui88.github.io/tags/django%C2%B7blog/"/>
+    <content>
+      <![CDATA[<h1 id="django·blog（附源码）"><a href="#django·blog（附源码）" class="headerlink" title="django·blog（附源码）"></a>django·blog（附源码）</h1><p>登陆</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111857894.png"></p><p>注册</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111857016.png"></p><p>未登录时主页：</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111857626.png"></p><p>登陆之后</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111857713.png"></p><p>归档页面，可以根据标签筛选和排序</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111858608.png"></p><p>详情页</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111858348.png"></p><p>账号&#x2F;密码：admin&#x2F;Zxd040404</p><p>在这里改数据库配置：</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111902242.png"></p><p>项目地址：</p><p><a href="https://github.com/hanggerui88/myblog/tree/master">https://github.com/hanggerui88/myblog/tree/master</a></p>]]>
+    </content>
+    <id>https://hanggerui88.github.io/2025/07/11/sinead%C2%B7django%C2%B7blog/</id>
+    <link href="https://hanggerui88.github.io/2025/07/11/sinead%C2%B7django%C2%B7blog/"/>
+    <published>2025-07-11T10:53:54.000Z</published>
+    <summary>
+      <![CDATA[<h1 id="django·blog（附源码）"><a href="#django·blog（附源码）" class="headerlink" title="django·blog（附源码）"></a>django·blog（附源码）</h1><p>登陆</p>
+<p><img]]>
+    </summary>
+    <title>django·blog</title>
+    <updated>2026-12-10T06:39:53.531Z</updated>
   </entry>
   <entry>
     <author>
@@ -349,24 +367,6 @@
     </summary>
     <title>jdbc反序列化</title>
     <updated>2026-12-10T06:39:53.490Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>hanggerui88</name>
-    </author>
-    <category term="网络安全" scheme="https://hanggerui88.github.io/categories/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/"/>
-    <category term="classAnnotations" scheme="https://hanggerui88.github.io/tags/classAnnotations/"/>
-    <content>
-      <![CDATA[<h2 id="什么是classAnnotations"><a href="#什么是classAnnotations" class="headerlink" title="什么是classAnnotations#"></a>什么是classAnnotations<a href="https://longlone.top/%E5%AE%89%E5%85%A8/java/java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/RMI%E7%AF%873/#%E4%BB%80%E4%B9%88%E6%98%AFclassannotations">#</a></h2><blockquote><p>众所周知，在序列化Java类的时候用到了一个类，叫ObjectOutputStream。这个类内部有一个方法 annotateClass，ObjectOutputStream的子类有需要向序列化后的数据里放任何内容，都可以重写这个方法，写入你自己想要写入的数据。然后反序列化时，就可以读取到这个信息并使用。</p></blockquote><p><code>classAnnotations</code>表示和类相关的<code>Annotation</code>的描述信息，这里的数据值一般是由<code>ObjectOutputStream</code>的<code>annotateClass()</code>方法写入的，但由于<code>annotateClass()</code>方法默认为空，所以<code>classAnnotations</code>后一般会设置<code>TC_ENDBLOCKDATA</code>标识；</p><p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240039131.jpg"></p>]]>
-    </content>
-    <id>https://hanggerui88.github.io/2024/04/22/7classAnnotations/</id>
-    <link href="https://hanggerui88.github.io/2024/04/22/7classAnnotations/"/>
-    <published>2024-04-22T13:18:08.000Z</published>
-    <summary>
-      <![CDATA[<h2 id="什么是classAnnotations"><a href="#什么是classAnnotations" class="headerlink" title="什么是classAnnotations#"></a>什么是classAnnotations<a href="]]>
-    </summary>
-    <title>classAnnotations</title>
-    <updated>2026-12-10T06:39:53.506Z</updated>
   </entry>
   <entry>
     <author>
