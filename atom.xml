@@ -10,7 +10,26 @@
   <rights>All rights reserved 2026, hanggerui88</rights>
   <subtitle>记录学习，沉淀思考</subtitle>
   <title>Blog | 部分个人学习记录</title>
-  <updated>2026-12-15T01:55:28.004Z</updated>
+  <updated>2026-12-15T14:10:58.763Z</updated>
+  <entry>
+    <author>
+      <name>hanggerui88</name>
+    </author>
+    <category term="自我思考" scheme="https://hanggerui88.github.io/categories/%E8%87%AA%E6%88%91%E6%80%9D%E8%80%83/"/>
+    <category term="考研考公" scheme="https://hanggerui88.github.io/tags/%E8%80%83%E7%A0%94%E8%80%83%E5%85%AC/"/>
+    <content>
+      <![CDATA[<h1 id="考研-考公路径梳理"><a href="#考研-考公路径梳理" class="headerlink" title="考研 &#x2F; 考公路径梳理"></a>考研 &#x2F; 考公路径梳理</h1><blockquote><p>一思一羽化，千思赴星河</p><p>思考本就是一次次蜕化</p></blockquote><h2 id="一、当前状态"><a href="#一、当前状态" class="headerlink" title="一、当前状态"></a>一、当前状态</h2><p>对要不要考研究生而感到迷茫。</p><h2 id="二、最终目标"><a href="#二、最终目标" class="headerlink" title="二、最终目标"></a>二、最终目标</h2><p>首先确定最终目标：我是要考公的。</p><p>原因：</p><ul><li>想要一个相对自由的时间</li><li>有比较稳定的薪资</li></ul><h2 id="三、读研的初心"><a href="#三、读研的初心" class="headerlink" title="三、读研的初心"></a>三、读研的初心</h2><p>我最开始读研只是想多体验一下人生。</p><p>读研、读书它本身就是对人有益的，我并非只想获得功名利禄。</p><p>这个理由可行，分析一下这个具体可实践吗？</p><h2 id="四、出现的问题"><a href="#四、出现的问题" class="headerlink" title="四、出现的问题"></a>四、出现的问题</h2><p>精力可能不够。</p><p>完成在大学的时间进入深入学习，又进行行测申论学习。</p><h2 id="五、目前的打算"><a href="#五、目前的打算" class="headerlink" title="五、目前的打算"></a>五、目前的打算</h2><ul><li>第一年：深入科研</li><li>第二年：开始备考一些计算的问题</li><li>考试前：备考那些需要背诵的</li></ul><h2 id="六、整体需求"><a href="#六、整体需求" class="headerlink" title="六、整体需求"></a>六、整体需求</h2><p>整体需求偏向于精神需求高，就是需要：</p><ul><li>多学知识</li><li>多创造</li><li>多经历</li></ul>]]>
+    </content>
+    <id>https://hanggerui88.github.io/2026/12/15/%E8%80%83%E7%A0%94%E8%80%83%E5%85%AC%E8%B7%AF%E5%BE%84%E6%A2%B3%E7%90%86/</id>
+    <link href="https://hanggerui88.github.io/2026/12/15/%E8%80%83%E7%A0%94%E8%80%83%E5%85%AC%E8%B7%AF%E5%BE%84%E6%A2%B3%E7%90%86/"/>
+    <published>2026-12-15T14:10:52.000Z</published>
+    <summary>
+      <![CDATA[<h1 id="考研-考公路径梳理"><a href="#考研-考公路径梳理" class="headerlink" title="考研 &#x2F; 考公路径梳理"></a>考研 &#x2F; 考公路径梳理</h1><blockquote>
+<p>一思一羽化，千思赴星河</p>]]>
+    </summary>
+    <title>考研 / 考公路径梳理</title>
+    <updated>2026-12-15T14:10:58.763Z</updated>
+  </entry>
   <entry>
     <author>
       <name>hanggerui88</name>
@@ -187,25 +206,6 @@
     <author>
       <name>hanggerui88</name>
     </author>
-    <category term="课设" scheme="https://hanggerui88.github.io/categories/%E8%AF%BE%E8%AE%BE/"/>
-    <category term="django·blog" scheme="https://hanggerui88.github.io/tags/django%C2%B7blog/"/>
-    <content>
-      <![CDATA[<h1 id="django·blog（附源码）"><a href="#django·blog（附源码）" class="headerlink" title="django·blog（附源码）"></a>django·blog（附源码）</h1><p>登陆</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111857894.png"></p><p>注册</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111857016.png"></p><p>未登录时主页：</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111857626.png"></p><p>登陆之后</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111857713.png"></p><p>归档页面，可以根据标签筛选和排序</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111858608.png"></p><p>详情页</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111858348.png"></p><p>账号&#x2F;密码：admin&#x2F;Zxd040404</p><p>在这里改数据库配置：</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111902242.png"></p><p>项目地址：</p><p><a href="https://github.com/hanggerui88/myblog/tree/master">https://github.com/hanggerui88/myblog/tree/master</a></p>]]>
-    </content>
-    <id>https://hanggerui88.github.io/2025/07/11/sinead%C2%B7django%C2%B7blog/</id>
-    <link href="https://hanggerui88.github.io/2025/07/11/sinead%C2%B7django%C2%B7blog/"/>
-    <published>2025-07-11T10:53:54.000Z</published>
-    <summary>
-      <![CDATA[<h1 id="django·blog（附源码）"><a href="#django·blog（附源码）" class="headerlink" title="django·blog（附源码）"></a>django·blog（附源码）</h1><p>登陆</p>
-<p><img]]>
-    </summary>
-    <title>django·blog</title>
-    <updated>2026-12-10T06:39:53.531Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>hanggerui88</name>
-    </author>
     <category term="其他" scheme="https://hanggerui88.github.io/categories/%E5%85%B6%E4%BB%96/"/>
     <category term="hexo报错" scheme="https://hanggerui88.github.io/tags/hexo%E6%8A%A5%E9%94%99/"/>
     <content>
@@ -220,6 +220,25 @@
     </summary>
     <title>hexo报错</title>
     <updated>2026-12-10T06:45:22.204Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>hanggerui88</name>
+    </author>
+    <category term="课设" scheme="https://hanggerui88.github.io/categories/%E8%AF%BE%E8%AE%BE/"/>
+    <category term="django·blog" scheme="https://hanggerui88.github.io/tags/django%C2%B7blog/"/>
+    <content>
+      <![CDATA[<h1 id="django·blog（附源码）"><a href="#django·blog（附源码）" class="headerlink" title="django·blog（附源码）"></a>django·blog（附源码）</h1><p>登陆</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111857894.png"></p><p>注册</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111857016.png"></p><p>未登录时主页：</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111857626.png"></p><p>登陆之后</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111857713.png"></p><p>归档页面，可以根据标签筛选和排序</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111858608.png"></p><p>详情页</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111858348.png"></p><p>账号&#x2F;密码：admin&#x2F;Zxd040404</p><p>在这里改数据库配置：</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111902242.png"></p><p>项目地址：</p><p><a href="https://github.com/hanggerui88/myblog/tree/master">https://github.com/hanggerui88/myblog/tree/master</a></p>]]>
+    </content>
+    <id>https://hanggerui88.github.io/2025/07/11/sinead%C2%B7django%C2%B7blog/</id>
+    <link href="https://hanggerui88.github.io/2025/07/11/sinead%C2%B7django%C2%B7blog/"/>
+    <published>2025-07-11T10:53:54.000Z</published>
+    <summary>
+      <![CDATA[<h1 id="django·blog（附源码）"><a href="#django·blog（附源码）" class="headerlink" title="django·blog（附源码）"></a>django·blog（附源码）</h1><p>登陆</p>
+<p><img]]>
+    </summary>
+    <title>django·blog</title>
+    <updated>2026-12-10T06:39:53.531Z</updated>
   </entry>
   <entry>
     <author>
@@ -364,24 +383,5 @@
     </summary>
     <title>POJONode#toString</title>
     <updated>2026-12-10T06:39:53.483Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>hanggerui88</name>
-    </author>
-    <category term="网络安全" scheme="https://hanggerui88.github.io/categories/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/"/>
-    <category term="jdbc反序列化" scheme="https://hanggerui88.github.io/tags/jdbc%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/"/>
-    <content>
-      <![CDATA[<h1 id="jdbc反序列化"><a href="#jdbc反序列化" class="headerlink" title="jdbc反序列化"></a>jdbc反序列化</h1><p>使用环境</p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&lt;dependency&gt;</span><br><span class="line">        &lt;groupId&gt;mysql&lt;/groupId&gt;</span><br><span class="line">        &lt;artifactId&gt;mysql-connector-java&lt;/artifactId&gt;</span><br><span class="line">        &lt;version&gt;8.0.12&lt;/version&gt;</span><br><span class="line">    &lt;/dependency&gt;</span><br></pre></td></tr></table></figure><p>如下是简单使用，主要是利用<font color='red'>DriverManager.getConnection</font>进行连接</p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">package</span> com.example.jdbc;</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> java.sql.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">demo</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> ClassNotFoundException, SQLException &#123;</span><br><span class="line">        <span class="type">String</span> <span class="variable">Driver</span> <span class="operator">=</span> <span class="string">&quot;com.mysql.cj.jdbc.Driver&quot;</span>; <span class="comment">//从 mysql-connector-java 6开始</span></span><br><span class="line"><span class="comment">//String Driver = &quot;com.mysql.jdbc.Driver&quot;; // mysql-connector-java 5</span></span><br><span class="line">        String DB_URL=<span class="string">&quot;jdbc:mysql://127.0.0.1:3306/db_1?serverTimezone=UTC&quot;</span>;</span><br><span class="line"><span class="comment">//1.加载启动</span></span><br><span class="line">        Class.forName(Driver);</span><br><span class="line"><span class="comment">//2.建立连接</span></span><br><span class="line">        <span class="type">Connection</span> <span class="variable">conn</span> <span class="operator">=</span> DriverManager.getConnection(DB_URL,<span class="string">&quot;root&quot;</span>,<span class="string">&quot;1111&quot;</span>);</span><br><span class="line"><span class="comment">//3.操作数据库，实现增删改查</span></span><br><span class="line">        <span class="type">Statement</span> <span class="variable">stmt</span> <span class="operator">=</span> conn.createStatement();</span><br><span class="line">        <span class="type">ResultSet</span> <span class="variable">rs</span> <span class="operator">=</span> stmt.executeQuery(<span class="string">&quot;select * from users&quot;</span>);</span><br><span class="line"><span class="comment">//如果有数据，rs.next()返回true</span></span><br><span class="line">        <span class="keyword">while</span>(rs.next())&#123;</span><br><span class="line">            System.out.println(rs.getString(<span class="string">&quot;id&quot;</span>)+<span class="string">&quot; : &quot;</span>+rs.getString(<span class="string">&quot;name&quot;</span>));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;&#125;</span><br></pre></td></tr></table></figure><p>主要是resultsetimpl.getobject有反序列化漏洞</p><p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240031205.png"></p><p>接下来是找谁调用了getobject,找到了<font color='red'>com.mysql.cj.jdbc.interceptors.populateMapWithSessionStatusValues</font>方法</p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">private</span> <span class="keyword">void</span> <span class="title function_">populateMapWithSessionStatusValues</span><span class="params">(Map&lt;String, String&gt; toPopulate)</span> &#123;</span><br><span class="line">    <span class="type">Statement</span> <span class="variable">stmt</span> <span class="operator">=</span> <span class="literal">null</span>;</span><br><span class="line">    <span class="type">ResultSet</span> <span class="variable">rs</span> <span class="operator">=</span> <span class="literal">null</span>;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">try</span> &#123;</span><br><span class="line">        <span class="keyword">try</span> &#123;</span><br><span class="line">            toPopulate.clear();</span><br><span class="line">            stmt = <span class="built_in">this</span>.connection.createStatement();</span><br><span class="line">            rs = stmt.executeQuery(<span class="string">&quot;SHOW SESSION STATUS&quot;</span>);</span><br><span class="line">            ResultSetUtil.resultSetToMap(toPopulate, rs);</span><br><span class="line">        &#125; <span class="keyword">finally</span> &#123;</span><br><span class="line">            <span class="keyword">if</span> (rs != <span class="literal">null</span>) &#123;</span><br><span class="line">                rs.close();</span><br><span class="line">            &#125;</span><br><span class="line"></span><br><span class="line">            <span class="keyword">if</span> (stmt != <span class="literal">null</span>) &#123;</span><br><span class="line">                stmt.close();</span><br><span class="line">            &#125;</span><br><span class="line"></span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">    &#125; <span class="keyword">catch</span> (SQLException var8) &#123;</span><br><span class="line">        <span class="keyword">throw</span> ExceptionFactory.createException(var8.getMessage(), var8);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure><p>他会自动进行查询<font color='red'>SHOW SESSION STATUS</font>并返回结果调用 <font color='red'>ResultSetUtil.resultSetToMap</font></p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">resultSetToMap</span><span class="params">(Map mappedValues, ResultSet rs)</span> <span class="keyword">throws</span> SQLException &#123;</span><br><span class="line">      <span class="keyword">while</span>(rs.next()) &#123;</span><br><span class="line">          mappedValues.put(rs.getObject(<span class="number">1</span>), rs.getObject(<span class="number">2</span>));</span><br><span class="line">      &#125;</span><br><span class="line"></span><br><span class="line">  &#125;</span><br></pre></td></tr></table></figure><p>resultSetToMap就调用了getObject方法</p><p> 此处columnIndex为2处才能走到反序列化的代码逻辑，为1则直接返回null </p>]]>
-    </content>
-    <id>https://hanggerui88.github.io/2024/04/22/3jdbc%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/</id>
-    <link href="https://hanggerui88.github.io/2024/04/22/3jdbc%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/"/>
-    <published>2024-04-22T13:18:08.000Z</published>
-    <summary>
-      <![CDATA[<h1 id="jdbc反序列化"><a href="#jdbc反序列化" class="headerlink" title="jdbc反序列化"></a>jdbc反序列化</h1><p>使用环境</p>
-<figure class="highlight plaintext"><]]>
-    </summary>
-    <title>jdbc反序列化</title>
-    <updated>2026-12-10T06:39:53.490Z</updated>
   </entry>
 </feed>
