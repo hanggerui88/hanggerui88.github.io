@@ -1,0 +1,147 @@
+/* 自定义侧栏：更新日历（棕色系，更新越多颜色越深） */
+
+.card-update-calendar .item-headline i {
+  color: var(--btn-bg);
+}
+
+.update-calendar-body {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.update-calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.update-calendar-month {
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+.update-calendar-count {
+  color: var(--btn-bg);
+}
+
+.update-calendar-weekdays,
+.update-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.update-calendar-weekdays {
+  margin-bottom: 6px;
+  font-size: 11px;
+  opacity: .65;
+}
+
+.update-calendar-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: rgba(156, 105, 73, .07);
+  border: 1px solid rgba(156, 105, 73, .12);
+  color: var(--font-color);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.update-calendar-cell:not(.is-empty):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(80, 50, 30, .18);
+}
+
+.update-calendar-cell.is-empty {
+  background: transparent;
+  border-color: transparent;
+}
+
+.update-calendar-cell.level-1,
+.update-calendar-swatch.level-1 {
+  background: #efdfd2;
+  border-color: #e1ccb8;
+}
+
+.update-calendar-cell.level-2,
+.update-calendar-swatch.level-2 {
+  background: #cb9d79;
+  border-color: #b98a64;
+  color: #3d2415;
+}
+
+.update-calendar-cell.level-3,
+.update-calendar-swatch.level-3 {
+  background: #9c6949;
+  border-color: #87573a;
+  color: #fff;
+}
+
+.update-calendar-day {
+  pointer-events: none;
+}
+
+.update-calendar-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  margin-top: 10px;
+  font-size: 11px;
+  opacity: .75;
+}
+
+.update-calendar-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+}
+
+.update-calendar-total {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(156, 105, 73, .25);
+  font-size: 11px;
+  opacity: .7;
+  text-align: center;
+}
+
+/* 深色模式：保持同一棕色梯度，降低亮度以保证可读 */
+[data-theme='dark'] .update-calendar-cell {
+  background: rgba(255, 255, 255, .05);
+  border-color: rgba(255, 255, 255, .08);
+  color: #e8e8e8;
+}
+
+[data-theme='dark'] .update-calendar-cell.level-1,
+[data-theme='dark'] .update-calendar-swatch.level-1 {
+  background: #5c3d2a;
+  border-color: #6b4933;
+  color: #f3e6da;
+}
+
+[data-theme='dark'] .update-calendar-cell.level-2,
+[data-theme='dark'] .update-calendar-swatch.level-2 {
+  background: #8a5a3b;
+  border-color: #9c6949;
+  color: #fff;
+}
+
+[data-theme='dark'] .update-calendar-cell.level-3,
+[data-theme='dark'] .update-calendar-swatch.level-3 {
+  background: #bd8259;
+  border-color: #cf9871;
+  color: #fff;
+}
+
+[data-theme='dark'] .update-calendar-total {
+  border-top-color: rgba(255, 255, 255, .14);
+}
