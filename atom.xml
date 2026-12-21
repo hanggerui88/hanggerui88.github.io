@@ -52,19 +52,19 @@
       <name>hanggerui88</name>
     </author>
     <category term="自我思考" scheme="https://hanggerui88.github.io/categories/%E8%87%AA%E6%88%91%E6%80%9D%E8%80%83/"/>
-    <category term="焦虑" scheme="https://hanggerui88.github.io/tags/%E7%84%A6%E8%99%91/"/>
+    <category term="认知的更新" scheme="https://hanggerui88.github.io/tags/%E8%AE%A4%E7%9F%A5%E7%9A%84%E6%9B%B4%E6%96%B0/"/>
     <content>
-      <![CDATA[<h1 id="焦虑"><a href="#焦虑" class="headerlink" title="焦虑"></a>焦虑</h1><ul><li>不要道听途说跟风信息，大多数人还是没有本科学历的，真正有学历学历好的人也不会贩卖焦虑，你不仅要看信息占比高低，也要看数据来源是否有质量</li></ul>]]>
+      <![CDATA[<h1 id="认知的更新"><a href="#认知的更新" class="headerlink" title="认知的更新"></a>认知的更新</h1><ul><li><p>不要道听途说跟风信息，大多数人还是没有本科学历的，真正有学历学历好的人也不会贩卖焦虑，你不仅要看信息占比高低，也要看数据来源是否有质量</p></li><li><p>喜欢看新奇的角度，发散思维的，喜欢看有逻辑有框架的书</p></li><li><p>复盘太多-&gt;坏处：把复杂还在变化的事情压成结论-&gt;有效总结：具体，可修正的总结，能有下一步行动计划</p></li></ul>]]>
     </content>
-    <id>https://hanggerui88.github.io/2026/12/16/%E7%84%A6%E8%99%91/</id>
-    <link href="https://hanggerui88.github.io/2026/12/16/%E7%84%A6%E8%99%91/"/>
+    <id>https://hanggerui88.github.io/2026/12/16/%E8%AE%A4%E7%9F%A5%E7%9A%84%E6%9B%B4%E6%96%B0/</id>
+    <link href="https://hanggerui88.github.io/2026/12/16/%E8%AE%A4%E7%9F%A5%E7%9A%84%E6%9B%B4%E6%96%B0/"/>
     <published>2026-12-16T01:37:29.000Z</published>
     <summary>
-      <![CDATA[<h1 id="焦虑"><a href="#焦虑" class="headerlink" title="焦虑"></a>焦虑</h1><ul>
-<li>不要道听途说跟风信息，大多数人还是没有本科学历的，真正有学历学历好的人也不会贩卖焦虑，你不仅要看信息占比高低，也要看数据来源是否]]>
+      <![CDATA[<h1 id="认知的更新"><a href="#认知的更新" class="headerlink" title="认知的更新"></a>认知的更新</h1><ul>
+<li><p>不要道听途说跟风信息，大多数人还是没有本科学历的，真正有学历学历好的人也不会贩卖焦虑，你不仅要看信]]>
     </summary>
-    <title>焦虑</title>
-    <updated>2026-12-16T01:37:33.312Z</updated>
+    <title>认知的更新</title>
+    <updated>2026-12-21T11:13:38.011Z</updated>
   </entry>
   <entry>
     <author>
@@ -261,25 +261,6 @@
     <author>
       <name>hanggerui88</name>
     </author>
-    <category term="其他" scheme="https://hanggerui88.github.io/categories/%E5%85%B6%E4%BB%96/"/>
-    <category term="hexo报错" scheme="https://hanggerui88.github.io/tags/hexo%E6%8A%A5%E9%94%99/"/>
-    <content>
-      <![CDATA[<h1 id="hexo报错"><a href="#hexo报错" class="headerlink" title="hexo报错"></a>hexo报错</h1><p>报错信息：</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111823344.png"></p><p>提示是push有问题，找到git的目录，git bash here</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111825569.png"></p><p>再pull,push就没问题了</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111828227.png"></p><p>接下来就</p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">hexo clean</span><br><span class="line">hexo g</span><br><span class="line">hexo d</span><br></pre></td></tr></table></figure>]]>
-    </content>
-    <id>https://hanggerui88.github.io/2025/07/11/hexo%E6%8A%A5%E9%94%99/</id>
-    <link href="https://hanggerui88.github.io/2025/07/11/hexo%E6%8A%A5%E9%94%99/"/>
-    <published>2025-07-11T10:53:54.000Z</published>
-    <summary>
-      <![CDATA[<h1 id="hexo报错"><a href="#hexo报错" class="headerlink" title="hexo报错"></a>hexo报错</h1><p>报错信息：</p>
-<p><img src="https://raw.githubusercontent.c]]>
-    </summary>
-    <title>hexo报错</title>
-    <updated>2026-12-10T06:45:22.204Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>hanggerui88</name>
-    </author>
     <category term="课设" scheme="https://hanggerui88.github.io/categories/%E8%AF%BE%E8%AE%BE/"/>
     <category term="django·blog" scheme="https://hanggerui88.github.io/tags/django%C2%B7blog/"/>
     <content>
@@ -294,6 +275,25 @@
     </summary>
     <title>django·blog</title>
     <updated>2026-12-10T06:39:53.531Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>hanggerui88</name>
+    </author>
+    <category term="其他" scheme="https://hanggerui88.github.io/categories/%E5%85%B6%E4%BB%96/"/>
+    <category term="hexo报错" scheme="https://hanggerui88.github.io/tags/hexo%E6%8A%A5%E9%94%99/"/>
+    <content>
+      <![CDATA[<h1 id="hexo报错"><a href="#hexo报错" class="headerlink" title="hexo报错"></a>hexo报错</h1><p>报错信息：</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111823344.png"></p><p>提示是push有问题，找到git的目录，git bash here</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111825569.png"></p><p>再pull,push就没问题了</p><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111828227.png"></p><p>接下来就</p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">hexo clean</span><br><span class="line">hexo g</span><br><span class="line">hexo d</span><br></pre></td></tr></table></figure>]]>
+    </content>
+    <id>https://hanggerui88.github.io/2025/07/11/hexo%E6%8A%A5%E9%94%99/</id>
+    <link href="https://hanggerui88.github.io/2025/07/11/hexo%E6%8A%A5%E9%94%99/"/>
+    <published>2025-07-11T10:53:54.000Z</published>
+    <summary>
+      <![CDATA[<h1 id="hexo报错"><a href="#hexo报错" class="headerlink" title="hexo报错"></a>hexo报错</h1><p>报错信息：</p>
+<p><img src="https://raw.githubusercontent.c]]>
+    </summary>
+    <title>hexo报错</title>
+    <updated>2026-12-10T06:45:22.204Z</updated>
   </entry>
   <entry>
     <author>
